@@ -106,7 +106,7 @@ button svg,.icon{width:21px;height:21px;flex:none;vertical-align:middle}
 .ps-profile-email{font-size:14px;margin-top:0;line-height:1.5}
 .ps-profile-avatar{overflow:visible;background:var(--ps-tint);color:var(--accent);font-size:24px}
 .ps-profile-avatar.off:after{background:#f5ac32}
-.ps-profile-avatar.demo:after{background:var(--ps-accent)}
+
 .ps-profile-copy{text-overflow:ellipsis}
 .join{position:absolute;right:0;top:66px;background:white;color:#173d47;font-weight:800;padding:8px 13px;display:flex;align-items:center;gap:7px;border-radius:18px;font-size:14px}
 .google-g,.join svg{width:18px;height:18px}
@@ -335,10 +335,85 @@ html[data-theme-mode=dark] .change-photo span{background:var(--surface)}
  #printout td:first-child,#printout th:first-child{padding-inline:1mm}
  #printout .print-end {padding-top:2.5mm;text-align:right;font-size:9pt;color:#325660;break-before:avoid}
 }
+
+/* Sign-in screen */
+#gate{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:max(22px,env(safe-area-inset-top)) clamp(16px,5vw,36px) max(32px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 44% 6%,#076277 0,transparent 63%),linear-gradient(158deg,#004e60,#002f3e);color:#fff}
+.sign-brand{width:min(100%,960px);display:flex;align-items:center;justify-content:space-between;padding-block:2px}
+.sign-brand strong{display:flex;gap:10px;align-items:center;font:700 21px/1.4 Krasar,sans-serif;letter-spacing:-.35px}
+.sign-brand svg{width:28px;height:28px;color:#ffda38}
+.sign-brand .ps-language-switch{width:84px;height:40px;padding:3px;border-radius:13px}
+.sign-brand .ps-language-btn{font-size:13px;color:#fff}
+.sign-brand .ps-language-btn.active{background:#fff;color:#00576b;border-radius:9px}
+.sign-main{display:grid;place-items:center;flex:1;width:100%;padding:40px 0 72px}
+.sign-card{width:min(100%,408px);border-radius:26px;overflow:hidden;background:white;color:#093643;box-shadow:0 24px 64px #001f3240;text-align:center}
+.sign-art{display:grid;place-items:center;background:linear-gradient(150deg,#effbfa,#d7f1ef)}
+.sign-art svg{width:100%;max-height:clamp(140px,25svh,203px);display:block}
+.sign-body{padding:30px clamp(20px,6vw,34px) 34px}
+.sign-body h1{font-size:28px;letter-spacing:-.65px;color:#073745}
+.sign-body p{font-size:16px;color:#526b73;margin:7px auto 0;line-height:1.55;max-width:290px;overflow-wrap:anywhere;text-wrap:balance}
+:lang(km) .sign-body h1{letter-spacing:normal;font-size:25px}
+.sign-body .btn{font-size:16px;min-height:52px;border-radius:14px;gap:12px;width:100%;margin-top:25px;background:#00586a;color:white;padding:10px 15px}
+.sign-body .btn:hover{background:#00465a}
+.sign-body .google-g{background:#fff;border-radius:50%;width:30px;height:30px;padding:5px}
+.sign-body .return{display:inline-flex;margin-top:17px;font-weight:700;font-size:15px;color:#006779;align-items:center;min-height:38px}
+.sign-body .identity{font-size:14px;color:#00586a;font-weight:700;overflow-wrap:anywhere;margin:14px 0 0}
+.sign-body .auth-error{font-size:14px;color:#a0322d}
+.sign-body .connect-state{min-height:52px;display:flex;align-items:center;justify-content:center;gap:9px;color:#006779;font-weight:bold;font-size:16px;margin-top:25px}
+.connect-state:before{content:"";height:16px;width:16px;border:2px solid #c1dcdf;border-top-color:#006779;border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.connect-state:before{animation:none}}
+@media(max-height:620px){.sign-main{padding:20px 0}.sign-art svg{max-height:125px}.sign-body{padding-block:18px}.sign-body .btn{margin-top:16px}}
+@media print{#gate,body:not(.can-export) #app.app,body:not(.can-export) #printout{display:none!important}}
+#app[hidden],#gate[hidden]{display:none!important}
+.team-members:empty{display:none}
+.team-members .tile{width:34px;height:34px}
+.team-members strong{font-size:14px}
+.team-members small{margin-top:2px}
+.account-id{overflow-wrap:anywhere}
+
 </style>
 </head>
 <body>
-<div id="app" class="app"><header id="top" class="ps-topbar"></header><main class="page" id="page"></main><nav class="bottom-nav" aria-label="Navigation"></nav></div>
+<section id="gate">
+ <div class="sign-brand" id="signBrand"></div>
+ <main class="sign-main">
+  <div class="sign-card">
+   <div class="sign-art">
+    <svg viewBox="0 0 410 200" fill="none" aria-hidden="true" focusable="false">
+     <defs>
+      <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#69bcb9" opacity=".46"/></pattern>
+      <linearGradient id="printBody" x1=".1" y1="0" x2=".85" y2="1"><stop stop-color="#097989"/><stop offset="1" stop-color="#005065"/></linearGradient>
+      <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#d8eef0"/><stop offset=".25" stop-color="white"/></linearGradient>
+     </defs>
+     <circle cx="205" cy="103" r="85" fill="#c1e9e6"/>
+     <path d="M54 101a44 44 0 1 1 88 0v45H54zm225-48h78v63h-78z" fill="url(#dots)"/>
+     <g stroke="#4aa6aa" stroke-width="2.2" stroke-linecap="round"><path d="M92 41h13m-6.5-6.5v13M300 142h11m-5.5-5.5v11M53 130h7m-3.5-3.5v7"/></g>
+     <g fill="#ffd34b"><path d="M288 26q2 11 12 13-10 2-12 13-2-11-12-13 10-2 12-13Z"/><circle cx="108" cy="151" r="4.8"/></g>
+     <ellipse cx="205" cy="167" rx="94" ry="7" fill="#005368" opacity=".11"/>
+     <path d="M142 83V60q0-7 7-7h112q7 0 7 7v23" fill="#043b50"/>
+     <path d="M155 80V29q0-5 5-5h90q5 0 5 5v51" fill="white" stroke="#95d2d4" stroke-width="1.5"/>
+     <path d="M170 40h35" stroke="#007384" stroke-width="5.5" stroke-linecap="round"/>
+     <path d="M169 51h71m-71 9h53" stroke="#b9dcdd" stroke-width="4" stroke-linecap="round"/>
+     <path d="M125 89 137 73q3-4 10-4h116q7 0 10 4l12 16" fill="#25a7ac"/>
+     <rect x="123" y="82" width="164" height="66" rx="13" fill="url(#printBody)"/>
+     <rect x="135" y="94" width="20" height="5" rx="2.5" fill="#7cd5d1"/>
+     <circle cx="269" cy="97" r="4" fill="#ffda44"/>
+     <circle cx="256" cy="97" r="3" fill="#a3eeed"/>
+     <rect x="143" y="111" width="124" height="37" rx="7" fill="#00354a"/>
+     <path d="M150 123h110" stroke="#0f263c" stroke-width="7" stroke-linecap="round"/>
+     <path d="M155 122h100l7 47q1 6-5 6H153q-6 0-5-6z" fill="url(#paper)" stroke="#b6d7da"/>
+     <path d="M167 158h20v-13h-20z" fill="#00abbc"/>
+     <path d="M189 158h20v-19h-20z" fill="#ef7495"/>
+     <path d="M211 158h20v-24h-20z" fill="#ffce38"/>
+     <path d="M233 158h10v-9h-10z" fill="#00566b"/>
+    </svg>
+   </div>
+   <div class="sign-body" id="signBody" aria-live="polite"></div>
+  </div>
+ </main>
+</section>
+<noscript>Enable JavaScript to sign in to Printer Info.</noscript>
+<div id="app" class="app" hidden><header id="top" class="ps-topbar"></header><main class="page" id="page"></main><nav class="bottom-nav" aria-label="Navigation"></nav></div>
 <section id="printout"></section>
 <dialog aria-labelledby="dialogTitle" id="dialog"></dialog>
 <dialog id="viewer"></dialog>
@@ -353,7 +428,7 @@ const firebaseConfig={
  projectId:"printer-info-report",storageBucket:"printer-info-report.firebasestorage.app",
  messagingSenderId:"581614054054",appId:"1:581614054054:web:5e5bb707667811afe42267"
 }
-const owner='thythetccvv@gmail.com', sdk='https://www.gstatic.com/firebasejs/13.5.1/', root='printerInfo'
+const sdk='https://www.gstatic.com/firebasejs/13.5.1/', root='printerInfo'
 const themes={"ocean": [["#00465a", "#10acc2", "#ffd227"], false], "forest": [["#164b3d", "#2a9d8f", "#f4bf4f"], false], "rose": [["#73334b", "#d95a76", "#f1c453"], false], "sky": [["#176b87", "#3d9fc8", "#ffd166"], false], "mint": [["#22695d", "#36ad98", "#f1bf52"], false], "coral": [["#88414d", "#e96c6c", "#49b6b2"], false], "lavender": [["#594a70", "#8871bf", "#f1bf52"], false], "mono": [["#465057", "#687b86", "#e7b94f"], false], "midnight": [["#101a26", "#3a9fcb", "#f5bd2e"], true], "apple-dark": [["#000000", "#0a84ff", "#ffd60a"], true], "amoled": [["#000000", "#00c987", "#ffcc00"], true], "graphite": [["#242426", "#64d2ff", "#ff9f0a"], true], "aurora": [["#102a2e", "#3ddc97", "#72d6ff"], true], "crimson-night": [["#351922", "#ff6482", "#f6c85f"], true], "emerald-gold": [["#15483d", "#d9a62e", "#ffe18a"], false], "royal-gold": [["#5a263d", "#e2b13e", "#ffe99b"], false], "black-gold": [["#070707", "#d6a72c", "#fff0aa"], true]}
 const images=[
  "data:image/webp;base64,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",
@@ -448,130 +523,297 @@ function initialPrinters(){
 const variant=p=>lang==='en'?p.variant:({'Pigment ink':'ទឹកថ្នាំខាប់','Normal ink':'ទឹកថ្នាំធម្មតា','Photo inkjet':'ព្រីនរូបថត','Print & scan':'ព្រីន និងស្កេន','Laser':'ឡាស៊ែរ'})[p.variant]||p.variant
 const full=p=>p.name+' · '+variant(p)
 const photo=(p,big=false)=>`<img class="photo${big?' big-photo':''}" src="${esc(p.photo||images[p.img])}" alt="${esc(p.name)}">`
-function sample(){
- const printers=initialPrinters(),events={}
- const add=(id,pid,kind,days,note,more={})=>events[id]={pid,kind,note,date:date(days),author:'Thy Thet',at:Date.now()-days*86400000+Object.keys(events).length,...more}
- Object.entries(printers).forEach(([pid,p],i)=>add('i'+i,pid,'check',8,'',{status:'ready',levels:Object.fromEntries(palette[p.pal].map((c,n)=>[c,i===1&&n===1?12:40+(19*i+25*n)%56]))}))
- add('b','p1','buy',6,'',{item:'ink',color:'C',qty:2,unit:'bottle',cost:18,shop:'Office Supplies'})
- add('c','p3','use',4,'',{item:'boxChip',qty:1,unit:'piece'})
- add('d','p4','issue',3,'Paper keeps jamming in the rear feeder.')
- add('e','p4','send',2,'Check the feed roller.',{shop:'City Printer Service'})
- add('f','p6','use',1,'',{item:'box',qty:1,unit:'piece'})
- add('g','p1','use',0,'',{item:'ink',color:'C',qty:45,unit:'ml',levels:{C:85}})
- return {printers,events}
+
+// Only a verified session with an approved role may open the team dashboard.
+let sdkPromise,F,auth,db,stopAuth,unsubs=[],generation=0,loginAttempt=0,restoreTimer
+let phase='starting',problem='',fleet={},access={},session=null,role='',online=false,busy=false
+let legacy=null,checkingDevice=false
+const allowed=()=>!!session&&phase==='ready'&&['admin','manager','staff'].includes(role)
+const isAdmin=()=>allowed()&&role==='admin'
+const canManage=()=>allowed()&&(role==='admin'||role==='manager')
+const canExport=()=>canManage()
+const keyOf=email=>email.trim().toLowerCase().replaceAll('.',',')
+const validEmail=email=>/^[a-z0-9_+.-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email)&&email.length<=150
+async function routesToAdmin(email){
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(email.toLowerCase()))
+ return Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('')==='184b80932919ca90d0c97c547ec492e76c4e86d479c2e9eb8318f6eed5ae9830'
 }
-function demoData(){try{return JSON.parse(store('demo2'))||sample()}catch{return sample()}}
-// The single-file build keeps records in IndexedDB. The private Site build
-// uses its signed-in account, separate from both Google teams and old previews.
-const hosted=false
-let useSite=hosted,preview=false,revision='',localDB,refreshing=false
-let fleet={},access={},session=null,role='admin',online=false,waiting=true,lastError='',busy=false
-const isAdmin=()=>role==='admin',isDemo=()=>!session&&preview
-const personal=()=>!session&&!preview
-const storageName=()=>session?'Firebase':preview?t('Preview','សាកល្បង'):useSite?t('Private online','ផ្ទាល់ខ្លួន អនឡាញ'):t('This browser','កម្មវិធីរុករកនេះ')
-const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('')
-function openLocal(){
- if(localDB)return Promise.resolve(localDB)
+function bounded(p,ms=14500){
+ let handle
+ return Promise.race([p,new Promise((_,reject)=>handle=setTimeout(()=>reject(Error('timeout')),ms))]).finally(()=>clearTimeout(handle))
+}
+function errorText(e){
+ const m=(e?.code||'')+' '+(e?.message||'')
+ if(/permission.denied|not.authorized/i.test(m))return t('You don’t have permission to do that. Contact your admin.','អ្នកគ្មានសិទ្ធិធ្វើសកម្មភាពនេះទេ។ សូមទាក់ទងអ្នកគ្រប់គ្រង។')
+ if(/unauthorized-domain|operation-not-allowed|invalid-api-key|configuration-not-found/i.test(m))return t('Google sign-in is unavailable on this site. Contact your admin.','មិនអាចចូលជាមួយ Google បានទេ។ សូមទាក់ទងអ្នកគ្រប់គ្រង។')
+ if(/popup-blocked/.test(m))return t('Allow pop-ups for this site, then try again.','សូមអនុញ្ញាតផ្ទាំងលោតឡើង រួចសាកម្តងទៀត។')
+ if(/popup-closed|cancelled-popup/.test(m))return t('Sign-in canceled. You can try again.','បានបោះបង់ការចូល។ អ្នកអាចសាកម្តងទៀត។')
+ if(/conflict/.test(m))return t('This record changed. Reopen it before saving.','ទិន្នន័យបានផ្លាស់ប្ដូរ។ សូមបើកម្ដងទៀត។')
+ if(/photo-missing/.test(m))return t('One or more original photos are missing. The affected reports remain on this device.','ខ្វះរូបថតដើម។ របាយការណ៍ទាំងនោះនៅលើឧបករណ៍នេះ។')
+ if(/storage|quota/i.test(m))return t('Allow site storage and try again.','សូមអនុញ្ញាតការរក្សាទុក ហើយសាកម្ដងទៀត។')
+ return t('Could not connect. Check your internet connection and try again.','មិនអាចភ្ជាប់បានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយសាកម្ដងទៀត។')
+}
+async function loadSDK(){
+ if(F)return
+ if(!sdkPromise)sdkPromise=Promise.all(['app','auth','database'].map(k=>import(sdk+'firebase-'+k+'.js'))).then(([app,a,d])=>{
+  const service=app.initializeApp(firebaseConfig)
+  auth=a.getAuth(service);db=d.getDatabase(service);F={...a,...d}
+ }).catch(e=>{sdkPromise=null;throw e})
+ return sdkPromise
+}
+function signInScreen(){
+ $('#signBrand').innerHTML='<strong>'+icon('printer')+'Printer Info</strong>'+language()
+ const title=phase==='denied'?t('Access required','ត្រូវការសិទ្ធិ'):phase==='failed'&&session?t('Connection interrupted','ការភ្ជាប់បានដាច់'):t('Sign in','ចូលគណនី')
+ const note=phase==='denied'?t('Ask your admin to approve this Google account, then retry.','សូមឱ្យអ្នកគ្រប់គ្រងអនុញ្ញាតគណនី Google នេះ រួចសាកម្ដងទៀត។'):session?t('Checking your access to Printer Info.','កំពុងពិនិត្យសិទ្ធិរបស់អ្នក។'):t('Use your approved Google account to access your printers and reports.','ប្រើគណនី Google ដែលបានអនុញ្ញាត ដើម្បីមើលម៉ាស៊ីនព្រីន និងរបាយការណ៍។')
+ const submit=google+t('Continue with Google','បន្តជាមួយ Google')
+ let controls=''
+ if(location.protocol==='file:')controls=`<a class="btn" href="https://thythet.github.io/printer/">${t('Open Printer Info','បើក Printer Info')}</a>`
+ else if(phase==='signedOut'||phase==='starting')controls=`<button class="btn" data-act="google" type="button" ${phase==='starting'?'disabled':''}>${submit}</button>`
+ else if(phase==='failed'||phase==='denied')controls=btn('retry',t('Try again','សាកម្តងទៀត'),'history')
+ else controls=`<div class="connect-state" role="status">${phase==='popup'?t('Waiting for Google…','កំពុងរង់ចាំ Google…'):t('Connecting…','កំពុងភ្ជាប់…')}</div>`
+ if(session)controls+=btn('logout',t('Sign out','ចាកចេញ'),'','return')
+ $('#signBody').innerHTML=`<h1>${title}</h1><p>${note}</p>${session?'<div class="identity">'+esc(session.email)+'</div>':''}${problem?'<p class="auth-error" role="alert">'+esc(problem)+'</p>':''}${controls}`
+}
+function disconnect(){
+ generation++
+ const stop=unsubs.splice(0);for(const fn of stop)fn()
+ clearTimeout(restoreTimer);clearTimeout(toastTimer)
+ $('#viewer').close();$('#viewer').replaceChildren();modal.close();modal.replaceChildren()
+ $('#toast').textContent='';$('#printout').replaceChildren()
+ session=null;role='';online=false;fleet={};access={};problem='';legacy=null;checkingDevice=false;busy=false
+ screen='home';category=month=printer=filter='';year=currentYear();hidden=false
+ $('#top').classList.remove('profile-compact')
+ window.scrollTo(0,0)
+}
+function signedOut(msg=''){
+ disconnect();phase='signedOut';problem=msg;render()
+}
+function showLoginError(error){
+ phase='failed';problem=errorText(error);render()
+}
+async function startAuth(){
+ const attempt=++loginAttempt
+ if(stopAuth){stopAuth();stopAuth=null}
+ disconnect();phase='starting';render()
+ if(location.protocol==='file:')return
+ try{
+  await bounded(loadSDK())
+  if(attempt!==loginAttempt)return
+  restoreTimer=setTimeout(()=>{if(attempt===loginAttempt&&phase==='starting')showLoginError(Error('timeout'))},12000)
+  stopAuth=F.onAuthStateChanged(auth,u=>{
+   if(attempt!==loginAttempt)return
+   clearTimeout(restoreTimer)
+   if(u)connect(u)
+   else if(phase!=='popup')signedOut()
+  },e=>{if(attempt===loginAttempt){disconnect();showLoginError(e)}})
+ }catch(e){if(attempt===loginAttempt)showLoginError(e)}
+}
+async function googleSignIn(){
+ if(!F||phase!=='signedOut')return
+ const gen=generation
+ phase='popup';problem='';render()
+ try{
+  const provider=new F.GoogleAuthProvider()
+  provider.setCustomParameters({prompt:'select_account'})
+  const result=await F.signInWithPopup(auth,provider)
+  if(gen===generation&&phase==='popup')connect(result.user)
+ }catch(e){if(gen===generation)signedOut(errorText(e))}
+}
+async function logout(){
+ if(!F)return
+ ++loginAttempt
+ if(stopAuth){stopAuth();stopAuth=null}
+ disconnect();phase='signingOut';render()
+ try{await F.signOut(auth);await startAuth()}
+ catch(e){session=auth.currentUser;showLoginError(e)}
+}
+async function connect(u){
+ if(session===u&&['checking','ready'].includes(phase))return
+ disconnect();session=u;phase='checking';render()
+ const gen=generation,email=(u.email||'').trim().toLowerCase()
+ function stop(e){
+  if(gen!==generation)return
+  disconnect();session=u
+  if(e==='denied'){phase='denied';render()}
+  else showLoginError(e)
+ }
+ const watch=(path,cb)=>{
+  const off=F.onValue(F.ref(db,path),snap=>{
+   if(gen===generation)cb(snap.val())
+  },e=>stop(e))
+  if(gen===generation)unsubs.push(off);else off()
+ }
+ let timer
+ const limit=()=>{clearTimeout(timer);timer=setTimeout(()=>stop(Error('timeout')),20000)}
+ limit();unsubs.push(()=>clearTimeout(timer))
+ try{
+  if(!u.emailVerified||!validEmail(email))return stop('denied')
+  const [token,ownerView]=await Promise.all([F.getIdTokenResult(u),routesToAdmin(email)])
+  if(gen!==generation)return
+  if(token.signInProvider!=='google.com'||!token.claims.email_verified||token.claims.email?.toLowerCase()!==email)return stop('denied')
+  let subscribed=false,loaded=false
+  function display(){
+   if(gen!==generation||!online||!loaded||!role)return
+   clearTimeout(timer);phase='ready';render()
+   if(isAdmin()&&!checkingDevice)checkDevice()
+  }
+  function subscribe(next){
+   if(!['admin','manager','staff'].includes(next))return stop('denied')
+   if(subscribed&&role!==next){
+    $('#viewer').close();$('#viewer').replaceChildren();modal.close();modal.replaceChildren()
+    $('#printout').replaceChildren()
+    if(next==='staff'&&screen==='manage')screen='home'
+   }
+   role=next
+   if(subscribed){display();return}
+   subscribed=true
+   watch(root+'/fleet',data=>{fleet=data||{};loaded=true;display()})
+  }
+  watch('.info/connected',value=>{
+   online=value===true
+   if(!online&&phase==='ready'){
+    // Recheck approval before revealing any data after a lost connection.
+    phase='offline';connect(u)
+   }else if(online)display()
+  })
+  if(ownerView)watch(root+'/access',v=>{access=v||{};subscribe('admin')})
+  else watch(root+'/access/'+keyOf(email),v=>subscribe(v==='manager'||v==='staff'?v:null))
+ }catch(e){stop(e)}
+}
+function canWrite(){
+ if(!allowed()||!online||auth.currentUser?.uid!==session.uid)throw Error('offline')
+}
+async function commit(patch,msg,attachment){
+ canWrite()
+ if(!canManage()&&Object.entries(patch).some(([path,entry])=>!/^events\/[^/]+$/.test(path)||!['issue','note'].includes(entry?.kind)))throw Error('permission_denied')
+ if(!isAdmin()&&Object.keys(patch).some(k=>k.endsWith('/deleted')))throw Error('permission_denied')
+ const gen=generation
+ const paths=Object.fromEntries(Object.entries(patch).map(([k,v])=>['fleet/'+k,v]))
+ if(attachment)paths['reportPhotos/'+attachment.id]=attachment.images
+ await F.update(F.ref(db,root),paths)
+ if(gen!==generation)return
+ modal.close();render();toast(msg||t('Saved','បានរក្សាទុក'))
+}
+async function writeLog(kind,data,patch={},photos=[]){
+ canWrite()
+ if(!canManage()&&(!['issue','note'].includes(kind)||Object.keys(patch).length))throw Error('permission_denied')
+ const id=F.push(F.ref(db,root+'/fleet/events')).key
+ const entry={...data,kind,author:session.email,uid:session.uid,at:F.serverTimestamp()}
+ if(entry.cost==='')delete entry.cost
+ patch['events/'+id]=entry
+ if(photos.length)entry.photoCount=photos.length
+ await commit(patch,null,photos.length?{id,images:[...photos]}:null)
+}
+async function writeAccess(key,value){
+ if(!isAdmin()||!['staff','manager',null].includes(value))return
+ canWrite()
+ if(key===keyOf(session.email)||!validEmail(key.replaceAll(',','.'))||key.includes('.'))return
+ const gen=generation
+ await F.set(F.ref(db,root+'/access/'+key),value)
+ if(gen!==generation)return
+ modal.close();toast(t('Access updated','បានកែសិទ្ធិ'))
+}
+async function seed(){
+ if(!isAdmin())return
+ canWrite()
+ const gen=generation
+ await F.runTransaction(F.ref(db,root+'/fleet/printers'),old=>old==null?initialPrinters():undefined,{applyLocally:false})
+ if(gen===generation){modal.close();render()}
+}
+
+
+// The previous device database is read-only. Nothing is shared without confirmation.
+function deviceRead(name){
  return new Promise((resolve,reject)=>{
-  const req=indexedDB.open('printerInfo.personal',1)
-  req.onupgradeneeded=()=>req.result.createObjectStore('records')
-  req.onerror=()=>reject(Error('storage'))
+  const req=indexedDB.open('printerInfo.personal')
+  req.onupgradeneeded=()=>req.transaction.abort()
+  req.onerror=()=>req.error?.name==='AbortError'?resolve(null):reject(Error('storage'))
   req.onblocked=()=>reject(Error('storage'))
   req.onsuccess=()=>{
-   localDB=req.result
-   localDB.onversionchange=()=>{localDB.close();localDB=null}
-   resolve(localDB)
+   const db=req.result
+   try{
+    const get=db.transaction('records','readonly').objectStore('records').get(name)
+    get.onsuccess=()=>resolve(get.result)
+    get.onerror=()=>reject(Error('storage'))
+   }catch{reject(Error('storage'))}
+   finally{db.close()}
   }
  })
 }
-async function localData(key='office',write){
- const db=await openLocal()
- return new Promise((resolve,reject)=>{
-  let result,conflict=false
-  const tx=db.transaction('records',write?'readwrite':'readonly')
-  const obj=tx.objectStore('records'),request=obj.get(key)
-  tx.onabort=()=>reject(Error(conflict?'changed':'storage'))
-  tx.oncomplete=()=>resolve(result)
-  request.onsuccess=()=>{
-   result=request.result
-   if(!write)return
-   if((result?.revision||'')!==write.revision){conflict=true;tx.abort();return}
-   const {office,attachment}=write
-   obj.put(office,key)
-   if(attachment)obj.put(attachment.images,'photos/'+attachment.id)
-   result=office
-  }
- })
-}
-async function privateData(body){
- const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),body?45000:15000)
- try{
-  const res=await fetch('/api/office',{cache:'no-store',signal:ctrl.signal,credentials:'same-origin',
-   ...(body?{method:'POST',headers:{'Content-Type':'application/json','X-Printer-Info':'1'},body:JSON.stringify(body)}:{})})
-  if(res.status===409)throw Error('changed')
-  if(!res.ok||!res.headers.get('content-type')?.includes('application/json'))throw Error('private-save')
-  const data=await res.json()
-  if(typeof data.revision!=='string')throw Error('private-save')
-  return data
- }finally{clearTimeout(timer)}
-}
-function readOffice(data){
- const printers=initialPrinters()
- for(const [id,p] of Object.entries(data?.printers||{}))if(Object.hasOwn(printers,id))Object.assign(printers[id],p)
- revision=data?.revision||''
- fleet={printers,events:data?.events||{}}
-}
-async function openOffice(site=hosted){
- disconnect();session=null;role='admin';preview=false;useSite=site;waiting=true;revision=''
- const gen=generation
- go('home')
- try{
-  const data=await (site?privateData():bounded(localData()))
-  if(gen!==generation)return
-  readOffice(data);online=site
- }catch(e){
-  if(gen!==generation)return
-  lastError=site?t('Could not open your private records. Check your connection and retry.','មិនអាចបើកទិន្នន័យផ្ទាល់ខ្លួនបានទេ។ សូមពិនិត្យអ៊ីនធឺណិត។'):errorText(Error('storage'))
- }finally{
-  if(gen===generation){waiting=false;render()}
- }
-}
-async function refreshOffice(){
- if(!personal()||busy||waiting||lastError||modal.open||refreshing||document.hidden)return
- const gen=generation,before=revision
- refreshing=true
- try{
-  const data=await (useSite?privateData():localData())
-  if(gen!==generation||before!==revision||busy||modal.open)return
-  if((data?.revision||'')!==revision){readOffice(data);render()}
- }catch{if(gen===generation&&useSite)toast(t('Could not refresh. Check your connection.','មិនអាចធ្វើបច្ចុប្បន្នភាពបានទេ។'))}
- finally{refreshing=false}
-}
-function applyPatch(patch){
- const next=structuredClone(fleet)
- for(const [path,v] of Object.entries(patch)){
-  const keys=path.split('/'),key=keys.pop(),obj=keys.reduce((o,k)=>o[k]??={},next)
-  if(v===null)delete obj[key];else obj[key]=v
- }
- return next
-}
-async function savePersonal(patch,attachment){
+async function checkDevice(){
+ checkingDevice=true
  const gen=generation
  try{
-  let data
-  if(useSite)data=await privateData({revision,patch,attachment})
-  else{
-   const office={...applyPatch(patch),revision:uid()}
-   data=await localData('office',{revision,office,attachment})
-  }
-  if(gen===generation)readOffice(data)
- }catch(e){
-  if(e.message==='changed'&&gen===generation){
-   const current=await (useSite?privateData():localData())
-   if(gen===generation){readOffice(current);render()}
-  }
-  throw e
+  const prior=await deviceRead('office')
+  if(!isAdmin()||gen!==generation||!prior?.printers)return
+  legacy=prior
+  if(screen==='account'||!list().length)render()
+  if(importPlan().needed)toast(t('Device records found. Open Account to import.','បានរកឃើញទិន្នន័យលើឧបករណ៍។ សូមបើកគណនីដើម្បីនាំចូល។'))
+ }catch{if(isAdmin()&&gen===generation){legacy={unavailable:true};render()}}
+}
+function importPlan(){
+ const printers=initialPrinters(),changes={}
+ const keys=['name','link','variant','note','photo']
+ for(const [id,base] of Object.entries(printers)){
+  const local=legacy?.printers?.[id]
+  if(!local)continue
+  const patch={}
+  for(const k of keys)if(typeof local[k]==='string'&&local[k]!==base[k]&&local[k]!==fleet.printers?.[id]?.[k])patch[k]=local[k]
+  if(Object.keys(patch).length)changes[id]=patch
  }
+ const entries=Object.entries(legacy?.events||{}).filter(([id,e])=>/^s[a-f0-9]{32}$/.test(id)&&!fleet.events?.[id]&&Object.hasOwn(printers,e.pid))
+ return {entries,changes,needed:!!(entries.length||Object.keys(changes).length)}
+}
+function deviceButton(){
+ if(!isAdmin()||!legacy||(!legacy.unavailable&&!importPlan().needed))return ''
+ return choice('import','upload',t('Import device records','នាំចូលទិន្នន័យពីឧបករណ៍'),t('Review reports and printer photos','ពិនិត្យរបាយការណ៍ និងរូបថតម៉ាស៊ីន'))
+}
+function importPage(){
+ if(!isAdmin()||!legacy)return
+ const title=t('Import device records','នាំចូលទិន្នន័យពីឧបករណ៍')
+ if(legacy.unavailable)return show(title,errorText(Error('storage')),t('Try again','សាកម្ដងទៀត'),async()=>{modal.close();legacy=null;await checkDevice()})
+ const plan=importPlan(),count=plan.entries.length,n=Object.keys(plan.changes).length
+ const conflicts=Object.keys(plan.changes).filter(id=>Object.keys(plan.changes[id]).some(k=>{
+  const current=fleet.printers?.[id]?.[k]
+  return current&&current!==initialPrinters()[id][k]
+ }))
+ show(title,`<strong>${t(count+(count===1?' report':' reports')+' · '+n+(n===1?' printer profile':' printer profiles'),'របាយការណ៍ '+count+' · ព័ត៌មានម៉ាស៊ីន '+n)}</strong>
+ <p>${t('Share these records and their photos with your approved team? The originals will stay on this device. Existing team edits will be kept.','ចែករំលែកទិន្នន័យ និងរូបថតជាមួយក្រុមឬទេ? ឯកសារដើមនៅតែរក្សាទុកលើឧបករណ៍នេះ។ ការកែសម្រួលរបស់ក្រុមនឹងរក្សាទុកដដែល។')}</p>
+ ${conflicts.length?`<p class="note">${t('Conflicting profile fields will stay on this device.','ព័ត៌មានម៉ាស៊ីនដែលខុសគ្នានឹងនៅតែលើឧបករណ៍នេះ។')} ${esc(conflicts.map(id=>fleet.printers[id].name).join(', '))}</p>`:''}`,t('Import','នាំចូល'),()=>importDevice(plan))
+}
+async function importDevice({entries,changes}){
+ const gen=generation,base=initialPrinters()
+ const check=()=>{if(gen!==generation||!isAdmin())throw Error('permission_denied');canWrite()}
+ check()
+ await F.runTransaction(F.ref(db,root+'/fleet/printers'),old=>{
+  check()
+  const next={...base,...old}
+  for(const [id,patch] of Object.entries(changes)){
+   next[id]={...next[id]}
+   for(const [k,v] of Object.entries(patch)){
+    if(!next[id][k]||next[id][k]===base[id][k])next[id][k]=v
+   }
+  }
+  return next
+ },{applyLocally:false})
+ let missing=false
+ for(const [id,record] of entries){
+  check()
+  if(fleet.events?.[id])continue
+  const e={...record,author:session.email,uid:session.uid}
+  if(e.cost==='')delete e.cost
+  const patch={['fleet/events/'+id]:e}
+  if(e.photoCount){
+   const images=await deviceRead('photos/'+id)
+   if(!Array.isArray(images)||images.length!==e.photoCount){missing=true;continue}
+   patch['reportPhotos/'+id]=images
+  }
+  check()
+  await F.update(F.ref(db,root),patch)
+ }
+ check()
+ if(missing)throw Error('photo-missing')
+ modal.close();render();toast(t('Device import complete','បាននាំចូលទិន្នន័យរួចរាល់'))
 }
 
 const events=(deleted=false)=>Object.entries(fleet.events||{}).filter(([,e])=>!!e.deleted===deleted).map(([id,e])=>({...e,id})).sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at||b.id.localeCompare(a.id))
@@ -607,27 +849,27 @@ function toast(msg){clearTimeout(toastTimer);$('#toast').textContent=msg;toastTi
 const noData=()=>`<div class="panel empty">${t('No records yet','មិនទាន់មានទិន្នន័យ')}</div>`
 const heading=(s,a='')=>`<div class="between page-head"><h1>${esc(s)}</h1>${a}</div>`
 const area=(s,a='')=>`<div class="between headline"><h2>${s}</h2>${a}</div>`
-const profile=()=>session?session.displayName||session.email:preview?t('Sample office','ការិយាល័យគំរូ'):'Thy Thet'
+const profile=()=>session.displayName||session.email
 const language=()=>`<div class="ps-language-switch">${['en','kh'].map(k=>btn('lang:'+k,k.toUpperCase(),'','ps-language-btn '+(lang===k?'active':''))).join('')}</div>`
 function shell(){
  const all=list(),count=all.filter(p=>['repair','low','problem'].includes(p.state)).length
  const initials=profile().split(' ').map(s=>s[0]).join('').slice(0,2).toUpperCase()
  $('#top').innerHTML=`<div class="ps-topbar-inner"><button data-act="nav:home" class="brand">${icon('printer')}Printer Info</button>
- <button data-act="nav:account" class="ps-profile-chip ${!isDemo()?'live':''}"><div class="ps-profile-avatar ${isDemo()?'demo':online?'':'off'}">${session?.photoURL?`<img src="${esc(session.photoURL)}" alt="">`:esc(initials)}</div>
- <div class="ps-profile-copy"><div class="ps-profile-name">${esc(profile())}</div><div class="ps-profile-email">${!session?storageName():online?t('Online','អនឡាញ'):t('Reconnecting…','កំពុងភ្ជាប់…')} · ${L(role)}</div></div></button>
- ${isDemo()?btn('login',google+t('Sign in','ចូល'),'','join'):''}
+ <button data-act="nav:account" class="ps-profile-chip live"><div class="ps-profile-avatar ${online?'':'off'}">${session?.photoURL?`<img src="${esc(session.photoURL)}" alt="">`:esc(initials)}</div>
+ <div class="ps-profile-copy"><div class="ps-profile-name">${esc(profile())}</div><div class="ps-profile-email">${online?t('Online','អនឡាញ'):t('Reconnecting…','កំពុងភ្ជាប់…')} · ${L(role)}</div></div></button>
+
  <div class="ps-top-actions">${tool('nav:home','home',L('home'),'ps-circle-btn '+(screen==='home'?'active':''))}
  ${btn('alerts',count?`<span class="notification-count">${count}</span>`:'','bell','ps-circle-btn')}
  ${tool('nav:reports','note',L('reports'),'ps-circle-btn '+(screen==='reports'?'active':''))}${language()}</div></div>`
  $('[data-act="alerts"]').setAttribute('aria-label',t('Alerts','ការជូនដំណឹង'))
- $('nav').innerHTML=['home','printers','report','manage','account'].map(k=>btn(k==='report'?'report':'nav:'+k,`<span>${L(k)}</span>`,names[k][2],'bottom-tab '+(k==='report'?'create-tab ':'' )+(screen===k?'active':''))).join('')
+ $('nav').innerHTML=['home','printers','report',canManage()?'manage':'reports','account'].map(k=>btn(k==='report'?'report':'nav:'+k,`<span>${L(k)}</span>`,names[k][2],'bottom-tab '+(k==='report'?'create-tab ':'' )+(screen===k?'active':''))).join('')
 }
 function home(){
  const ps=list(),items=events().slice(0,4)
  return `<section class="pro-balance-card"><div class="pro-balance-top"><div><div class="pro-balance-title">${t('Office overview','ទិដ្ឋភាពទូទៅ')}</div>
  <div class="pro-balance-value">${hidden?'••••':t(ps.length+' printers','ម៉ាស៊ីនព្រីន '+ps.length+' គ្រឿង')}</div></div>
  ${tool('hide',hidden?'eye':'hide',t('Toggle summary','បង្ហាញ ឬលាក់សង្ខេប'),'pro-privacy-btn')}</div>
- <div class="pro-balance-mode-row"><span class="pro-balance-chip">${!session?storageName():t('Office','ការិយាល័យ')}</span><span class="pro-balance-meta">${dt(date())}</span></div>
+ <div class="pro-balance-mode-row"><span class="pro-balance-chip">${t('Office','ការិយាល័យ')}</span><span class="pro-balance-meta">${dt(date())}</span></div>
  <div class="pro-summary">${['ready','problem','repair'].map(k=>btn('filter:'+k,`<span class="round">${icon(names[k][2])}</span><span><small>${L(k)}</small><strong>${hidden?'••':ps.filter(p=>matches(p,k)).length}</strong></span>`,'','pro-summary-card '+k)).join('')}</div>
  ${ps.some(p=>p.state==='unknown')?btn('filter:unknown',ps.filter(p=>p.state==='unknown').length+' · '+L('unknown'),'info','link section'):''}</section>
  <div class="pro-grid">${['printers','reports','supplies','repairs'].map(k=>btn('nav:'+k,`<i>${icon(names[k][2])}</i><b>${L(k)}</b>`,'','pro-action')).join('')}</div>
@@ -696,13 +938,13 @@ function reports(){
   let k=L(e.item)+' · '+L(e.unit);totals[k]=(totals[k]||0)+Number(e.qty)
  }
  return heading(L(screen),btn('report',L('report'),'plus'))+`<div class="stack">
- ${sup&&isAdmin()?pair(btn('record:buy',L('buy'),'box'),btn('record:use',L('use'),'drop')):''}
+ ${sup&&canManage()?pair(btn('record:buy',L('buy'),'box'),btn('record:use',L('use'),'drop')):''}
  <div class="panel pad stack tools">
  ${pair(field(t('Year','ឆ្នាំ'),select('year',years.map(k=>[k,k]),year)),field(t('Month','ខែ'),select('month',[['',t('All months','គ្រប់ខែ')],...months],month)))}
  ${select('printer',[['',t('All printers','ម៉ាស៊ីនទាំងអស់')],...printerList()],printer,'aria-label="'+L('printers')+'"')}
  <div class="between">${select('category',[['',t('All types','ប្រភេទទាំងអស់')],...kindsFor().map(k=>[k,verb(k)])],category,'aria-label="'+t('Type','ប្រភេទ')+'"') }
  ${btn('clear',t('Clear','សម្អាត'),'filter','link')}</div>
- <div class="grid3 exports">${btn('xlsx','Excel','sheet','btn primary')}${btn('csv','CSV','download')}${btn('print',t('Print','បោះពុម្ព'),'printer')}</div></div>
+ ${canExport()?`<div class="grid3 exports">${btn('xlsx','Excel','sheet','btn primary')}${btn('csv','CSV','download')}${btn('print',t('Print','បោះពុម្ព'),'printer')}</div>`:''}</div>
  ${open.length?`<h3>${t('Open now','បញ្ហាបច្ចុប្បន្ន')}</h3><div class="panel">${open.map(printerRow).join('')}</div>`:''}
  <div class="panel pad stack"><div class="period-summary" aria-live="polite">
  <strong>${esc(periodName())}</strong><strong class="amount">${cash(total(log))}</strong>
@@ -712,12 +954,14 @@ function reports(){
  ${rows(log)}</div>`
 }
 function download(text,name,type){
+ if(!canExport())return
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 const levelsText=e=>Object.entries(e.levels||{}).map(([k,v])=>k+' '+v+'%').join(' · ')
 const statusText=e=>e.status==='problem'?t('Has a problem','មានបញ្ហា'):L(e.status)
 const reportFile=()=>['Printer-Info',screen,period(),printer,category].filter(Boolean).join('-')
 function csv(){
+ if(!canExport())return
  const data=selected()
  if(!data.length)return toast(t('No records to export.','គ្មានទិន្នន័យសម្រាប់នាំចេញ។'))
  const headers=t('Date|Printer|Variant|Activity|Supply|Color|Qty|Unit|Cost (USD)|Shop|Notes|Levels (%)|Status|Reported by|Photos|Printer ID','កាលបរិច្ឆេទ|ម៉ាស៊ីនព្រីន|ប្រភេទ|សកម្មភាព|សម្ភារៈ|ពណ៌|ចំនួន|ឯកតា|តម្លៃ (USD)|ហាង|កំណត់ត្រា|កម្រិត (%)|ស្ថានភាព|អ្នករាយការណ៍|រូបថត|លេខសម្គាល់').split('|')
@@ -735,7 +979,7 @@ function csv(){
 function reportData(){
  const items=selected()
  return {title:({reports:t('Printer activity','សកម្មភាពម៉ាស៊ីនព្រីន'),repairs:L('repairs'),supplies:L('supplies')})[screen]+'  /  '+periodName(),file:reportFile(),period:periodName(),
-  label:(isDemo()?t('Sample data','ទិន្នន័យគំរូ'):'Printer Info')+'   ·   '+t('Report','របាយការណ៍'),scope:scope(),
+  label:'Printer Info'+'   ·   '+t('Report','របាយការណ៍'),scope:scope(),
   total:total(items),summary:items.length+' '+t(items.length===1?'record':'records','កំណត់ត្រា')+'   ·   '+t('Total cost','តម្លៃសរុប'),
   heads:t('Photo|Date|Printer|Activity|Details|Reported by|Cost (USD)','រូបថត|កាលបរិច្ឆេទ|ម៉ាស៊ីនព្រីន|សកម្មភាព|ព័ត៌មានលម្អិត|អ្នករាយការណ៍|តម្លៃ (USD)').split('|'),
   lines:items.map(e=>{
@@ -746,7 +990,7 @@ function reportData(){
   })}
 }
 function preparePrint(){
- if(waiting||lastError||!['reports','supplies','repairs'].includes(screen))return
+ if(!canExport()||!['reports','supplies','repairs'].includes(screen))return
  const r=reportData(),root=$('#printout')
  root.innerHTML=`<header><div><b>${esc(r.label)}</b><h1>${esc(r.title)}</h1>${esc(r.scope)}</div><div>${esc(r.summary)}<h2>${cash(r.total)}</h2></div></header>
  <table><colgroup>${[8,11,17,13,26,15,10].map(n=>`<col style="width:${n}%">`).join('')}</colgroup><thead><tr>${r.heads.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead>
@@ -756,13 +1000,14 @@ function preparePrint(){
 window.addEventListener('beforeprint',()=>{if(!$('#printout').hasChildNodes())preparePrint()})
 window.addEventListener('afterprint',()=>$('#printout').replaceChildren())
 async function printReport(){
+ if(!canExport())return
  if(!selected().length)return toast(t('No records to print.','គ្មានទិន្នន័យសម្រាប់បោះពុម្ព។'))
  const gen=generation
  preparePrint()
  const out=$('#printout')
  const pics=[...out.querySelectorAll('img')]
  await bounded(Promise.all(pics.map(pic=>pic.decode().catch(()=>{}))),5000).catch(()=>{})
- if(gen===generation&&out.hasChildNodes()&&!modal.open)window.print()
+ if(gen===generation&&canExport()&&out.hasChildNodes()&&!modal.open)window.print()
 }
 
 
@@ -770,6 +1015,7 @@ async function printReport(){
 // Write standard spreadsheet parts directly so single-file and private editions
 // can both export without contacting a third-party conversion service.
 function excelOptions(){
+ if(!canExport())return
  if(!selected().length)return toast(t('No records to export.','គ្មានទិន្នន័យសម្រាប់នាំចេញ។'))
  show(t('Excel report','របាយការណ៍ Excel'),`<div><strong>${esc(periodName())}</strong><br><small>${esc(scope())}</small></div>
  <div class="panel excel-options">
@@ -797,6 +1043,7 @@ async function reportPhoto(p){
  }
 }
 async function excelReport(inCell){
+ if(!canExport())return
  const r=reportData(),gen=generation,form=modal.querySelector('form')
  if(!r.lines.length||!form)return
  const buttons=form.querySelectorAll('button')
@@ -806,7 +1053,7 @@ async function excelReport(inCell){
  try{
   const list=[...new Map(r.lines.map(x=>[x.pid,x.p])).entries()]
   const pics=await Promise.all(list.map(async ([id,p])=>({id,name:full(p),...await reportPhoto(p)})))
-  if(!form.isConnected||!modal.open||gen!==generation)return
+  if(!canExport()||!form.isConnected||!modal.open||gen!==generation)return
   const workbook=makeWorkbook(r,pics,inCell)
   download(workbook,r.file+(inCell?'':'-compatible')+'.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
   modal.close()
@@ -945,6 +1192,7 @@ function makeWorkbook(r,pics,inCell){
 }
 
 function show(title,html,save,handler){
+ if(!allowed())return
  modal.innerHTML=`<div class="between bar"><h2 id="dialogTitle">${esc(title)}</h2>${tool('close','x',t('Close','បិទ'))}</div><form><div class="stack pad">${html}<div class="error" role="alert" hidden></div></div>
  ${save?`<div class="between foot">${btn('close',t('Cancel','បោះបង់'))}<button type="submit" class="btn primary">${save}</button></div>`:''}</form>`
  fillModels(modal)
@@ -956,12 +1204,11 @@ function show(title,html,save,handler){
   catch(error){
    if(!f.isConnected)return
    if(error.message==='changed')f.dataset.stale='1'
-   const denied=f.querySelector('.attach .thumbs img')&&/permission.denied/i.test(error?.code+' '+error?.message)
-   fail(denied?t('Report not saved. Ask the admin to check team access and publish the new photo rules in Firebase.','មិនបានរក្សាទុករបាយការណ៍ទេ។ សូមឱ្យអ្នកគ្រប់គ្រងពិនិត្យសិទ្ធិ និងដាក់ច្បាប់រូបថតថ្មីក្នុង Firebase។'):errorText(error))
+   fail(errorText(error))
   }
   finally{busy=false;b.disabled=!!f.dataset.stale;b.textContent=label}
  }
- modal.oncancel=ev=>{if(busy&&!session)ev.preventDefault()}
+ modal.oncancel=ev=>{if(busy)ev.preventDefault()}
  modal.onclose=()=>{if(!modal.open)modal.replaceChildren()}
  if(!modal.open)modal.showModal()
  modal.scrollTop=0
@@ -974,7 +1221,7 @@ function fail(message){
 }
 const saveText=()=>t('Save','រក្សាទុក')
 function printerPhoto(p){
- if(!isAdmin())return photo(p,true)+'<small>'+t('Ask the admin to change this printer photo. You can attach photos to a report.','សូមឱ្យអ្នកគ្រប់គ្រងប្ដូររូបថតម៉ាស៊ីន។ អ្នកអាចភ្ជាប់រូបក្នុងរបាយការណ៍។')+'</small>'
+ if(!canManage())return photo(p,true)+'<small>'+t('Ask your manager to change this profile photo. You can attach photos to a report.','សូមឱ្យប្រធានប្ដូររូបថតម៉ាស៊ីន។ អ្នកអាចភ្ជាប់រូបក្នុងរបាយការណ៍។')+'</small>'
  return btn('photo:'+p.id,photo(p,true)+'<span>'+icon('camera')+(p.photo?t('Change photo','ប្ដូររូបថត'):t('Add printer photo','បន្ថែមរូបថតម៉ាស៊ីន'))+'</span>','','change-photo')
 }
 function detail(id){
@@ -985,8 +1232,8 @@ function detail(id){
  ${p.note?`<p class="note">${esc(p.note)}</p>`:''}
  ${issue&&['repair','problem'].includes(p.state)?`<p class="note"><strong>${esc(issue.shop||verb(issue.kind))} · ${dt(issue.date)}</strong>${esc(issue.note)}</p>`:''}
  <div class="between"><h3>${L(p.img===5?'toner':'ink')} (%)</h3><small>${t('Low at 15%','កម្រិតទាប 15%')}</small></div><div class="meters">${meters}</div>
- ${isAdmin()?pair(btn('check:'+id,L('check'),'ready','btn primary'),btn('edit:'+id,t('Edit details','កែព័ត៌មាន'),'edit')):''}
- <div class="row">${btn('report:'+id,L('report'),'plus','btn grow')}${isAdmin()?btn('record:'+(p.repair?'back':p.state==='low'?'use':'send')+':'+id,p.repair?L('back'):p.state==='low'?L('use'):L('send'),'','btn grow'):''}</div>
+ ${canManage()?pair(btn('check:'+id,L('check'),'ready','btn primary'),btn('edit:'+id,t('Edit details','កែព័ត៌មាន'),'edit')):''}
+ <div class="row">${btn('report:'+id,L('report'),'plus','btn grow')}${canManage()?btn('record:'+(p.repair?'back':p.state==='low'?'use':'send')+':'+id,p.repair?L('back'):p.state==='low'?L('use'):L('send'),'','btn grow'):''}</div>
  <h3>${L('reports')} (${p.logs.length})</h3>${rows(p.logs)}`)
 }
 // Only a count travels with the history. Fetch the photos when this report opens.
@@ -1051,16 +1298,16 @@ function attachPhotos(f){
 async function loadPhotos(id,count){
  const box=$('#reportPhotos'),gen=generation
  try{
-  const pics=personal()?(useSite?fleet.events[id].pictures:await localData("photos/"+id)):isDemo()?fleet.reportPhotos?.[id]:(await bounded(F.get(F.ref(db,root+'/reportPhotos/'+id)))).val()
+  const pics=(await bounded(F.get(F.ref(db,root+'/reportPhotos/'+id)))).val()
   if(!box.isConnected||!modal.open||gen!==generation)return
-  if(!Array.isArray(pics)||pics.length!==count||!pics.every(s=>typeof s==='string'&&s.length<=240000&&(personal()&&useSite?/^\/api\/photo\/[a-f0-9-]{36}$/.test(s):/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(s))))throw Error()
+  if(!Array.isArray(pics)||pics.length!==count||!pics.every(s=>typeof s==='string'&&s.length<=240000&&(/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(s))))throw Error()
   box.className='thumbs';thumbs(box,pics)
  }catch{
   if(box.isConnected&&modal.open&&gen===generation)box.innerHTML=`<small>${t('Photos unavailable.','មិនអាចបង្ហាញរូបបានទេ។')}</small> `+btn('event:'+id,t('Retry','សាកម្ដងទៀត'))
  }
 }
 function eventView(id){
- const e=fleet.events[id];if(!e)return
+ const e=fleet.events[id];if(!e||(e.deleted&&!isAdmin()))return
  const p=fleet.printers[e.pid]
  show(verb(e.kind),`<strong>${esc(full(p))}</strong><small>${dt(e.date)} · ${esc(e.author)}</small><div class="note">${esc(describe(e)||verb(e.kind))}</div>${e.cost?`<h2>${cash(e.cost)}</h2>`:''}
  ${e.photoCount?`<div id="reportPhotos" aria-live="polite">${t('Loading photos…','កំពុងផ្ទុករូបថត…')}</div>`:''}${btn('detail:'+e.pid,L('printers'),'printer')}
@@ -1069,12 +1316,12 @@ function eventView(id){
 }
 function newReport(id){
  const p=id&&byId(id)
- let keys=isAdmin()?['issue','check','buy','use','send','back','fixed','note']:['issue','note']
+ let keys=canManage()?['issue','check','buy','use','send','back','fixed','note']:['issue','note']
  if(p)keys=keys.filter(k=>k==='back'?p.repair:k==='send'?!p.repair:k==='fixed'?p.state==='problem':true)
  show(t('New report','របាយការណ៍ថ្មី'),(p?`<strong>${esc(full(p))}</strong>`:'')+'<div class="panel">'+keys.map(k=>choice((k==='check'?'check:':'record:'+k+':')+(id||''),names[k][2],L(k),'','',names[k][3])).join('')+'</div>')
 }
 function addRecord(kind,id){
- if(!isAdmin()&&!['issue','note'].includes(kind))return
+ if(!canManage()&&!['issue','note'].includes(kind))return
  const buy=kind==='buy',use=kind==='use',supply=buy||use,send=kind==='send',back=kind==='back',fixed=kind==='fixed'
  const items=list().filter(p=>back?p.repair:send?!p.repair:fixed?p.state==='problem':true)
  if(!items.length)return show(L(kind),noData())
@@ -1117,7 +1364,7 @@ function addRecord(kind,id){
 
 
 function checkStatus(id){
- if(!isAdmin())return
+ if(!canManage())return
  const f=show(L('check'),field(L('printers'),select('pid',printerList(),id))+'<div class="stack" id="checking"></div>'+photoPicker(),saveText(),async d=>{
   const p=byId(d.pid)
   if(d.status==='problem'&&!d.note.trim())return fail(t('Describe the issue.','សូមបញ្ជាក់បញ្ហា។'))
@@ -1136,37 +1383,6 @@ function checkStatus(id){
  }
  f.elements.pid.onchange=sync;sync()
 }
-// A small compressed image is stored with each printer by default.
-// Cloudinary is optional, never enabled for sample data, and scoped to the admin's browser.
-const photoKey=()=> 'storage:'+firebaseConfig.projectId+':'+session?.uid
-function photoSettings(){
- if(!isAdmin()||!session)return null
- try{return JSON.parse(store(photoKey()))||null}catch{return null}
-}
-function storageDialog(){
- if(!isAdmin()||!session)return
- const settings=photoSettings()
- const f=show(t('Photo storage','កន្លែងរក្សារូបថត'),
- field(t('New printer photos','រូបថតម៉ាស៊ីនថ្មី'),select('provider',[['firebase','Firebase Realtime Database'],['cloud','Cloudinary']],settings?'cloud':'firebase'))+
- `<p class="note">${t('Firebase saves a small compressed photo with each printer. Choosing Cloudinary sends new photos to your Cloudinary account and saves the returned image links. Anyone with a public link may be able to view it. This setting is for printer profiles on this browser. Report photos always use Firebase.','Firebase រក្សាទុករូបថតតូចៗ។ បើជ្រើស Cloudinary រូបថ្មីនឹងផ្ញើទៅគណនី Cloudinary ហើយរក្សាតំណរូបថត។ អ្នកមានតំណសាធារណៈអាចមើលរូបបាន។ ការកំណត់នេះសម្រាប់តែរូបម៉ាស៊ីនក្នុងកម្មវិធីរុករកនេះ។ រូបថតរបាយការណ៍តែងតែរក្សាទុកនៅ Firebase។')}</p>
- <div class="stack" id="cloudFields">${field('Cloud name',input('cloud',settings?.cloudName,'maxlength="90"'))}${field('Unsigned upload preset',input('preset',settings?.uploadPreset,'maxlength="120"'))}</div>`,saveText(),d=>{
-  const enabled=d.provider==='cloud'
-  if(enabled&&(!/^[a-zA-Z0-9_-]+$/.test(d.cloud)||!d.preset.trim()))return fail(t('Check the cloud name and preset.','សូមពិនិត្យឈ្មោះ និង preset។'))
-  if(!store(photoKey(),enabled?JSON.stringify({cloudName:d.cloud,uploadPreset:d.preset.trim()}):''))throw Error('storage')
-  modal.close();render();toast(t('Storage updated','បានកែការរក្សាទុក'))
- })
- const refresh=()=>$('#cloudFields').hidden=f.elements.provider.value!=='cloud'
- f.elements.provider.onchange=refresh;refresh()
-}
-async function uploadCloudinaryImage(file,{cloudName,uploadPreset}){
- const form=new FormData()
- form.append('file',file);form.append('upload_preset',uploadPreset);form.append('folder','printer-info/printers')
- const res=await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/image/upload`,{method:'POST',body:form,signal:AbortSignal.timeout(20000)})
- const data=await res.json()
- if(!res.ok||!data.secure_url?.startsWith('https://res.cloudinary.com/'))throw Error('Cloudinary')
- return data.secure_url
-}
-
 function pictureError(file){
  if(!file.size)return t('That file is empty. Choose another photo.','ឯកសារនេះទទេ។ សូមជ្រើសរូបផ្សេង។')
  if(file.size>32000000)return t('Choose a photo under 32 MB.','សូមជ្រើសរូបថតតូចជាង 32 MB។')
@@ -1210,12 +1426,12 @@ function acceptDroppedPhotos(form,zone,add){
  }
 }
 function edit(id,onlyPhoto=false){
- if(!isAdmin())return
+ if(!canManage())return
  const p=byId(id),pid='printers/'+id+'/'
  if(!p)return
- const cloud=photoSettings(),gen=generation
+ const gen=generation
  let src=p.photo||''
- const choose=t('Choose photo','ជ្រើសរូបថត'),take=t('Take photo','ថតរូប'),storage=cloud?'Cloudinary':storageName()
+ const choose=t('Choose photo','ជ្រើសរូបថត'),take=t('Take photo','ថតរូប'),storage=t('Shared with your team','ចែករំលែកជាមួយក្រុម')
  const title=onlyPhoto?t('Printer photo','រូបថតម៉ាស៊ីន'):L('edit')
  const f=show(title,`<div class="photo-tools">
  ${onlyPhoto?'<strong>'+esc(full(p))+'</strong>':''}
@@ -1232,9 +1448,7 @@ function edit(id,onlyPhoto=false){
    const patch={}
    for(const [k,v] of Object.entries(d))if(v.trim()!==p[k])patch[pid+k]=v.trim()
    if((p.photo||'')!==src){
-    let next=src
-    if(cloud&&src){canWrite();next=await uploadCloudinaryImage(src,cloud);if(gen!==generation||!f.isConnected)return}
-    patch[pid+'photo']=next||null
+    patch[pid+'photo']=src||null
    }
    if(!Object.keys(patch).length)return modal.close()
    const note=onlyPhoto?(src?t('Printer photo updated','បានកែរូបថតម៉ាស៊ីន'):t('Default photo restored','បានស្ដាររូបដើម')):d.note.trim()||d.name.trim()
@@ -1273,7 +1487,7 @@ function edit(id,onlyPhoto=false){
 
 function manage(){
  return heading(L('manage'))+`<div class="stack"><div class="panel">
- ${choice('nav:printers','printer',L('printers'),isAdmin()?t('Edit details, photos and status','កែព័ត៌មាន រូបថត និងស្ថានភាព'):'')}
+ ${choice('nav:printers','printer',L('printers'),canManage()?t('Edit details, photos and status','កែព័ត៌មាន រូបថត និងស្ថានភាព'):'')}
  ${choice('nav:reports','history',L('reports'),t('History, Excel, CSV and print','ប្រវត្តិ Excel, CSV និងបោះពុម្ព'))}
  ${choice('nav:supplies','box',L('supplies'),t('Ink, toner, chips and maintenance boxes','ទឹកថ្នាំ ឈីប និងប្រអប់ទឹកថ្នាំសំណល់'))}
  ${choice('nav:repairs','wrench',L('repairs'),t('Issues, repair shops and costs','បញ្ហា ហាងជួសជុល និងតម្លៃ'))}</div>
@@ -1281,226 +1495,60 @@ function manage(){
  ${choice('recovery','history',t('Recovery','ស្ដារទិន្នន័យ'),events(true).length+' · '+L('reports'))}</div>`:''}</div>`
 }
 function account(){
- const demo=isDemo()
  return heading(L('account'))+`<div class="stack">
- <div class="panel pad stack"><div class="between"><strong>${esc(profile())}</strong><small>${L(role)}</small></div><div class="grow">${demo?t('Sample data stays in this browser.','ទិន្នន័យគំរូរក្សាទុកនៅក្នុងកម្មវិធីរុករកនេះ។'):session?esc(session.email):useSite?t('Your records and photos are saved to this private site. Firebase team records are separate.','ទិន្នន័យ និងរូបថតត្រូវបានរក្សាទុកនៅលើគេហទំព័រឯកជននេះ ដាច់ពីក្រុម Firebase។'):t('Saved in this browser only. Clearing site data removes these records and photos.','ទិន្នន័យ និងរូបថតស្ថិតក្នុងកម្មវិធីរុករកនេះតែប៉ុណ្ណោះ។')}</div>
- ${!session?btn('login',google+t('Open Firebase team','បើកក្រុម Firebase')):btn('logout',t('Sign out','ចាកចេញ'),'exit')}
- ${demo||(!session&&hosted&&!useSite)?btn('personal',t('Back to my printers','ត្រឡប់ទៅម៉ាស៊ីនរបស់ខ្ញុំ'),'printer','btn primary'):''}
- ${personal()&&store('demo2')?btn('oldPreview',t('Open previous preview','បើកទិន្នន័យគំរូចាស់'),'history'):''}</div>
+ <div class="panel pad stack"><div class="between"><strong>${esc(profile())}</strong><small>${L(role)}</small></div>
+ <div class="account-id">${esc(session.email)}</div>
+ ${btn('logout',t('Sign out','ចាកចេញ'),'exit')}</div>
+ ${isAdmin()?`<div class="panel">${teamButton()}${deviceButton()}</div>`:''}
  <div class="panel">${choice('theme','grid',t('Appearance','រូបរាង'),theme.replaceAll('-',' '))}
  ${choice('lang:'+(lang==='kh'?'en':'kh'),'note',t('Language','ភាសា'),t('English / ខ្មែរ','ខ្មែរ / English'))}
- ${isAdmin()&&session?choice('storage','upload',t('Photo storage','កន្លែងរក្សារូបថត'),photoSettings()?'Cloudinary':'Firebase'):''}
- ${choice('install','download',t('Add to phone','បន្ថែមទៅទូរសព្ទ'))}
- ${isAdmin()?choice('setup','gear',t('Firebase setup','ដំឡើង Firebase'),'printer-info-report'):''}</div>
- ${demo?`<div class="panel">${choice('previewRole','user',t('Preview as','សាកល្បងជា'),L(role))}${choice('reset','history',t('Restore sample data','ស្ដារទិន្នន័យគំរូ'))}</div>`:''}
+ ${choice('install','download',t('Add to phone','បន្ថែមទៅទូរសព្ទ'))}</div>
  </div>`
 }
-function appearance(){
- show(t('Appearance','រូបរាង'),'<div class="themes">'+Object.entries(themes).map(([k,[c]])=>btn('theme:'+k,`<i style="background:linear-gradient(100deg,${c.join(',')})"></i>${k.replaceAll('-',' ').replace(/\b\w/g,ch=>ch.toUpperCase())}`,'',k===theme?'on':'')).join('')+'</div>')
+function teamButton(){
+ return choice('access','user',t('Team access','សិទ្ធិក្រុម'),t('Approve Google accounts and assign roles','កំណត់សិទ្ធិប្រធាន និងបុគ្គលិក'))
 }
 function render(){
  document.documentElement.lang=t('en','km')
- shell()
+ const active=allowed()
+ $('#app').hidden=!active;$('#gate').hidden=active
+ document.body.classList.toggle('can-export',canExport())
  $('#printout').replaceChildren()
- if(personal()&&lastError)page.innerHTML=`<div class="panel pad stack"><h2>${t('Unable to open records','មិនអាចបើកទិន្នន័យបានទេ')}</h2><p>${esc(lastError)}</p>${btn('retry',t('Retry','ព្យាយាមម្ដងទៀត'),'','btn primary')}${useSite?btn('device',t('Use separate device records','ប្រើទិន្នន័យលើឧបករណ៍')):''}${btn('login',google+t('Open Firebase team','បើកក្រុម Firebase'))}</div>`
- else if(waiting&&personal()&&store('resume')!=='yes')page.innerHTML=`<div class="panel pad stack" role="status">${t('Loading your printers…','កំពុងផ្ទុកម៉ាស៊ីនរបស់អ្នក…')}</div>`
- else if(waiting)page.innerHTML=`<div class="panel pad stack"><h2>${t('Connecting…','កំពុងភ្ជាប់…')}</h2><small>${t('Connecting to your office database.','កំពុងភ្ជាប់ទិន្នន័យការិយាល័យ។')}</small>${btn('retry',t('Retry','សាកល្បងម្ដងទៀត'))}${btn('logout',t('Open my printers','បើកម៉ាស៊ីនរបស់ខ្ញុំ'))}</div>`
- else if(session&&lastError)page.innerHTML=`<div class="panel pad stack"><strong>${t('Unable to load office data','មិនអាចផ្ទុកទិន្នន័យ')}</strong><p>${esc(lastError)}</p>${btn('retry',t('Retry','ព្យាយាមម្ដងទៀត'))}${btn('setup','Firebase setup')}${btn('logout',t('Sign out','ចាកចេញ'))}</div>`
- else if(!list().length&&screen!=='account')page.innerHTML=`<div class="panel pad stack"><h2>Printer Info</h2>${isAdmin()?`<p>${t('Create your seven office printers with blank readings and no sample activity.','បង្កើតម៉ាស៊ីនទាំង ៧ ដោយគ្មានទិន្នន័យគំរូ។')}</p>${btn('seed',t('Set up 7 printers','បង្កើតម៉ាស៊ីន ៧ គ្រឿង'),'printer','btn primary')}`:t('Ask your admin to set up the printers.','សូមឱ្យអ្នកគ្រប់គ្រងបង្កើតម៉ាស៊ីន។')}</div>`
- else page.innerHTML=({home,printers,manage,account}[screen]||reports)()+`<div class="tip">${t('Manual updates','ធ្វើបច្ចុប្បន្នភាពដោយដៃ')} · ${!session?storageName():online?t('Synced with Firebase','បានភ្ជាប់ Firebase'):t('Offline · Read only','គ្មានអ៊ីនធឺណិត · មើលប៉ុណ្ណោះ')}</div>`
+ if(!active){
+  $('#top').replaceChildren();$('nav').replaceChildren();page.replaceChildren()
+  signInScreen();return
+ }
+ $('#signBrand').replaceChildren();$('#signBody').replaceChildren()
+ shell()
+ if(!list().length&&!['account','manage'].includes(screen)){
+  page.innerHTML=`<div class="panel pad stack"><h2>${t('Set up your printers','ដំឡើងម៉ាស៊ីនព្រីន')}</h2>
+   ${isAdmin()?`<p>${t('Add your seven office printers to start recording activity.','បន្ថែមម៉ាស៊ីនព្រីនទាំង ៧ គ្រឿង ដើម្បីចាប់ផ្តើមកត់ត្រាសកម្មភាព។')}</p>
+    ${deviceButton()}${btn('seed',t('Add 7 printers','បន្ថែមម៉ាស៊ីន ៧ គ្រឿង'),'printer','btn primary')}`:t('Ask your admin to add the office printers.','សូមឱ្យអ្នកគ្រប់គ្រងបន្ថែមម៉ាស៊ីនព្រីន។')}</div>`
+ }else page.innerHTML=({home,printers,manage,account}[screen]||reports)()
  fillModels(page)
-}
-
-
-// Rules are shown to the owner for installation in the dedicated project's Rules tab.
-// Member access is checked by the database, even when the UI is bypassed.
-const keyOf=email=>email.trim().toLowerCase().replaceAll('.',',')
-function databaseRules(){
- const verified="auth != null && auth.token.email_verified == true && auth.token.firebase.sign_in_provider == 'google.com'"
- const mail="auth.token.email.toLowerCase()",key=mail+".replace('.', ',')"
- const admin=mail+" == '"+owner+"'"
- const grant="root.child('printerInfo/access').child("+key+").val()"
- const approved="("+admin+" || "+grant+" == 'manager' || "+grant+" == 'staff')"
- const issue="(newData.child('kind').val() == 'issue' || newData.child('kind').val() == 'note')"
- const validEvent="newData.hasChildren(['pid','kind','date','note','author','uid','at']) && newData.child('uid').val() == auth.uid && newData.child('author').val() == auth.token.email && newData.child('at').val() == now && newData.child('pid').isString() && newData.child('pid').val().matches(/^p[1-7]$/) && root.child('printerInfo/fleet/printers').child(newData.child('pid').val()).exists() && newData.child('date').isString() && newData.child('date').val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/) && newData.child('note').isString() && newData.child('note').val().length > 0 && newData.child('note').val().length <= 700"
- const onlyBasic=['pid','kind','date','note','author','uid','at','photoCount'].map(k=>"$field == '"+k+"'").join(' || ')
- const event="newData.parent().parent().child('fleet/events').child($id)"
- const photos="newData.parent().parent().parent().child('reportPhotos').child($id)"
- const count="newData.child('photoCount')"
- const matchCount=[1,2,3].map(n=>"("+count+".val() == "+n+" && "+[0,1,2].map(i=>(i<n?'':'!')+photos+".hasChild('"+i+"')").join(' && ')+")").join(" || ")
- return JSON.stringify({rules:{'.read':false,'.write':false,printerInfo:{
-  access:{'.read':verified+' && '+admin,'.write':verified+' && '+admin,
-    '$email':{'.read':verified+' && $email == '+key,'.validate':"newData.val() == 'manager' || newData.val() == 'staff'"}},
-  reportPhotos:{'$id':{
-   '.read':verified+' && '+approved,
-   '.write':verified+' && '+approved+" && !data.exists() && newData.exists() && !root.child('printerInfo/fleet/events').child($id).exists() && "+event+".child('uid').val() == auth.uid && "+event+".hasChild('photoCount')",
-   '$slot':{'.validate':"($slot == '0' || $slot == '1' || $slot == '2') && newData.isString() && newData.val().length > 23 && newData.val().length <= 240000 && newData.val().beginsWith('data:image/jpeg;base64,')"}
-  }},
-  fleet:{'.read':verified+' && '+approved,'.write':verified+' && '+admin,
-   events:{'$id':{'.write':verified+' && '+approved+' && !data.exists() && newData.exists() && '+issue+' && '+validEvent,
-   '.validate':"(!"+count+".exists() && !"+photos+".exists()) || ("+count+".isNumber() && ("+matchCount+"))",
-   '$field':{'.validate':admin+' || '+onlyBasic}}}
-  }
- }}},null,2)
-}
-function setup(){
- const domain=location.hostname||t('Your HTTPS domain','ដែន HTTPS របស់អ្នក')
- const base='https://console.firebase.google.com/project/'+firebaseConfig.projectId
- show(t('Firebase setup','ដំឡើង Firebase'),`<div class="note"><strong>printer-info-report</strong>${t('Initial admin','អ្នកគ្រប់គ្រងដំបូង')} · ${esc(owner)}</div>
- <p>1. ${t('Save the Google sign-in provider under Authentication. Add the hosting domain under Settings → Authorized domains.','បើក Google ក្នុង Authentication ហើយចុច Save។ បន្ថែមដែនក្នុង Settings → Authorized domains។')}</p>
- <strong>${esc(domain)}</strong>
- <a class="link" href="${base}/authentication/providers" target="_blank" rel="noopener">Firebase Authentication</a>
- <p>2. ${t('Copy the rules below into Realtime Database → Rules and publish. These rules are for this dedicated project. Merge any existing rules first.','ចម្លងច្បាប់ខាងក្រោមទៅ Realtime Database → Rules រួចចុច Publish។ ប្រសិនបើមានច្បាប់ចាស់ សូមបញ្ចូលគ្នាជាមុន។')}</p>
- <textarea id="rules" aria-label="Database rules" readonly style="font:12px/1.45 monospace;height:120px">${esc(databaseRules())}</textarea>
- ${pair(btn('copyRules',t('Copy rules','ចម្លងច្បាប់'),'copy','btn primary'),btn('rulesFile','JSON','download'))}
- <a class="link" href="${base}/database/${firebaseConfig.projectId}-default-rtdb/rules" target="_blank" rel="noopener">Realtime Database · Rules</a>
- <p>3. ${t('Open this app on HTTPS, sign in as admin, set up the seven printers and use Manage → Team access.','បើកតាម HTTPS រួចចូលជាអ្នកគ្រប់គ្រង បង្កើតម៉ាស៊ីន ៧ គ្រឿង និងបន្ថែមក្រុមក្នុងផ្នែកគ្រប់គ្រង។')}</p>
- ${!session?btn('login',google+t('Sign in','ចូល')):''}`)
 }
 function accessPage(){
  if(!isAdmin())return
- if(!session)return show(t('Team access','សិទ្ធិក្រុម'),`<p>${t('Sign in as admin to add your manager or staff by Google email. Both roles can view the printer history and report issues.','ចូលជាអ្នកគ្រប់គ្រងដើម្បីបន្ថែមប្រធាន ឬបុគ្គលិកតាមអ៊ីមែល Google។ អ្នកទាំងពីរអាចមើលប្រវត្តិ និងរាយការណ៍បញ្ហា។')}</p>${btn('login',google+t('Sign in','ចូល'))}${btn('previewRole',t('Preview roles','សាកល្បងតួនាទី'))}`)
- show(t('Team access','សិទ្ធិក្រុម'),`<div class="note">${t('Approved accounts can read reports and costs, add notes and report issues. Only the admin can change equipment, purchases, repairs and permissions.','គណនីដែលបានអនុញ្ញាតអាចមើលរបាយការណ៍ និងតម្លៃ បន្ថែមកំណត់ត្រា និងរាយការណ៍បញ្ហា។ អ្នកគ្រប់គ្រងអាចកែសិទ្ធិ និងព័ត៌មានម៉ាស៊ីន។')}</div>
- <div class="panel">${Object.entries(access).map(([k,v])=>choice('remove:'+k,'user',k.replaceAll(',','.'),L(v),icon('x'))).join('')}</div>
- ${field(t('Google email','អ៊ីមែល Google'),input('email','','required type="email" maxlength="150"'))}
- ${field(t('Role','តួនាទី'),select('role',values(['manager','staff'])))}`,saveText(),async d=>{
+ const members=Object.entries(access).filter(([,r])=>r==='staff'||r==='manager').sort(([a],[b])=>a.localeCompare(b))
+ show(t('Team access','សិទ្ធិក្រុម'),`<p class="note">${t('Managers can update printers and export reports. Staff can report issues, add notes and attach photos.','ប្រធានអាចកែម៉ាស៊ីន និងនាំចេញរបាយការណ៍។ បុគ្គលិកអាចរាយការណ៍បញ្ហា បន្ថែមកំណត់ត្រា និងភ្ជាប់រូបថត។')}</p>
+ ${field(t('Google email','អ៊ីមែល Google'),input('email','','required type="email" maxlength="150" autocapitalize="none" autocomplete="off" placeholder="name@example.com"'))}
+ ${field(t('Role','តួនាទី'),select('role',values(['staff','manager']),'staff'))}
+ ${members.length?`<h3>${t('Team members','សមាជិកក្រុម')} (${members.length})</h3><div class="panel team-members">${members.map(([k,v])=>choice('member:'+k,'user',k.replaceAll(',','.'),L(v),icon('edit'))).join('')}</div>`:''}`,t('Save access','រក្សាទុកសិទ្ធិ'),async d=>{
   const email=d.email.toLowerCase().trim()
-  if(!/^[a-z0-9_+.-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(email)||email===owner)return fail(t('Enter another valid Google email.','សូមបញ្ចូលអ៊ីមែលត្រឹមត្រូវផ្សេងទៀត។'))
+  if(!validEmail(email)||email===session.email.toLowerCase())return fail(t('Enter another valid Google email.','សូមបញ្ចូលអ៊ីមែលត្រឹមត្រូវផ្សេងទៀត។'))
   await writeAccess(keyOf(email),d.role)
  })
 }
-let sdkPromise,F,auth,db,unsubs=[],generation=0,stopAuth=null
-function errorText(e){
- const m=(e?.code||'')+' '+(e?.message||'')
- if(/changed/.test(m))return t('Another tab or device saved a change. Close this form and reopen it to see the latest data.','ទិន្នន័យបានផ្លាស់ប្ដូរ។ សូមបិទហើយបើកម្ដងទៀត។')
- if(/private-save|AbortError|Failed to fetch|offline/i.test(m))return t('Save not confirmed. Check your connection and reopen the printer before retrying.','មិនទាន់បានបញ្ជាក់ការរក្សាទុក។ សូមពិនិត្យអ៊ីនធឺណិត។')
- if(/permission.denied|permission_denied/i.test(m))return t('Access denied. Check database rules and your team email.','គ្មានសិទ្ធិ។ សូមពិនិត្យច្បាប់ទិន្នន័យ និងអ៊ីមែល។')
- if(/unauthorized-domain/.test(m))return t('Authorize this domain in Firebase Authentication settings.','សូមបន្ថែមដែនក្នុង Firebase Authentication។')+' '+location.hostname
- if(/popup-blocked|popup-closed|cancelled-popup/.test(m))return t('Allow pop-ups in Chrome, then try Google sign-in again.','សូមអនុញ្ញាតផ្ទាំងលោតឡើងក្នុង Chrome ហើយចូលម្ដងទៀត។')
- if(/operation-not-allowed/.test(m))return t('Enable and save Google sign-in in Firebase.','បើក Google sign-in ហើយចុច Save ក្នុង Firebase។')
- if(/cloudinary/i.test(m))return t('Photo upload failed. Check the preset or choose Firebase under Account.','មិនអាចផ្ទុករូបបានទេ។ សូមពិនិត្យ preset ឬជ្រើស Firebase ក្នុងគណនី។')
- if(/storage|quota/i.test(m))return t('Browser storage is full or unavailable.','ទំហំផ្ទុកមិនគ្រប់គ្រាន់។')
- return t('Could not connect or save. Check the connection and try again.','មិនអាចភ្ជាប់ ឬរក្សាទុកបានទេ។ សូមសាកម្ដងទៀត។')+(e?.code?' ('+e.code+')':'')
-}
-async function loadSDK(){
- if(F)return
- if(!sdkPromise)sdkPromise=Promise.all(['app','auth','database'].map(k=>import(sdk+'firebase-'+k+'.js'))).then(([app,a,d])=>{
-  const service=app.initializeApp(firebaseConfig)
-  auth=a.getAuth(service);db=d.getDatabase(service);F={...a,...d}
- }).catch(e=>{sdkPromise=null;throw e})
- return sdkPromise
-}
-function bounded(p,ms=13500){
- let handle
- return Promise.race([p,new Promise((_,reject)=>handle=setTimeout(()=>reject(Error('timeout')),ms))]).finally(()=>clearTimeout(handle))
-}
-function login(){
- const local=!['https:'].includes(location.protocol)&&!['localhost','127.0.0.1'].includes(location.hostname)
- show('Printer Info',`<div class="note">${local?t('Google sign-in needs the hosted app. Open it over HTTPS. You can save records in this browser.','សូមបើកកម្មវិធីតាម HTTPS ដើម្បីចូល Google។ អ្នកអាចរក្សាទុកក្នុងកម្មវិធីរុករកនេះ។'):t('Sign in with your approved office Google account. Your personal printers and photos stay separate.','ចូលដោយគណនី Google ដែលបានអនុញ្ញាត។ ទិន្នន័យផ្ទាល់ខ្លួនត្រូវបានទុកដោយឡែក។')}</div>
- ${local?'':btn('google',google+t('Continue with Google','បន្តជាមួយ Google'))}
- ${btn('setup',t('Firebase setup','ដំឡើង Firebase'),'gear')}${btn('close',t('Cancel','បោះបង់'),'','link')}`)
- if(local)return
- const b=$('[data-act=google]');b.disabled=true
- bounded(loadSDK()).then(()=>b.disabled=false).catch(e=>{if(b.isConnected){b.disabled=false;b.dataset.act='login';b.textContent=t('Retry','ម្ដងទៀត');fail(errorText(e))}})
-}
-function watchAuth(){
- if(stopAuth)return
- stopAuth=F.onAuthStateChanged(auth,u=>{
-  if(u)connect(u)
-  else{store('resume','');openOffice()}
- })
-}
-async function googleSignIn(){
- if(!F)return login()
- const b=$('[data-act=google]');b.disabled=true
- try{
-  const provider=new F.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'})
-  await F.signInWithPopup(auth,provider)
-  watchAuth()
- }catch(e){fail(errorText(e))}finally{b.disabled=false}
-}
-function disconnect(){
- $('#viewer')?.close();modal.replaceChildren?.()
- generation++;unsubs.forEach(fn=>fn());unsubs=[];online=false;waiting=false;lastError='';access={};fleet={};modal.close()
-}
-function demo(){
- disconnect();session=null;role='admin';preview=true;fleet=demoData();go('home')
-}
-async function logout(){
- if(auth)await F.signOut(auth)
- stopAuth?.();stopAuth=null;store('resume','');await openOffice()
-}
-function connect(u){
- disconnect();preview=false;session=u;store('resume','yes');waiting=true;role='staff';go('home')
- const gen=generation,email=(u.email||'').toLowerCase(),isOwner=email===owner
- const denied=e=>{
-  if(gen!==generation)return
-  disconnect();lastError=typeof e==='string'?e:errorText(e);role='staff';render()
- }
- if(!u.emailVerified||!email||/[,#$/\[\]]/.test(email))return denied(t('Use a verified Google account.','សូមចូលតាមគណនី Google ដែលបានផ្ទៀងផ្ទាត់។'))
- const watch=(path,cb)=>unsubs.push(F.onValue(F.ref(db,path),snap=>{if(gen===generation)cb(snap.val())},denied))
- const timeout=setTimeout(()=>{if(waiting&&gen===generation)denied(t('Connection timed out. Please retry.','ការភ្ជាប់យូរពេក។ សូមព្យាយាមម្ដងទៀត។'))},17500)
- unsubs.push(()=>clearTimeout(timeout))
- watch('.info/connected',v=>{online=!!v;render()})
- let started=false
- function subscribe(r){
-  role=r;if(started){render();return}started=true
-  watch(root+'/fleet',v=>{fleet=v||{};waiting=false;clearTimeout(timeout);render()})
- }
- if(isOwner){
-  subscribe('admin')
-  watch(root+'/access',v=>{access=v||{}})
- }else watch(root+'/access/'+keyOf(email),value=>{
-  if(!['manager','staff'].includes(value))return denied(t('Ask your admin to approve this Google email in Team access.','សូមឱ្យអ្នកគ្រប់គ្រងអនុញ្ញាតអ៊ីមែលនេះ។'))
-  subscribe(value)
- })
-}
-function canWrite(){
- if(waiting||lastError||(session&&!online))throw Error('offline')
-}
-async function commit(patch,msg,attachment){
- canWrite()
- const token=generation
- if(personal()){
-  await savePersonal(patch,attachment)
-  if(token!==generation)return
- }else if(isDemo()){
-  const next=applyPatch(patch)
-  if(attachment)(next.reportPhotos??={})[attachment.id]=attachment.images
-  if(!store('demo2',JSON.stringify(next)))throw Error('storage')
-  fleet=next
- }else{
-  const gen=generation
-  if(attachment){
-   const paths=Object.fromEntries(Object.entries(patch).map(([path,value])=>['fleet/'+path,value]))
-   paths['reportPhotos/'+attachment.id]=attachment.images
-   await F.update(F.ref(db,root),paths)
-  }else await F.update(F.ref(db,root+'/fleet'),patch)
-  if(gen!==generation)return
- }
- modal.close();render();toast(msg||(personal()?t('Saved · ','បានរក្សាទុក · ')+storageName():t('Saved','បានរក្សាទុក')))
-}
-async function writeLog(kind,data,patch={},photos=[]){
- if(!isAdmin()&&!['issue','note'].includes(kind))return
- const own=!session,id=own?'s'+uid():F.push(F.ref(db,root+'/fleet/events')).key
- patch['events/'+id]={...data,kind,author:own?profile():session.email,uid:own?(isDemo()?'preview':'personal'):session.uid,at:own?Date.now():F.serverTimestamp()}
- if(photos.length)patch['events/'+id].photoCount=photos.length
- await commit(patch,null,photos.length?{id,images:[...photos]}:null)
-}
-async function writeAccess(key,value){
- if(!isAdmin()||!session)return
- canWrite();await F.set(F.ref(db,root+'/access/'+key),value)
- modal.close();toast(t('Access updated','បានកែសិទ្ធិ'))
-}
-async function seed(){
- if(!session||!isAdmin())return
- canWrite()
- await F.runTransaction(F.ref(db,root+'/fleet/printers'),old=>old==null?initialPrinters():undefined,{applyLocally:false})
- modal.close();render()
+function memberPage(key){
+ if(!isAdmin()||!['manager','staff'].includes(access[key]))return
+ show(t('Edit access','កែសិទ្ធិ'),`<div class="account-id">${esc(key.replaceAll(',','.'))}</div>
+ ${field(t('Role','តួនាទី'),select('role',values(['staff','manager']),access[key]))}
+ ${btn('remove:'+key,t('Remove access','ដកសិទ្ធិ'),'x','btn danger')}`,saveText(),d=>writeAccess(key,d.role))
 }
 
-
-// Navigation, phone installation and preview controls
+function appearance(){
+ show(t('Appearance','រូបរាង'),'<div class="themes">'+Object.entries(themes).map(([k,[c]])=>btn('theme:'+k,`<i style="background:linear-gradient(100deg,${c.join(',')})"></i>${k.replaceAll('-',' ').replace(/\b\w/g,ch=>ch.toUpperCase())}`,'',k===theme?'on':'')).join('')+'</div>')
+}
 function go(next){
  if(!['reports','supplies','repairs'].includes(screen)||!['reports','supplies','repairs'].includes(next))year=currentYear()
  screen=next;filter=printer=category=month='';modal.close();window.scrollTo(0,0);render()
@@ -1521,10 +1569,11 @@ function phoneApp(){
 }
 async function act(action){
  const [a,x,y]=action.split(':')
- if(waiting||lastError){
-  if(!['close','logout','setup','retry','copyRules','rulesFile','lang','device','personal','login','google'].includes(a))return
- }
- if(!list().length&&session&&['alerts','report','record','detail','check','edit','access'].includes(a))return go('home')
+ if(!allowed()&&!['lang','google','retry','logout'].includes(a))return
+ if(['check','edit','photo','print','xlsx','exportExcel','csv'].includes(a)&&!canManage())return
+ if(['access','member','remove','seed','import','archive','recovery'].includes(a)&&!isAdmin())return
+ if(a==='nav'&&x==='manage'&&!canManage())return
+ if(allowed()&&!list().length&&['alerts','report','record','detail','check','edit'].includes(a))return go('home')
  switch(a){
  case 'close':modal.close();break
  case 'nav':go(x);break
@@ -1542,11 +1591,8 @@ async function act(action){
  case 'record':addRecord(x,y);break
  case 'edit':edit(x);break
  case 'photo':edit(x,true);break
- case 'device':if(!session)await openOffice(false);break
- case 'personal':if(!session)await openOffice();break
- case 'oldPreview':if(personal())demo();break
  case 'check':checkStatus(x);break
- case 'storage':storageDialog();break
+
  case 'theme':if(x){store('theme',x);setTheme(x);render()}appearance();break
  case 'print':await printReport();break
  case 'xlsx':excelOptions();break
@@ -1557,23 +1603,11 @@ async function act(action){
   const removed=!!fleet.events[x].deleted
   show(t('Update report','កែរបាយការណ៍'),t('This will recalculate status, levels and totals using the remaining history.','ស្ថានភាព កម្រិតទឹកថ្នាំ និងចំនួនសរុបនឹងត្រូវបានគណនាឡើងវិញ។'),removed?t('Restore','ស្ដារ'):t('Remove','ដកចេញ'),()=>commit({['events/'+x+'/deleted']:removed?null:true}))
   }break
- case 'reset':if(isDemo())show(t('Restore preview?','ស្ដារគំរូ?'),t('Replace only local sample records. Your Firebase data stays unchanged.','ជំនួសតែទិន្នន័យគំរូក្នុងឧបករណ៍នេះ។'),t('Restore','ស្ដារ'),()=>{
-  const next=sample();if(!store('demo2',JSON.stringify(next)))throw Error('storage')
-  fleet=next;go('home')
- });break
- case 'previewRole':if(isDemo())show(t('Preview as','សាកល្បងជា'),['admin','manager','staff'].map(k=>choice('role:'+k,'user',L(k),'',k===role?icon('check'):'')).join(''));break
- case 'role':if(isDemo()){role=x;go('home')}break
- case 'login':login();break
  case 'google':await googleSignIn();break
- case 'retry':if(session)connect(session);else if(store('resume')==='yes')login();else await openOffice(useSite);break
+ case 'retry':await startAuth();break
  case 'logout':await logout();break
- case 'setup':setup();break
- case 'copyRules':{
-  const box=$('#rules');box.select()
-  try{await navigator.clipboard.writeText(box.value)}catch{if(!document.execCommand('copy'))return fail(t('Copy the selected rules manually.','សូមចម្លងច្បាប់ដែលបានជ្រើស។'))}
-  $('[data-act=copyRules]').textContent=t('Copied','បានចម្លង');break
- }
- case 'rulesFile':download(databaseRules(),'printer-info.rules.json','application/json');break
+ case 'member':memberPage(x);break
+ case 'import':importPage();break
  case 'seed':show('Printer Info',t('Initialize seven printers with unchecked status?','បង្កើតម៉ាស៊ីន ៧ គ្រឿងដែលមិនទាន់ពិនិត្យ?'),t('Create','បង្កើត'),seed);break
  case 'access':accessPage();break
  case 'remove':if(isAdmin()&&session)show(t('Remove access?','ដកសិទ្ធិ?'),esc(x.replaceAll(',','.')),t('Remove','ដកសិទ្ធិ'),()=>writeAccess(x,null));break
@@ -1585,7 +1619,7 @@ async function act(action){
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('[data-act]')?.dataset.act
- if(a&&(!busy||a==='logout'||(a==='close'&&!!session)))act(a).catch(e=>fail(errorText(e)))
+ if(a&&(!busy||a==='logout'))act(a).catch(e=>fail(errorText(e)))
 })
 page.onchange=e=>{
  const {name,value}=e.target
@@ -1605,17 +1639,9 @@ window.addEventListener('scroll',()=>{
  const el=$('#top');if(scrollY>95)el.classList.add('profile-compact')
  else if(scrollY<10)el.classList.remove('profile-compact')
 },{passive:true})
-document.addEventListener('visibilitychange',refreshOffice)
- window.addEventListener('focus',refreshOffice)
- window.addEventListener('storage',e=>{if(isDemo()&&e.key==='printerInfo:demo2'){$('#viewer').close();modal.close();fleet=demoData();render()}})
-setTheme(theme);render();phoneApp()
-if(store('resume')==='yes'&&location.protocol!=='file:'){
- waiting=true;render()
- bounded(loadSDK()).then(()=>{if(waiting){
- watchAuth()
- setTimeout(()=>{if(waiting&&!session){stopAuth?.();stopAuth=null;store('resume','');openOffice();toast(t('Sign in again to reconnect.','សូមចូលម្តងទៀត។'))}},14000)
- }}).catch(e=>{if(waiting&&!session){store('resume','');openOffice();toast(errorText(e))}})
-}else openOffice()
+window.addEventListener('pageshow',e=>{if(e.persisted)startAuth()})
+window.addEventListener('online',()=>{if(phase==='failed'&&!session)startAuth()})
+setTheme(theme);startAuth();phoneApp()
 </script>
 </body>
 </html>
