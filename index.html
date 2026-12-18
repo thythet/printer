@@ -371,6 +371,65 @@ html[data-theme-mode=dark] .change-photo span{background:var(--surface)}
 .team-members small{margin-top:2px}
 .account-id{overflow-wrap:anywhere}
 
+
+/* Team access */
+.team-id{display:flex;align-items:center;gap:11px;min-width:0;text-align:left}
+.team-id strong,.team-id small{display:block;overflow-wrap:anywhere;line-height:1.4}
+.team-id strong{font-size:16px}
+.team-id small{font-size:13px;margin-top:2px}
+.team-avatar{display:grid;place-items:center;position:relative;flex:0 0 43px;height:43px;border-radius:50%;overflow:hidden;color:#005569;background:#daf1f3;font-size:16px;font-weight:bold}
+.team-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sign-body .team-id{padding:12px;margin:17px auto;border-radius:14px;background:#eef7f7}
+.sign-body .team-id small{color:#48656d}
+.sign-body .team-avatar{background:white}
+.sign-body .team-avatar img{border-radius:50%}
+.request-count,.member-total{display:inline-flex;align-items:center;justify-content:center;line-height:1;font-size:13px;font-weight:800;border-radius:20px;min-width:23px;min-height:22px;padding:3px 7px;background:#c53349;color:#fff;flex-shrink:0}
+.member-total{background:var(--ps-tint);color:var(--ink)}
+.bottom-tab{position:relative}
+.bottom-tab .request-count{position:absolute;top:-5px;right:5px;min-width:18px;height:18px;min-height:18px;font-size:11px;padding:2px 4px;border:1px solid var(--surface)}
+.team-manual{border:1px solid var(--outline);border-radius:15px;background:var(--ps-surface-soft)}
+.team-manual summary{cursor:pointer;list-style:none;font-weight:700;padding:12px 13px;display:flex;gap:9px;align-items:center;color:var(--ink)}
+.team-manual summary::-webkit-details-marker{display:none}
+.team-manual summary svg:first-child{color:var(--accent)}
+.team-manual summary svg:last-child{margin-left:auto;width:17px}
+.team-manual[open] summary svg:last-child{transform:rotate(180deg)}
+.team-manual .stack{padding:0 13px 14px;gap:10px}
+.team-manual .grid2{align-items:end}
+.team-manual .btn{padding-inline:4px}
+.team-notice:empty{display:none}
+.team-notice{font-size:14px;font-weight:700;color:var(--ink);background:var(--ps-tint);border-radius:10px;padding:9px 12px}
+#teamLists{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+#teamLists h3{display:flex;align-items:center;gap:8px;margin:1px 0 11px;font-size:16px}
+.team-request{border-radius:17px;border:1px solid var(--outline);padding:13px;background:var(--ps-surface-soft)}
+.team-request+.team-request{margin-top:10px}
+.request-actions{display:grid;grid-template-columns:1.28fr 1fr .95fr;gap:7px;margin-top:13px}
+.request-actions select,.request-actions .btn{width:100%;font-size:14px;min-height:42px;border-radius:11px}
+.request-actions .btn{padding:8px 4px}
+.request-actions select{padding:6px 24px 6px 9px;background-position:right 5px center;background-size:16px}
+.request-actions .danger{background:var(--surface);color:#b92943;border:1px solid #c33a552f}
+html[data-theme-mode=dark] .request-actions .danger{color:#ffacb8;border-color:#e9768c55;background:#ff869813}
+.team-request[aria-busy=true]{opacity:.6;pointer-events:none}
+.member-row{display:flex;gap:8px;padding:12px;align-items:center;text-align:left;width:100%;min-height:64px}
+.member-row+.member-row{border-top:1px solid var(--outline)}
+.member-row .team-id{flex:1;min-width:0;gap:9px}
+.member-row .team-avatar{height:36px;flex-basis:36px;font-size:14px}
+.member-row .team-id strong{font-size:14px}
+.member-row>.icon{width:16px;color:var(--secondary)}
+.member-row:hover{background:var(--ps-control)}
+.member-role{padding:4px 8px;border-radius:8px;background:var(--ps-tint);color:var(--ink);font-size:12px;font-weight:700}
+#teamLists .team-members{border-radius:15px}
+.team-help,.team-empty{font-size:14px;color:var(--secondary);line-height:1.5}
+.team-empty{padding:13px;background:var(--ps-surface-soft);border-radius:11px}
+.team-help{border-top:1px solid var(--outline);padding:13px 0 4px}
+@media(max-width:365px){
+ .request-actions{grid-template-columns:1fr 1fr}
+ .request-actions select{grid-column:1/-1}
+ .member-row{flex-wrap:wrap;gap:4px 8px}
+ .member-row .team-id{flex-basis:100%}
+ .member-role{margin-left:45px}
+ .team-request{padding:11px}
+}
+
 </style>
 </head>
 <body>
@@ -563,8 +622,9 @@ async function loadSDK(){
 }
 function signInScreen(){
  $('#signBrand').innerHTML='<strong>'+icon('printer')+'Printer Info</strong>'+language()
+ if(session&&['eligible','pending','rejected','unavailable'].includes(phase))return requestScreen()
  const title=phase==='denied'?t('Access required','ត្រូវការសិទ្ធិ'):phase==='failed'&&session?t('Connection interrupted','ការភ្ជាប់បានដាច់'):t('Sign in','ចូលគណនី')
- const note=phase==='denied'?t('Ask your admin to approve this Google account, then retry.','សូមឱ្យអ្នកគ្រប់គ្រងអនុញ្ញាតគណនី Google នេះ រួចសាកម្ដងទៀត។'):session?t('Checking your access to Printer Info.','កំពុងពិនិត្យសិទ្ធិរបស់អ្នក។'):t('Use your approved Google account to access your printers and reports.','ប្រើគណនី Google ដែលបានអនុញ្ញាត ដើម្បីមើលម៉ាស៊ីនព្រីន និងរបាយការណ៍។')
+ const note=phase==='denied'?t('Ask your admin to approve this Google account, then retry.','សូមឱ្យអ្នកគ្រប់គ្រងអនុញ្ញាតគណនី Google នេះ រួចសាកម្ដងទៀត។'):session?t('Checking your access to Printer Info.','កំពុងពិនិត្យសិទ្ធិរបស់អ្នក។'):t('Use your Google account to sign in or request access.','ប្រើគណនី Google ដើម្បីចូល ឬស្នើសុំសិទ្ធិ។')
  const submit=google+t('Continue with Google','បន្តជាមួយ Google')
  let controls=''
  if(location.protocol==='file:')controls=`<a class="btn" href="https://thythet.github.io/printer/">${t('Open Printer Info','បើក Printer Info')}</a>`
@@ -580,6 +640,7 @@ function disconnect(){
  clearTimeout(restoreTimer);clearTimeout(toastTimer)
  $('#viewer').close();$('#viewer').replaceChildren();modal.close();modal.replaceChildren()
  $('#toast').textContent='';$('#printout').replaceChildren()
+ requests={};sending=false;requestFeed='loading'
  session=null;role='';online=false;fleet={};access={};problem='';legacy=null;checkingDevice=false;busy=false
  screen='home';category=month=printer=filter='';year=currentYear();hidden=false
  $('#top').classList.remove('profile-compact')
@@ -628,20 +689,21 @@ async function logout(){
  catch(e){session=auth.currentUser;showLoginError(e)}
 }
 async function connect(u){
- if(session===u&&['checking','ready'].includes(phase))return
+ if(session===u&&['checking','ready','eligible','pending','rejected'].includes(phase))return
  disconnect();session=u;phase='checking';render()
- const gen=generation,email=(u.email||'').trim().toLowerCase()
+ const gen=generation,email=(u.email||'').trim().toLowerCase(),key=keyOf(email)
  function stop(e){
   if(gen!==generation)return
   disconnect();session=u
   if(e==='denied'){phase='denied';render()}
   else showLoginError(e)
  }
- const watch=(path,cb)=>{
+ const watch=(path,cb,failed=stop)=>{
   const off=F.onValue(F.ref(db,path),snap=>{
    if(gen===generation)cb(snap.val())
-  },e=>stop(e))
+  },e=>{if(gen===generation)failed(e)})
   if(gen===generation)unsubs.push(off);else off()
+  return off
  }
  let timer
  const limit=()=>{clearTimeout(timer);timer=setTimeout(()=>stop(Error('timeout')),20000)}
@@ -651,11 +713,14 @@ async function connect(u){
   const [token,ownerView]=await Promise.all([F.getIdTokenResult(u),routesToAdmin(email)])
   if(gen!==generation)return
   if(token.signInProvider!=='google.com'||!token.claims.email_verified||token.claims.email?.toLowerCase()!==email)return stop('denied')
-  let subscribed=false,loaded=false
+  let subscribed=false,loaded=false,ownWatch=null,synced=false
   function display(){
    if(gen!==generation||!online||!loaded||!role)return
    clearTimeout(timer);phase='ready';render()
-   if(isAdmin()&&!checkingDevice)checkDevice()
+   if(isAdmin()){
+    updateTeamLists()
+    if(!checkingDevice)checkDevice()
+   }else if(!synced){synced=true;syncMember(u,gen)}
   }
   function subscribe(next){
    if(!['admin','manager','staff'].includes(next))return stop('denied')
@@ -666,20 +731,41 @@ async function connect(u){
    }
    role=next
    if(subscribed){display();return}
-   subscribed=true
+   if(ownWatch){ownWatch();ownWatch=null}
+   subscribed=true;phase='checking';problem='';limit();render()
    watch(root+'/fleet',data=>{fleet=data||{};loaded=true;display()})
+  }
+  function ownState(record,unavailable=false){
+   if(subscribed||gen!==generation)return
+   clearTimeout(timer)
+   phase=unavailable?'unavailable':record?.state==='rejected'?'rejected':record?.state==='pending'?'pending':'eligible'
+   problem='';render()
+  }
+  function membership(value){
+   if(teamRole(value))return subscribe(value)
+   if(value!==null)return stop('denied')
+   if(subscribed){
+    // Revocation clears all records and detaches every previous listener first.
+    phase='revoked';connect(u);return
+   }
+   if(!ownWatch)ownWatch=watch(root+'/requests/'+key,ownState,()=>ownState(null,true))
   }
   watch('.info/connected',value=>{
    online=value===true
    if(!online&&phase==='ready'){
-    // Recheck approval before revealing any data after a lost connection.
     phase='offline';connect(u)
-   }else if(online)display()
+   }else if(!role&&phase!=='checking')render()
+   else if(online)display()
   })
-  if(ownerView)watch(root+'/access',v=>{access=v||{};subscribe('admin')})
-  else watch(root+'/access/'+keyOf(email),v=>subscribe(v==='manager'||v==='staff'?v:null))
+  if(ownerView){
+   watch(root+'/access',v=>{access=v||{};subscribe('admin')})
+   watch(root+'/requests',v=>{requests=v||{};requestFeed='ready';display()},()=>{
+    requestFeed='error';requests={};display()
+   })
+  }else watch(root+'/access/'+key,membership)
  }catch(e){stop(e)}
 }
+
 function canWrite(){
  if(!allowed()||!online||auth.currentUser?.uid!==session.uid)throw Error('offline')
 }
@@ -704,15 +790,169 @@ async function writeLog(kind,data,patch={},photos=[]){
  if(photos.length)entry.photoCount=photos.length
  await commit(patch,null,photos.length?{id,images:[...photos]}:null)
 }
-async function writeAccess(key,value){
- if(!isAdmin()||!['staff','manager',null].includes(value))return
- canWrite()
- if(key===keyOf(session.email)||!validEmail(key.replaceAll(',','.'))||key.includes('.'))return
- const gen=generation
- await F.set(F.ref(db,root+'/access/'+key),value)
- if(gen!==generation)return
- modal.close();toast(t('Access updated','បានកែសិទ្ធិ'))
+// Only an access entry can grant a role. Request records supply display details.
+let requests={},requestFeed='loading',sending=false
+const teamRole=r=>r==='manager'||r==='staff'
+const mailOf=k=>k.replaceAll(',','.')
+const emailKey=k=>typeof k==='string'&&validEmail(mailOf(k))&&keyOf(mailOf(k))===k
+const teamTitle=()=>t('Team access','សិទ្ធិក្រុម')
+const requestTitle=()=>t('Pending requests','សំណើកំពុងរង់ចាំ')
+const requestCount=()=>isAdmin()?pendingKeys().length:0
+const pendingKeys=()=>Object.keys(requests).filter(k=>emailKey(k)&&requests[k]?.state==='pending'&&!teamRole(access[k])).sort((a,b)=>requests[b].at-requests[a].at)
+const grantKeys=()=>Object.keys(access).filter(k=>emailKey(k)&&teamRole(access[k])).sort((a,b)=>a.localeCompare(b))
+const bubble=n=>n?`<span class="request-count" aria-label="${requestTitle()} ${n}">${n>99?'99+':n}</span>`:''
+function googlePicture(value){
+ if(typeof value!=='string'||value.length>1500)return ''
+ return /^https:\/\/lh[0-9]+\.googleusercontent\.com\/[^\s<>"']+$/i.test(value)?value:''
 }
+function googleProfile(u){
+ const g=u.providerData?.find(x=>x.providerId==='google.com')
+ const name=String(g?.displayName||u.displayName||'').trim().slice(0,100)
+ const photo=googlePicture(g?.photoURL||u.photoURL)
+ return {uid:u.uid,...(name?{name}:{}),...(photo?{photo}:{})}
+}
+function identity(key,entry={}){
+ const email=mailOf(key),name=typeof entry?.name==='string'?entry.name.trim().slice(0,100):''
+ const photo=googlePicture(entry?.photo)
+ const initials=Array.from((name||email).split(/\s+/).slice(0,2).map(s=>[...s][0]).join('')).join('').toUpperCase()
+ return `<span class="team-id"><span class="team-avatar" aria-hidden="true">${esc(initials)}${photo?`<img src="${esc(photo)}" referrerpolicy="no-referrer" alt="">`:''}</span>
+ <span class="grow"><strong dir="auto">${esc(name||email)}</strong>${name?`<small dir="ltr">${esc(email)}</small>`:''}</span></span>`
+}
+document.addEventListener('error',e=>{
+ if(e.target?.matches?.('.team-avatar img'))e.target.remove()
+},true)
+function requestScreen(){
+ const pending=phase==='pending',rejected=phase==='rejected',unavailable=phase==='unavailable'
+ const title=pending?t('Pending admin approval','កំពុងរង់ចាំការអនុម័ត'):rejected?t('Request declined','សំណើត្រូវបានបដិសេធ'):unavailable?t('Access required','ត្រូវការសិទ្ធិ'):t('Request access','ស្នើសុំសិទ្ធិ')
+ const note=pending?t('Request sent. Your dashboard will open automatically once an admin approves you.','សំណើរបស់អ្នកត្រូវបានផ្ញើ។ កម្មវិធីនឹងបើកដោយស្វ័យប្រវត្តិពេលបានអនុម័ត។'):
+  rejected?t('Contact your admin if you still need access.','សូមទាក់ទងអ្នកគ្រប់គ្រង បើអ្នកនៅតែត្រូវការសិទ្ធិ។'):
+  unavailable?t('Requests are unavailable. Ask your admin to add your Google email.','មិនអាចផ្ញើសំណើបានទេ។ សូមឱ្យអ្នកគ្រប់គ្រងបន្ថែមអ៊ីមែល Google របស់អ្នក។'):
+  t('Send your name, email and Google photo to the admin for approval.','ផ្ញើឈ្មោះ អ៊ីមែល និងរូបថត Google របស់អ្នកទៅអ្នកគ្រប់គ្រងដើម្បីសុំការអនុម័ត។')
+ const action=phase==='eligible'?`<button type="button" class="btn" data-act="request" ${sending||!online?'disabled':''}>${icon('user')}${sending?t('Sending…','កំពុងផ្ញើ…'):t('Request Access','ស្នើសុំសិទ្ធិ')}</button>`:unavailable?btn('retry',t('Try again','សាកម្ដងទៀត'),'history'):''
+ $('#signBody').innerHTML=`<h1>${title}</h1>${identity(keyOf(session.email),googleProfile(session))}<p>${note}</p>
+ ${problem?`<p class="auth-error" role="alert">${esc(problem)}</p>`:''}
+ ${!online?`<div class="connect-state">${t('Reconnecting…','កំពុងភ្ជាប់…')}</div>`:''}
+ ${action}${btn('logout',t('Sign out','ចាកចេញ'),'','return')}`
+}
+async function sendRequest(){
+ if(phase!=='eligible'||!session||sending||!online||auth.currentUser?.uid!==session.uid)return
+ const gen=generation,me=session,ref=F.ref(db,root+'/requests/'+keyOf(me.email))
+ sending=true;problem='';render()
+ try{
+  const result=await F.runTransaction(ref,current=>{
+   if(current!==null||gen!==generation||phase!=='eligible')return
+   return {...googleProfile(me),at:F.serverTimestamp(),state:'pending'}
+  },{applyLocally:false})
+  if(gen!==generation||phase!=='eligible')return
+  const saved=result.snapshot.val()
+  if(saved?.state==='pending'||saved?.state==='rejected'){
+   phase=saved.state
+  }else if(!result.committed)problem=t('Access changed. Please try again.','សិទ្ធិបានផ្លាស់ប្ដូរ។ សូមសាកម្ដងទៀត។')
+ }catch(e){
+  if(gen===generation&&phase==='eligible')problem=t('Request not sent. Try again or contact your admin.','មិនបានផ្ញើសំណើ។ សូមសាកម្ដងទៀត ឬទាក់ទងអ្នកគ្រប់គ្រង។')
+ }finally{
+  if(gen===generation){sending=false;if(!role)render()}
+ }
+}
+// A manually approved account gains its Google profile on first sign-in.
+async function syncMember(u,gen){
+ const data=googleProfile(u)
+ try{
+  await F.runTransaction(F.ref(db,root+'/requests/'+keyOf(u.email)),current=>{
+   if(gen!==generation||!teamRole(role))return
+   if(current?.state==='approved'&&current.uid===data.uid&&current.name===data.name&&current.photo===data.photo)return
+   return {...data,at:current?.at||F.serverTimestamp(),state:'approved'}
+  },{applyLocally:false})
+ }catch{ /* Access already granted by email remains usable without a profile. */ }
+}
+function teamButton(){
+ const n=requestCount()
+ return choice('access','user',teamTitle(),n?requestTitle():t('Approve accounts and assign roles','អនុម័តគណនី និងកំណត់តួនាទី'),bubble(n))
+}
+function requestRow(k){
+ const email=mailOf(k)
+ return `<article class="team-request" data-key="${esc(k)}">${identity(k,requests[k])}
+ <div class="request-actions">
+ ${select('requestRole',values(['staff','manager']),'staff','class="request-role" aria-label="'+esc(t('Role for ','តួនាទីសម្រាប់ ')+email)+'"')}
+ ${btn('approve:'+k,t('Approve','អនុម័ត'),'','btn primary')}
+ ${btn('reject:'+k,t('Reject','បដិសេធ'),'','btn danger')}</div></article>`
+}
+function approvedRow(k){
+ return btn('member:'+k,`${identity(k,requests[k])}<span class="member-role">${L(access[k])}</span>${icon('edit')}`,'','member-row')
+}
+function updateTeamLists(){
+ const box=$('#teamLists')
+ if(!isAdmin()||!box)return
+ const pending=pendingKeys(),members=grantKeys()
+ const selectedRoles=new Map(Array.from(box.querySelectorAll('[data-key]'),row=>[row.dataset.key,row.querySelector('select').value]))
+ const status=requestFeed==='loading'?t('Checking requests…','កំពុងពិនិត្យសំណើ…'):requestFeed==='error'?t('Requests are unavailable. You can still add someone by email.','មិនអាចទាញសំណើបានទេ។ អ្នកអាចបន្ថែមសមាជិកតាមអ៊ីមែល។'):t('No pending requests','គ្មានសំណើកំពុងរង់ចាំ')
+ box.innerHTML=`<section><h3>${requestTitle()} ${bubble(pending.length)}</h3>
+ ${pending.length?pending.map(requestRow).join(''):`<p class="team-empty" role="status">${status}</p>`}</section>
+ <section><h3>${t('Approved members','សមាជិកបានអនុម័ត')} <span class="member-total">${members.length}</span></h3>
+ ${members.length?`<div class="panel team-members">${members.map(approvedRow).join('')}</div>`:`<p class="team-empty">${t('No approved members yet','មិនទាន់មានសមាជិកបានអនុម័តទេ')}</p>`}</section>`
+ for(const row of box.querySelectorAll('[data-key]')){
+  const choice=selectedRoles.get(row.dataset.key)
+  if(teamRole(choice))row.querySelector('select').value=choice
+ }
+}
+function accessPage(message=''){
+ if(!isAdmin())return
+ const f=show(teamTitle(),`<details class="team-manual"><summary>${icon('plus')}${t('Add by email','បន្ថែមតាមអ៊ីមែល')}${icon('down')}</summary>
+ <div class="stack">
+ ${field(t('Google email','អ៊ីមែល Google'),input('email','','required type="email" maxlength="150" autocapitalize="none" autocomplete="off" placeholder="name@example.com"'))}
+ <div class="grid2">${field(t('Role','តួនាទី'),select('role',values(['staff','manager']),'staff'))}
+ <button type="submit" class="btn primary">${t('Save access','រក្សាទុកសិទ្ធិ')}</button></div></div></details>
+ <div class="team-notice" role="status">${esc(message)}</div>
+ <div id="teamLists"></div>
+ <p class="team-help">${t('Managers can update printers and export reports. Staff can report issues, add notes and attach photos.','ប្រធានអាចកែម៉ាស៊ីន និងនាំចេញរបាយការណ៍។ បុគ្គលិកអាចរាយការណ៍បញ្ហា បន្ថែមកំណត់ត្រា និងភ្ជាប់រូបថត។')}</p>`,null,async d=>{
+  const email=d.email.toLowerCase().trim()
+  if(!validEmail(email)||email===session.email.toLowerCase())return fail(t('Enter another valid Google email.','សូមបញ្ចូលអ៊ីមែល Google ផ្សេងទៀត។'))
+  await writeAccess(keyOf(email),d.role)
+ })
+ updateTeamLists()
+}
+function memberPage(key){
+ if(!isAdmin()||!teamRole(access[key]))return
+ show(t('Edit access','កែសិទ្ធិ'),`${identity(key,requests[key])}
+ ${field(t('Role','តួនាទី'),select('role',values(['staff','manager']),access[key]))}
+ ${btn('remove:'+key,t('Remove access','ដកសិទ្ធិ'),'x','btn danger')}`,saveText(),d=>writeAccess(key,d.role))
+}
+async function writeAccess(key,value,decision='manual'){
+ if(!isAdmin()||!emailKey(key)||key===keyOf(session.email)||!(value===null||teamRole(value)))return
+ canWrite()
+ const gen=generation,entry=requests[key],patch={}
+ if(decision==='approve'||decision==='reject'){
+  if(entry?.state!=='pending'||teamRole(access[key]))throw Error('conflict')
+ }
+ if(decision==='reject'){
+  patch['requests/'+key+'/state']='rejected'
+ }else{
+  patch['access/'+key]=value
+  if(entry&&!value)patch['requests/'+key]=null
+  else if(entry&&entry.state!=='approved')patch['requests/'+key+'/state']='approved'
+ }
+ await F.update(F.ref(db,root),patch)
+ if(gen!==generation||!isAdmin())return
+ const msg=decision==='reject'?t('Request rejected','បានបដិសេធសំណើ'):!value?t('Access removed','បានដកសិទ្ធិ'):decision==='approve'?t('Approved','បានអនុម័ត')+' · '+L(value):t('Access saved','បានរក្សាទុកសិទ្ធិ')
+ accessPage(msg)
+}
+async function approveRequest(key){
+ if(!isAdmin()||busy)return
+ const row=Array.from(modal.querySelectorAll('.team-request')).find(el=>el.dataset.key===key)
+ const value=row?.querySelector('select')?.value
+ if(!teamRole(value))return
+ busy=true
+ const gen=generation
+ row.setAttribute('aria-busy','true')
+ try{await writeAccess(key,value,'approve')}
+ catch(e){if(gen===generation)fail(errorText(e))}
+ finally{if(gen===generation)busy=false;row.removeAttribute('aria-busy')}
+}
+function rejectRequest(key){
+ if(!isAdmin()||requests[key]?.state!=='pending')return
+ show(t('Reject request?','បដិសេធសំណើនេះ?'),`${identity(key,requests[key])}<p>${t('You can still approve this email manually later.','អ្នកអាចអនុម័តអ៊ីមែលនេះពេលក្រោយបាន។')}</p>`,t('Reject','បដិសេធ'),()=>writeAccess(key,null,'reject'))
+}
+
 async function seed(){
  if(!isAdmin())return
  canWrite()
@@ -855,14 +1095,14 @@ function shell(){
  const all=list(),count=all.filter(p=>['repair','low','problem'].includes(p.state)).length
  const initials=profile().split(' ').map(s=>s[0]).join('').slice(0,2).toUpperCase()
  $('#top').innerHTML=`<div class="ps-topbar-inner"><button data-act="nav:home" class="brand">${icon('printer')}Printer Info</button>
- <button data-act="nav:account" class="ps-profile-chip live"><div class="ps-profile-avatar ${online?'':'off'}">${session?.photoURL?`<img src="${esc(session.photoURL)}" alt="">`:esc(initials)}</div>
+ <button data-act="nav:account" class="ps-profile-chip live"><div class="ps-profile-avatar ${online?'':'off'}">${googlePicture(session?.photoURL)?`<img src="${esc(googlePicture(session.photoURL))}" alt="" referrerpolicy="no-referrer">`:esc(initials)}</div>
  <div class="ps-profile-copy"><div class="ps-profile-name">${esc(profile())}</div><div class="ps-profile-email">${online?t('Online','អនឡាញ'):t('Reconnecting…','កំពុងភ្ជាប់…')} · ${L(role)}</div></div></button>
 
  <div class="ps-top-actions">${tool('nav:home','home',L('home'),'ps-circle-btn '+(screen==='home'?'active':''))}
  ${btn('alerts',count?`<span class="notification-count">${count}</span>`:'','bell','ps-circle-btn')}
  ${tool('nav:reports','note',L('reports'),'ps-circle-btn '+(screen==='reports'?'active':''))}${language()}</div></div>`
  $('[data-act="alerts"]').setAttribute('aria-label',t('Alerts','ការជូនដំណឹង'))
- $('nav').innerHTML=['home','printers','report',canManage()?'manage':'reports','account'].map(k=>btn(k==='report'?'report':'nav:'+k,`<span>${L(k)}</span>`,names[k][2],'bottom-tab '+(k==='report'?'create-tab ':'' )+(screen===k?'active':''))).join('')
+ $('nav').innerHTML=['home','printers','report',canManage()?'manage':'reports','account'].map(k=>btn(k==='report'?'report':'nav:'+k,`<span>${L(k)}</span>${k==='account'?bubble(requestCount()):''}`,names[k][2],'bottom-tab '+(k==='report'?'create-tab ':'' )+(screen===k?'active':''))).join('')
 }
 function home(){
  const ps=list(),items=events().slice(0,4)
@@ -1491,7 +1731,7 @@ function manage(){
  ${choice('nav:reports','history',L('reports'),t('History, Excel, CSV and print','ប្រវត្តិ Excel, CSV និងបោះពុម្ព'))}
  ${choice('nav:supplies','box',L('supplies'),t('Ink, toner, chips and maintenance boxes','ទឹកថ្នាំ ឈីប និងប្រអប់ទឹកថ្នាំសំណល់'))}
  ${choice('nav:repairs','wrench',L('repairs'),t('Issues, repair shops and costs','បញ្ហា ហាងជួសជុល និងតម្លៃ'))}</div>
- ${isAdmin()?`<div class="panel">${choice('access','user',t('Team access','សិទ្ធិក្រុម'),t('Manager and staff accounts','គណនីប្រធាន និងបុគ្គលិក'))}
+ ${isAdmin()?`<div class="panel">${teamButton()}
  ${choice('recovery','history',t('Recovery','ស្ដារទិន្នន័យ'),events(true).length+' · '+L('reports'))}</div>`:''}</div>`
 }
 function account(){
@@ -1504,9 +1744,6 @@ function account(){
  ${choice('lang:'+(lang==='kh'?'en':'kh'),'note',t('Language','ភាសា'),t('English / ខ្មែរ','ខ្មែរ / English'))}
  ${choice('install','download',t('Add to phone','បន្ថែមទៅទូរសព្ទ'))}</div>
  </div>`
-}
-function teamButton(){
- return choice('access','user',t('Team access','សិទ្ធិក្រុម'),t('Approve Google accounts and assign roles','កំណត់សិទ្ធិប្រធាន និងបុគ្គលិក'))
 }
 function render(){
  document.documentElement.lang=t('en','km')
@@ -1527,25 +1764,6 @@ function render(){
  }else page.innerHTML=({home,printers,manage,account}[screen]||reports)()
  fillModels(page)
 }
-function accessPage(){
- if(!isAdmin())return
- const members=Object.entries(access).filter(([,r])=>r==='staff'||r==='manager').sort(([a],[b])=>a.localeCompare(b))
- show(t('Team access','សិទ្ធិក្រុម'),`<p class="note">${t('Managers can update printers and export reports. Staff can report issues, add notes and attach photos.','ប្រធានអាចកែម៉ាស៊ីន និងនាំចេញរបាយការណ៍។ បុគ្គលិកអាចរាយការណ៍បញ្ហា បន្ថែមកំណត់ត្រា និងភ្ជាប់រូបថត។')}</p>
- ${field(t('Google email','អ៊ីមែល Google'),input('email','','required type="email" maxlength="150" autocapitalize="none" autocomplete="off" placeholder="name@example.com"'))}
- ${field(t('Role','តួនាទី'),select('role',values(['staff','manager']),'staff'))}
- ${members.length?`<h3>${t('Team members','សមាជិកក្រុម')} (${members.length})</h3><div class="panel team-members">${members.map(([k,v])=>choice('member:'+k,'user',k.replaceAll(',','.'),L(v),icon('edit'))).join('')}</div>`:''}`,t('Save access','រក្សាទុកសិទ្ធិ'),async d=>{
-  const email=d.email.toLowerCase().trim()
-  if(!validEmail(email)||email===session.email.toLowerCase())return fail(t('Enter another valid Google email.','សូមបញ្ចូលអ៊ីមែលត្រឹមត្រូវផ្សេងទៀត។'))
-  await writeAccess(keyOf(email),d.role)
- })
-}
-function memberPage(key){
- if(!isAdmin()||!['manager','staff'].includes(access[key]))return
- show(t('Edit access','កែសិទ្ធិ'),`<div class="account-id">${esc(key.replaceAll(',','.'))}</div>
- ${field(t('Role','តួនាទី'),select('role',values(['staff','manager']),access[key]))}
- ${btn('remove:'+key,t('Remove access','ដកសិទ្ធិ'),'x','btn danger')}`,saveText(),d=>writeAccess(key,d.role))
-}
-
 function appearance(){
  show(t('Appearance','រូបរាង'),'<div class="themes">'+Object.entries(themes).map(([k,[c]])=>btn('theme:'+k,`<i style="background:linear-gradient(100deg,${c.join(',')})"></i>${k.replaceAll('-',' ').replace(/\b\w/g,ch=>ch.toUpperCase())}`,'',k===theme?'on':'')).join('')+'</div>')
 }
@@ -1569,9 +1787,9 @@ function phoneApp(){
 }
 async function act(action){
  const [a,x,y]=action.split(':')
- if(!allowed()&&!['lang','google','retry','logout'].includes(a))return
+ if(!allowed()&&!['lang','google','retry','logout','request'].includes(a))return
  if(['check','edit','photo','print','xlsx','exportExcel','csv'].includes(a)&&!canManage())return
- if(['access','member','remove','seed','import','archive','recovery'].includes(a)&&!isAdmin())return
+ if(['access','member','remove','seed','import','archive','recovery','approve','reject'].includes(a)&&!isAdmin())return
  if(a==='nav'&&x==='manage'&&!canManage())return
  if(allowed()&&!list().length&&['alerts','report','record','detail','check','edit'].includes(a))return go('home')
  switch(a){
@@ -1606,6 +1824,9 @@ async function act(action){
  case 'google':await googleSignIn();break
  case 'retry':await startAuth();break
  case 'logout':await logout();break
+ case 'request':await sendRequest();break
+ case 'approve':await approveRequest(x);break
+ case 'reject':rejectRequest(x);break
  case 'member':memberPage(x);break
  case 'import':importPage();break
  case 'seed':show('Printer Info',t('Initialize seven printers with unchecked status?','បង្កើតម៉ាស៊ីន ៧ គ្រឿងដែលមិនទាន់ពិនិត្យ?'),t('Create','បង្កើត'),seed);break
