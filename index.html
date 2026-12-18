@@ -252,10 +252,94 @@ html[data-theme-mode=dark] .error{color:#ff9ca7}
 .pro-summary+.link{margin-top:12px;padding-top:10px;width:100%;justify-content:center;position:relative}
 .pro-summary-card span:last-child{line-height:1.45}
 @media print{.listrow{flex-wrap:wrap}.print-detail{display:block;width:100%;font-size:13px;white-space:pre-wrap}.page h3,.page h1{color:black}body,html{background:white!important;color:black!important}#app.app{max-width:none!important;width:auto!important;padding:0!important}.ps-topbar,.bottom-nav,.tools,dialog,#toast,.tip{display:none!important}.page{width:100%;color:black!important}.panel,.listrow{color:black;background:white;border-color:#ddd}.listrow{break-inside:avoid}.panel{overflow:visible}small,.muted{color:#35434b}.page-head button{display:none}}
+
+.file input[type=file]{width:100%;height:100%;padding:0;border:0;min-height:0;z-index:1}
+.file:focus-within,.photo-tools.over,.attach.over{outline:3px solid var(--ps-accent);outline-offset:2px}
+.photo-tools{display:grid;gap:12px;min-width:0}
+.photo-tools label{gap:6px;padding:9px 5px;font-size:15px;min-height:47px}
+.photo-tools .link{min-height:35px;flex-shrink:0}
+.photo-tools .destination{display:flex;align-items:center;gap:5px}
+.destination svg{width:16px;height:16px;color:var(--accent)}
+.photo-view{width:100%;display:block;position:relative;background:white;border-radius:16px;overflow:hidden}
+.photo-view img{height:clamp(155px,26dvh,230px)}
+.change-photo{position:relative;display:grid;gap:7px;justify-items:center;width:100%;border:1px solid var(--outline);background:white;overflow:hidden;border-radius:15px}
+.change-photo .big-photo{height:144px;padding:10px 8px 0}
+.change-photo span{padding:10px 12px;display:flex;align-items:center;gap:7px;justify-content:center;width:100%;background:var(--ps-tint);font-weight:bold;color:var(--accent);font-size:15px}
+html[data-theme-mode=dark] .change-photo span{background:var(--surface)}
+.attach input:disabled,.file:has(:disabled){cursor:wait}
+.error{scroll-margin-block:85px}
+@media(max-width:360px){.photo-tools label{font-size:14px}.photo-tools .grid2{gap:7px}.photo-tools .btn svg{width:16px}}
+.activity-log {display:grid;gap:12px;min-width:0}
+.activity-log .year-heading {font-size:16px;letter-spacing:.02em;margin:3px 2px}
+.activity {gap:9px;padding:12px;line-height:1.35}
+.activity .photo:not(.big-photo) {flex:none;width:57px;height:46px;background:white;padding:2px;border-radius:8px}
+.activity .tile {height:32px;width:32px;border-radius:11px}
+.activity .tile svg {width:18px;height:18px}
+.activity .right {max-width:29%;font-variant-numeric:tabular-nums}
+.activity time {display:block;line-height:1.4}
+.activity .money {display:block;font-size:14px;margin-bottom:1px}
+.activity small {margin-top:2px}
+.activity .nphotos {display:flex;align-items:center;justify-content:end;gap:4px}
+.tools .link {flex-shrink:0;min-height:42px}
+.tools .exports {gap:8px}
+.tools .exports button {gap:6px;padding-inline:5px}
+.tools .exports .primary {background:#00697a;color:white}
+.tools .exports button:hover {filter:brightness(.94)}
+.tools .exports svg {width:17px;height:17px}
+.period-summary {display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 12px;font-variant-numeric:tabular-nums}
+.period-summary .amount {font-size:20px;grid-area:1/2/3;line-height:1.25}
+.period-summary .summary-filter {grid-column:1/-1;overflow-wrap:anywhere}
+.excel-options .listrow {gap:12px}
+.excel-options .listrow small {line-height:1.45;margin-top:3px}
+.excel-options .tile {background:var(--ps-tint);color:var(--accent)}
+@media(max-width:390px){
+ .activity {gap:7px;padding:12px 9px}
+ .activity .photo:not(.big-photo) {width:46px;height:40px}
+ .activity .tile {width:28px;height:30px}
+ .activity .tile svg {width:16px;height:16px}
+ .activity .grow strong {font-size:15px}
+ .activity small {font-size:13px}
+ .tools .exports {gap:6px}
+ .tools .exports button {font-size:14px;gap:4px}
+}
+@media(max-width:340px){
+ .activity {display:grid;grid-template-columns:42px 26px minmax(0,1fr);gap:5px 7px}
+ .activity .photo:not(.big-photo){width:42px}
+ .activity .right {grid-column:3;display:flex;align-items:center;flex-wrap:wrap;gap:6px;max-width:none;text-align:left}
+ .tools .exports .icon {display:none}
+}
+#printout{display:none}
+@media print{
+ @page{size:A4 landscape;margin:11mm 10mm}
+ html,body{margin:0!important;padding:0!important;background:white!important;color:#12333d!important;overflow:visible!important;height:auto!important}
+ body:has(#printout:not(:empty)) #app,#toast,#wave,dialog{display:none!important}
+ #printout:not(:empty){display:block;font:10pt/1.4 Arial,Krasar,sans-serif;color:#173d46;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ html[lang=km] #printout{font-family:Krasar,Arial,sans-serif}
+ #printout header{display:flex;justify-content:space-between;align-items:flex-end;padding:0 0 4mm;border-top:3pt solid #006879;padding-top:3mm;margin-bottom:3mm;gap:8mm;break-inside:avoid;break-after:avoid}
+ #printout header>div:first-child {min-width:0;overflow-wrap:anywhere}
+ #printout header>div:last-child {text-align:right;white-space:nowrap}
+ #printout header b{font-size:9pt;text-transform:uppercase;letter-spacing:.08em;color:#006879}
+ #printout header h1,#printout header h2{font-size:19pt;line-height:1.35;color:#063f4f}
+ #printout header h1 {margin:1mm 0}
+ #printout table{border-spacing:0;border-collapse:collapse;width:100%;table-layout:fixed;text-align:left;font-size:9.5pt}
+ #printout thead{display:table-header-group}
+ #printout tr{break-inside:avoid;page-break-inside:avoid}
+ #printout th,#printout td{padding:2.1mm 1.6mm;border-bottom:.6pt solid #bdd2d5;vertical-align:middle;overflow-wrap:anywhere;white-space:pre-line}
+ #printout th{background:#075164;color:white;border-color:#075164;padding-block:2.5mm}
+ #printout td:nth-child(2),#printout td:last-child{font-variant-numeric:tabular-nums}
+ #printout td:last-child,#printout th:last-child{text-align:right}
+ #printout tr:nth-child(even) td{background:#f0f6f6}
+ #printout img{display:block;width:100%;height:12mm;object-fit:contain;background:white}
+ #printout th:first-child{text-align:center}
+ #printout td:last-child{font-weight:700}
+ #printout td:first-child,#printout th:first-child{padding-inline:1mm}
+ #printout .print-end {padding-top:2.5mm;text-align:right;font-size:9pt;color:#325660;break-before:avoid}
+}
 </style>
 </head>
 <body>
 <div id="app" class="app"><header id="top" class="ps-topbar"></header><main class="page" id="page"></main><nav class="bottom-nav" aria-label="Navigation"></nav></div>
+<section id="printout"></section>
 <dialog aria-labelledby="dialogTitle" id="dialog"></dialog>
 <dialog id="viewer"></dialog>
 <div id="toast" role="status"></div><div id="wave"></div>
@@ -281,6 +365,7 @@ const images=[
 ]
 const google='<svg class="google-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.23c0-.71-.06-1.4-.18-2.07H12v3.92h5.38a4.6 4.6 0 0 1-2 3.02v2.51h3.24c1.9-1.75 2.98-4.33 2.98-7.38Z"/><path fill="#34A853" d="M12 22c2.7 0 4.97-.9 6.62-2.39l-3.24-2.51c-.9.6-2.05.96-3.38.96-2.61 0-4.82-1.76-5.61-4.13H3.05v2.6A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.39 13.93A6.02 6.02 0 0 1 6.08 12c0-.67.11-1.32.31-1.93v-2.6H3.05A10 10 0 0 0 2 12c0 1.61.38 3.13 1.05 4.53l3.34-2.6Z"/><path fill="#EA4335" d="M12 5.94c1.47 0 2.79.5 3.83 1.5l2.87-2.87A9.63 9.63 0 0 0 12 2a10 10 0 0 0-8.95 5.47l3.34 2.6C7.18 7.7 9.39 5.94 12 5.94Z"/></svg>'
 const paths={
+ sheet:'M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2zM3 9h18M3 15h18M10 9v12',
  printer:'M6 9V3h12v6M6 17H3a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-3M6 14h12v7H6zM18.5 11.8h.1',
  grid:'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',
  history:'M3 5v5h5M3 10a9 9 0 1 1 1 7M12 7v5l3.5 2',
@@ -376,8 +461,119 @@ function sample(){
  return {printers,events}
 }
 function demoData(){try{return JSON.parse(store('demo2'))||sample()}catch{return sample()}}
-let fleet=demoData(),access={},session=null,role='admin',online=false,waiting=false,lastError='',busy=false
-const isAdmin=()=>role==='admin', isDemo=()=>!session
+// The single-file build keeps records in IndexedDB. The private Site build
+// uses its signed-in account, separate from both Google teams and old previews.
+const hosted=false
+let useSite=hosted,preview=false,revision='',localDB,refreshing=false
+let fleet={},access={},session=null,role='admin',online=false,waiting=true,lastError='',busy=false
+const isAdmin=()=>role==='admin',isDemo=()=>!session&&preview
+const personal=()=>!session&&!preview
+const storageName=()=>session?'Firebase':preview?t('Preview','សាកល្បង'):useSite?t('Private online','ផ្ទាល់ខ្លួន អនឡាញ'):t('This browser','កម្មវិធីរុករកនេះ')
+const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('')
+function openLocal(){
+ if(localDB)return Promise.resolve(localDB)
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('printerInfo.personal',1)
+  req.onupgradeneeded=()=>req.result.createObjectStore('records')
+  req.onerror=()=>reject(Error('storage'))
+  req.onblocked=()=>reject(Error('storage'))
+  req.onsuccess=()=>{
+   localDB=req.result
+   localDB.onversionchange=()=>{localDB.close();localDB=null}
+   resolve(localDB)
+  }
+ })
+}
+async function localData(key='office',write){
+ const db=await openLocal()
+ return new Promise((resolve,reject)=>{
+  let result,conflict=false
+  const tx=db.transaction('records',write?'readwrite':'readonly')
+  const obj=tx.objectStore('records'),request=obj.get(key)
+  tx.onabort=()=>reject(Error(conflict?'changed':'storage'))
+  tx.oncomplete=()=>resolve(result)
+  request.onsuccess=()=>{
+   result=request.result
+   if(!write)return
+   if((result?.revision||'')!==write.revision){conflict=true;tx.abort();return}
+   const {office,attachment}=write
+   obj.put(office,key)
+   if(attachment)obj.put(attachment.images,'photos/'+attachment.id)
+   result=office
+  }
+ })
+}
+async function privateData(body){
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),body?45000:15000)
+ try{
+  const res=await fetch('/api/office',{cache:'no-store',signal:ctrl.signal,credentials:'same-origin',
+   ...(body?{method:'POST',headers:{'Content-Type':'application/json','X-Printer-Info':'1'},body:JSON.stringify(body)}:{})})
+  if(res.status===409)throw Error('changed')
+  if(!res.ok||!res.headers.get('content-type')?.includes('application/json'))throw Error('private-save')
+  const data=await res.json()
+  if(typeof data.revision!=='string')throw Error('private-save')
+  return data
+ }finally{clearTimeout(timer)}
+}
+function readOffice(data){
+ const printers=initialPrinters()
+ for(const [id,p] of Object.entries(data?.printers||{}))if(Object.hasOwn(printers,id))Object.assign(printers[id],p)
+ revision=data?.revision||''
+ fleet={printers,events:data?.events||{}}
+}
+async function openOffice(site=hosted){
+ disconnect();session=null;role='admin';preview=false;useSite=site;waiting=true;revision=''
+ const gen=generation
+ go('home')
+ try{
+  const data=await (site?privateData():bounded(localData()))
+  if(gen!==generation)return
+  readOffice(data);online=site
+ }catch(e){
+  if(gen!==generation)return
+  lastError=site?t('Could not open your private records. Check your connection and retry.','មិនអាចបើកទិន្នន័យផ្ទាល់ខ្លួនបានទេ។ សូមពិនិត្យអ៊ីនធឺណិត។'):errorText(Error('storage'))
+ }finally{
+  if(gen===generation){waiting=false;render()}
+ }
+}
+async function refreshOffice(){
+ if(!personal()||busy||waiting||lastError||modal.open||refreshing||document.hidden)return
+ const gen=generation,before=revision
+ refreshing=true
+ try{
+  const data=await (useSite?privateData():localData())
+  if(gen!==generation||before!==revision||busy||modal.open)return
+  if((data?.revision||'')!==revision){readOffice(data);render()}
+ }catch{if(gen===generation&&useSite)toast(t('Could not refresh. Check your connection.','មិនអាចធ្វើបច្ចុប្បន្នភាពបានទេ។'))}
+ finally{refreshing=false}
+}
+function applyPatch(patch){
+ const next=structuredClone(fleet)
+ for(const [path,v] of Object.entries(patch)){
+  const keys=path.split('/'),key=keys.pop(),obj=keys.reduce((o,k)=>o[k]??={},next)
+  if(v===null)delete obj[key];else obj[key]=v
+ }
+ return next
+}
+async function savePersonal(patch,attachment){
+ const gen=generation
+ try{
+  let data
+  if(useSite)data=await privateData({revision,patch,attachment})
+  else{
+   const office={...applyPatch(patch),revision:uid()}
+   data=await localData('office',{revision,office,attachment})
+  }
+  if(gen===generation)readOffice(data)
+ }catch(e){
+  if(e.message==='changed'&&gen===generation){
+   const current=await (useSite?privateData():localData())
+   if(gen===generation){readOffice(current);render()}
+  }
+  throw e
+ }
+}
+
 const events=(deleted=false)=>Object.entries(fleet.events||{}).filter(([,e])=>!!e.deleted===deleted).map(([id,e])=>({...e,id})).sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at||b.id.localeCompare(a.id))
 function list(){
  const all=events().reverse()
@@ -411,14 +607,14 @@ function toast(msg){clearTimeout(toastTimer);$('#toast').textContent=msg;toastTi
 const noData=()=>`<div class="panel empty">${t('No records yet','មិនទាន់មានទិន្នន័យ')}</div>`
 const heading=(s,a='')=>`<div class="between page-head"><h1>${esc(s)}</h1>${a}</div>`
 const area=(s,a='')=>`<div class="between headline"><h2>${s}</h2>${a}</div>`
-const profile=()=>isDemo()?'Thy Thet':session.displayName||session.email
+const profile=()=>session?session.displayName||session.email:preview?t('Sample office','ការិយាល័យគំរូ'):'Thy Thet'
 const language=()=>`<div class="ps-language-switch">${['en','kh'].map(k=>btn('lang:'+k,k.toUpperCase(),'','ps-language-btn '+(lang===k?'active':''))).join('')}</div>`
 function shell(){
  const all=list(),count=all.filter(p=>['repair','low','problem'].includes(p.state)).length
  const initials=profile().split(' ').map(s=>s[0]).join('').slice(0,2).toUpperCase()
  $('#top').innerHTML=`<div class="ps-topbar-inner"><button data-act="nav:home" class="brand">${icon('printer')}Printer Info</button>
  <button data-act="nav:account" class="ps-profile-chip ${!isDemo()?'live':''}"><div class="ps-profile-avatar ${isDemo()?'demo':online?'':'off'}">${session?.photoURL?`<img src="${esc(session.photoURL)}" alt="">`:esc(initials)}</div>
- <div class="ps-profile-copy"><div class="ps-profile-name">${esc(profile())}</div><div class="ps-profile-email">${isDemo()?t('Preview','សាកល្បង'):online?t('Online','អនឡាញ'):t('Reconnecting…','កំពុងភ្ជាប់…')} · ${L(role)}</div></div></button>
+ <div class="ps-profile-copy"><div class="ps-profile-name">${esc(profile())}</div><div class="ps-profile-email">${!session?storageName():online?t('Online','អនឡាញ'):t('Reconnecting…','កំពុងភ្ជាប់…')} · ${L(role)}</div></div></button>
  ${isDemo()?btn('login',google+t('Sign in','ចូល'),'','join'):''}
  <div class="ps-top-actions">${tool('nav:home','home',L('home'),'ps-circle-btn '+(screen==='home'?'active':''))}
  ${btn('alerts',count?`<span class="notification-count">${count}</span>`:'','bell','ps-circle-btn')}
@@ -431,7 +627,7 @@ function home(){
  return `<section class="pro-balance-card"><div class="pro-balance-top"><div><div class="pro-balance-title">${t('Office overview','ទិដ្ឋភាពទូទៅ')}</div>
  <div class="pro-balance-value">${hidden?'••••':t(ps.length+' printers','ម៉ាស៊ីនព្រីន '+ps.length+' គ្រឿង')}</div></div>
  ${tool('hide',hidden?'eye':'hide',t('Toggle summary','បង្ហាញ ឬលាក់សង្ខេប'),'pro-privacy-btn')}</div>
- <div class="pro-balance-mode-row"><span class="pro-balance-chip">${isDemo()?t('Sample data','ទិន្នន័យគំរូ'):t('Office','ការិយាល័យ')}</span><span class="pro-balance-meta">${dt(date())}</span></div>
+ <div class="pro-balance-mode-row"><span class="pro-balance-chip">${!session?storageName():t('Office','ការិយាល័យ')}</span><span class="pro-balance-meta">${dt(date())}</span></div>
  <div class="pro-summary">${['ready','problem','repair'].map(k=>btn('filter:'+k,`<span class="round">${icon(names[k][2])}</span><span><small>${L(k)}</small><strong>${hidden?'••':ps.filter(p=>matches(p,k)).length}</strong></span>`,'','pro-summary-card '+k)).join('')}</div>
  ${ps.some(p=>p.state==='unknown')?btn('filter:unknown',ps.filter(p=>p.state==='unknown').length+' · '+L('unknown'),'info','link section'):''}</section>
  <div class="pro-grid">${['printers','reports','supplies','repairs'].map(k=>btn('nav:'+k,`<i>${icon(names[k][2])}</i><b>${L(k)}</b>`,'','pro-action')).join('')}</div>
@@ -452,64 +648,320 @@ function describe(e){
 }
 function rows(items){
  if(!items.length)return noData()
- return `<div class="panel">${items.map(e=>{
- const p=fleet.printers[e.pid],k=names[e.kind]
- return choice('event:'+e.id,k[2],verb(e.kind),printerLabel(p)+(p.img===3?' · '+variant(p):''),`<span class="right">${e.cost?`<b>${cash(e.cost)}</b><br>`:''}${e.photoCount?`<span class="nphotos">${icon("gallery")} ${esc(e.photoCount)}</span>`:""}${dt(e.date)}</span><span class="print-detail">${esc(describe(e))} · ${esc(e.author)}</span>`,k[3])
- }).join('')}</div>`
+ let last=''
+ const separate=items[0].date.slice(0,4)!==items.at(-1).date.slice(0,4)
+ const blocks=items.map(e=>{
+  const p=fleet.printers[e.pid],k=names[e.kind],yr=e.date.slice(0,4)
+  const header=yr===last?'':(last?'</div>':'')+(separate?`<h3 class="year-heading">${esc(yr)}</h3>`:'')+'<div class="panel">'
+  last=yr
+  return header+btn('event:'+e.id,`<img class="photo" loading="lazy" data-model="${esc(e.pid)}" alt="">${tile(k[2],k[3])}
+   <span class="grow"><strong>${esc(verb(e.kind))}</strong><small>${esc(printerLabel(p)+(p.img===3?' · '+variant(p):''))}</small></span>
+   <span class="right">${e.cost!=null&&e.cost!==''?`<b class="money">${cash(e.cost)}</b>`:''}${e.photoCount?`<span class="nphotos">${icon('gallery')} ${esc(e.photoCount)}</span>`:''}<time datetime="${esc(e.date)}">${dt(e.date)}</time></span>`,'','listrow activity')
+ }).join('')
+ return '<div class="activity-log">'+blocks+'</div></div>'
+}
+function fillModels(container){
+ for(const el of container.querySelectorAll('img[data-model]')){
+  if(el.hasAttribute('src'))continue
+  const p=fleet.printers[el.dataset.model]
+  if(!p)continue
+  el.onerror=()=>{el.onerror=null;el.src=images[p.img]}
+  el.src=p.photo||images[p.img]
+ }
 }
 
-
-// Reporting and per-printer history
+// Each report, total, printout and download uses the same calendar period.
 const supplyKinds=['buy','use'],repairKinds=['issue','send','back','fixed']
 const kindsFor=()=>screen==='supplies'?supplyKinds:screen==='repairs'?repairKinds:[...repairKinds,...supplyKinds,'note','check','edit']
-const selected=()=>events().filter(e=>kindsFor().includes(e.kind)&&(!category||category===e.kind)&&(!month||e.date.startsWith(month))&&(!printer||printer===e.pid))
+const currentYear=()=>date().slice(0,4)
+let year=currentYear()
+const period=()=>year+(month?'-'+month:'')
+const selected=()=>events().filter(e=>e.date.startsWith(period()+'-')&&kindsFor().includes(e.kind)&&(!category||category===e.kind)&&(!printer||printer===e.pid))
 const field=(name,content)=>`<label>${name}${content}</label>`
 const input=(name,v='',extra='')=>`<input name="${name}" value="${esc(v)}" ${extra}>`
 const select=(name,opts,v,extra='')=>`<select name="${name}" ${extra}>${opts.map(([k,s])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(s)}</option>`).join('')}</select>`
 const pair=(a,b)=>`<div class="grid2">${a}${b}</div>`
 const printerList=()=>list().map(p=>[p.id,full(p)])
+const monthName=m=>t('January February March April May June July August September October November December','មករា កុម្ភៈ មីនា មេសា ឧសភា មិថុនា កក្កដា សីហា កញ្ញា តុលា វិច្ឆិកា ធ្នូ').split(' ')[Number(m)-1]
+const periodName=()=>month?monthName(month)+' '+year:year
+const total=log=>log.reduce((s,e)=>s+Math.round(Number(e.cost||0)*100),0)/100
+const scope=()=>[printer?full(fleet.printers[printer]):t('All printers','ម៉ាស៊ីនទាំងអស់'),category?verb(category):t('All types','ប្រភេទទាំងអស់')].join('  ·  ')
 function reports(){
  const log=selected(),sup=screen==='supplies',rep=screen==='repairs'
- const cost=log.reduce((a,e)=>a+Number(e.cost||0),0)
- const open=rep?list().filter(p=>(!printer||p.id===printer)&&['repair','problem'].includes(p.state)):[]
+ const years=[...new Set([currentYear(),year,...events().map(e=>e.date.slice(0,4))])].sort().reverse()
+ const months=Array.from({length:12},(_,i)=>[String(i+1).padStart(2,'0'),monthName(i+1)])
+ const open=rep&&year===currentYear()&&!month&&!category?list().filter(p=>p.latest?.startsWith(year+'-')&&(!printer||p.id===printer)&&['repair','problem'].includes(p.state)):[]
  const totals={}
  if(sup)for(let e of log.filter(e=>e.kind==='use')){
   let k=L(e.item)+' · '+L(e.unit);totals[k]=(totals[k]||0)+Number(e.qty)
  }
  return heading(L(screen),btn('report',L('report'),'plus'))+`<div class="stack">
  ${sup&&isAdmin()?pair(btn('record:buy',L('buy'),'box'),btn('record:use',L('use'),'drop')):''}
- <div class="panel pad stack tools">${select('printer',[['',t('All printers','ម៉ាស៊ីនទាំងអស់')],...printerList()],printer,'aria-label="Printer"')}
- ${pair(select('category',[['',t('All types','ប្រភេទទាំងអស់')],...kindsFor().map(k=>[k,verb(k)])],category,'aria-label="Type"'),input('month',month,'type="month" aria-label="Month"'))}
- <div class="between">${btn('clear',t('Clear','សម្អាត'),'filter','link')}${btn('csv','CSV','download','link')}${btn('print',t('Print','បោះពុម្ព'),'printer','link')}</div></div>
+ <div class="panel pad stack tools">
+ ${pair(field(t('Year','ឆ្នាំ'),select('year',years.map(k=>[k,k]),year)),field(t('Month','ខែ'),select('month',[['',t('All months','គ្រប់ខែ')],...months],month)))}
+ ${select('printer',[['',t('All printers','ម៉ាស៊ីនទាំងអស់')],...printerList()],printer,'aria-label="'+L('printers')+'"')}
+ <div class="between">${select('category',[['',t('All types','ប្រភេទទាំងអស់')],...kindsFor().map(k=>[k,verb(k)])],category,'aria-label="'+t('Type','ប្រភេទ')+'"') }
+ ${btn('clear',t('Clear','សម្អាត'),'filter','link')}</div>
+ <div class="grid3 exports">${btn('xlsx','Excel','sheet','btn primary')}${btn('csv','CSV','download')}${btn('print',t('Print','បោះពុម្ព'),'printer')}</div></div>
  ${open.length?`<h3>${t('Open now','បញ្ហាបច្ចុប្បន្ន')}</h3><div class="panel">${open.map(printerRow).join('')}</div>`:''}
- <div class="panel pad stack"><div class="between"><strong>${log.length} · ${L(screen)}</strong><strong>${cash(cost)}</strong></div>
- ${printer||month||category?`<small>${esc([printer&&full(fleet.printers[printer]),month,category&&verb(category)].filter(Boolean).join(' · '))}</small>`:''}
- ${Object.entries(totals).map(([k,v])=>`<div class="between"><small>${k}</small><b>${+v.toFixed(2)}</b></div>`).join('')}</div>
+ <div class="panel pad stack"><div class="period-summary" aria-live="polite">
+ <strong>${esc(periodName())}</strong><strong class="amount">${cash(total(log))}</strong>
+ <small>${log.length} ${t(log.length===1?'record':'records','កំណត់ត្រា')} · ${t('Total cost','តម្លៃសរុប')}</small>
+ ${printer||category?`<small class="summary-filter">${esc(scope())}</small>`:''}</div>
+ ${Object.entries(totals).map(([k,v])=>`<div class="between"><small>${esc(k)}</small><b>${+v.toFixed(2)}</b></div>`).join('')}</div>
  ${rows(log)}</div>`
 }
 function download(text,name,type){
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
+const levelsText=e=>Object.entries(e.levels||{}).map(([k,v])=>k+' '+v+'%').join(' · ')
+const statusText=e=>e.status==='problem'?t('Has a problem','មានបញ្ហា'):L(e.status)
+const reportFile=()=>['Printer-Info',screen,period(),printer,category].filter(Boolean).join('-')
 function csv(){
- const data=[['Date','Printer ID','Printer','Variant','Record','Supply','Color','Qty','Unit','USD','Shop','Notes','Levels','Author'],...selected().map(e=>[e.date,e.pid,fleet.printers[e.pid].name,fleet.printers[e.pid].variant,verb(e.kind),L(e.item),L(e.color),e.qty,L(e.unit),e.cost,e.shop,e.note,e.levels&&JSON.stringify(e.levels),e.author])]
+ const data=selected()
+ if(!data.length)return toast(t('No records to export.','គ្មានទិន្នន័យសម្រាប់នាំចេញ។'))
+ const headers=t('Date|Printer|Variant|Activity|Supply|Color|Qty|Unit|Cost (USD)|Shop|Notes|Levels (%)|Status|Reported by|Photos|Printer ID','កាលបរិច្ឆេទ|ម៉ាស៊ីនព្រីន|ប្រភេទ|សកម្មភាព|សម្ភារៈ|ពណ៌|ចំនួន|ឯកតា|តម្លៃ (USD)|ហាង|កំណត់ត្រា|កម្រិត (%)|ស្ថានភាព|អ្នករាយការណ៍|រូបថត|លេខសម្គាល់').split('|')
+ const rows=data.map(e=>{
+  const p=fleet.printers[e.pid]
+  return [e.date,p.name,variant(p),verb(e.kind),L(e.item),L(e.color),e.qty,L(e.unit),
+   e.cost==null||e.cost===''?'':Number(e.cost).toFixed(2),e.shop,e.note,levelsText(e),statusText(e),e.author,e.photoCount||'',e.pid]
+ })
+ // Keep the CSV rectangular for import. Omit optional columns with no values.
+ const fields=headers.map((_,i)=>i).filter(i=>i===8||rows.some(row=>row[i]!=null&&row[i]!==''))
  const quote=v=>'"'+String(v??'').replace(/^\s*[=+\-@]/,"'$&").replaceAll('"','""')+'"'
- download('\ufeff'+data.map(r=>r.map(quote).join(',')).join('\r\n'),'Printer-Info-'+date()+'.csv','text/csv;charset=utf-8')
+ const content=[headers,...rows].map(row=>fields.map(i=>quote(row[i])).join(',')).join('\r\n')
+ download('\ufeff'+content+'\r\n',reportFile()+'.csv','text/csv;charset=utf-8')
 }
+function reportData(){
+ const items=selected()
+ return {title:({reports:t('Printer activity','សកម្មភាពម៉ាស៊ីនព្រីន'),repairs:L('repairs'),supplies:L('supplies')})[screen]+'  /  '+periodName(),file:reportFile(),period:periodName(),
+  label:(isDemo()?t('Sample data','ទិន្នន័យគំរូ'):'Printer Info')+'   ·   '+t('Report','របាយការណ៍'),scope:scope(),
+  total:total(items),summary:items.length+' '+t(items.length===1?'record':'records','កំណត់ត្រា')+'   ·   '+t('Total cost','តម្លៃសរុប'),
+  heads:t('Photo|Date|Printer|Activity|Details|Reported by|Cost (USD)','រូបថត|កាលបរិច្ឆេទ|ម៉ាស៊ីនព្រីន|សកម្មភាព|ព័ត៌មានលម្អិត|អ្នករាយការណ៍|តម្លៃ (USD)').split('|'),
+  lines:items.map(e=>{
+   const p=fleet.printers[e.pid]
+   const supply=e.item&&[L(e.item),L(e.color),e.qty+' '+L(e.unit)].filter(Boolean).join(' · ')
+   const info=[supply,statusText(e),e.shop,e.note,levelsText(e),e.photoCount&&t(e.photoCount+(e.photoCount===1?' photo':' photos'),'រូបថត '+e.photoCount)].filter(Boolean).join('\n')
+   return {pid:e.pid,p,cells:['',e.date,p.name+'\n'+variant(p),verb(e.kind),info||'—',e.author,e.cost===''||e.cost==null?null:Number(e.cost)]}
+  })}
+}
+function preparePrint(){
+ if(waiting||lastError||!['reports','supplies','repairs'].includes(screen))return
+ const r=reportData(),root=$('#printout')
+ root.innerHTML=`<header><div><b>${esc(r.label)}</b><h1>${esc(r.title)}</h1>${esc(r.scope)}</div><div>${esc(r.summary)}<h2>${cash(r.total)}</h2></div></header>
+ <table><colgroup>${[8,11,17,13,26,15,10].map(n=>`<col style="width:${n}%">`).join('')}</colgroup><thead><tr>${r.heads.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead>
+ <tbody>${r.lines.map(({pid,cells:c})=>`<tr><td><img data-model="${esc(pid)}" alt=""></td><td>${dt(c[1])}</td><td><b>${esc(c[2].split('\n')[0])}</b><br>${esc(c[2].split('\n')[1])}</td><td>${esc(c[3])}</td><td>${esc(c[4])}</td><td>${esc(c[5])}</td><td>${c[6]==null?'':cash(c[6])}</td></tr>`).join('')}</tbody></table><div class="print-end">${esc(r.summary)} &nbsp; <b>${cash(r.total)}</b></div>`
+ fillModels(root)
+}
+window.addEventListener('beforeprint',()=>{if(!$('#printout').hasChildNodes())preparePrint()})
+window.addEventListener('afterprint',()=>$('#printout').replaceChildren())
+async function printReport(){
+ if(!selected().length)return toast(t('No records to print.','គ្មានទិន្នន័យសម្រាប់បោះពុម្ព។'))
+ const gen=generation
+ preparePrint()
+ const out=$('#printout')
+ const pics=[...out.querySelectorAll('img')]
+ await bounded(Promise.all(pics.map(pic=>pic.decode().catch(()=>{}))),5000).catch(()=>{})
+ if(gen===generation&&out.hasChildNodes()&&!modal.open)window.print()
+}
+
+
+
+// Write standard spreadsheet parts directly so single-file and private editions
+// can both export without contacting a third-party conversion service.
+function excelOptions(){
+ if(!selected().length)return toast(t('No records to export.','គ្មានទិន្នន័យសម្រាប់នាំចេញ។'))
+ show(t('Excel report','របាយការណ៍ Excel'),`<div><strong>${esc(periodName())}</strong><br><small>${esc(scope())}</small></div>
+ <div class="panel excel-options">
+ ${choice('exportExcel:cell','sheet','Excel 365',t('Printer photos inside cells','រូបថតម៉ាស៊ីននៅក្នុងក្រឡា'))}
+ ${choice('exportExcel:classic','gallery',t('Compatible Excel','Excel ជំនាន់ចាស់'),t('Pictures aligned with each row for older versions','រូបភាពតាមជួរនីមួយៗ សម្រាប់ Excel ជំនាន់ចាស់'))}</div>
+ <small>${t('Both versions include the report title, total and A4 print layout.','ទាំងពីរមានចំណងជើង តម្លៃសរុប និងប្លង់បោះពុម្ព A4។')}</small>`)
+}
+async function reportPhoto(p){
+ const img=new Image()
+ const draw=async src=>{
+  if(/^https:\/\//.test(src))img.crossOrigin='anonymous'
+  await bounded(new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=src}),8500)
+  const canvas=document.createElement('canvas')
+  canvas.width=240;canvas.height=156
+  const ctx=canvas.getContext('2d'),scale=Math.min(222/img.naturalWidth,142/img.naturalHeight)
+  const w=img.naturalWidth*scale,h=img.naturalHeight*scale
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,240,156)
+  ctx.imageSmoothingQuality='high';ctx.drawImage(img,(240-w)/2,(156-h)/2,w,h)
+  return Uint8Array.from(atob(canvas.toDataURL('image/jpeg',.9).split(',')[1]),c=>c.charCodeAt(0))
+ }
+ try{return {bytes:await draw(p.photo||images[p.img])}}
+ catch{
+  if(!p.photo)throw Error('image')
+  return {bytes:await draw(images[p.img]),fallback:true}
+ }
+}
+async function excelReport(inCell){
+ const r=reportData(),gen=generation,form=modal.querySelector('form')
+ if(!r.lines.length||!form)return
+ const buttons=form.querySelectorAll('button')
+ buttons.forEach(b=>b.disabled=true)
+ const message=form.querySelector('.error')
+ message.hidden=false;message.textContent=t('Preparing photos…','កំពុងរៀបចំរូបថត…');message.classList.add('muted')
+ try{
+  const list=[...new Map(r.lines.map(x=>[x.pid,x.p])).entries()]
+  const pics=await Promise.all(list.map(async ([id,p])=>({id,name:full(p),...await reportPhoto(p)})))
+  if(!form.isConnected||!modal.open||gen!==generation)return
+  const workbook=makeWorkbook(r,pics,inCell)
+  download(workbook,r.file+(inCell?'':'-compatible')+'.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+  modal.close()
+  if(pics.some(p=>p.fallback))toast(t('A photo was unavailable. The model image was used.','មិនអាចទាញរូបថតមួយបានទេ។ បានប្រើរូបដើម។'))
+ }catch{
+  if(form.isConnected&&modal.open){message.classList.remove('muted');fail(t('Could not create the workbook. Retry or use Print.','មិនអាចបង្កើតឯកសារ Excel។ សូមព្យាយាមម្ដងទៀត ឬបោះពុម្ព។'))}
+ }finally{buttons.forEach(b=>b.disabled=false)}
+}
+// ZIP STORE with UTF-8 paths. JPEG payloads are shared by all rows for a printer.
+function zipReport(parts){
+ const encoder=new TextEncoder(),chunks=[],directory=[]
+ const table=Array.from({length:256},(_,c)=>{
+  for(let i=0;i<8;i++)c=(c&1)?0xedb88320^(c>>>1):c>>>1
+  return c
+ })
+ function header(...fields){
+  const a=[]
+  for(const [n,size] of fields)for(let i=0;i<size;i++)a.push((n>>>(i*8))&255)
+  return Uint8Array.from(a)
+ }
+ let offset=0
+ for(const [path,value] of Object.entries(parts)){
+  const file=encoder.encode(path),data=typeof value==='string'?encoder.encode(value):value
+  let crc=-1
+  for(const byte of data)crc=(crc>>>8)^table[(crc^byte)&255]
+  const shared=[[20,2],[2048,2],[0,2],[0,2],[33,2],[crc^-1,4],[data.length,4],[data.length,4],[file.length,2],[0,2]]
+  const local=header([0x04034b50,4],...shared)
+  chunks.push(local,file,data)
+  directory.push(header([0x02014b50,4],[20,2],...shared,[0,2],[0,2],[0,2],[0,4],[offset,4]),file)
+  offset+=local.length+file.length+data.length
+ }
+ const size=directory.reduce((n,v)=>n+v.length,0),count=directory.length/2
+ return new Blob([...chunks,...directory,header([0x06054b50,4],[0,4],[count,2],[count,2],[size,4],[offset,4],[0,2])])
+}
+function workbookStyles(){
+ const colors=['FFFFFF','00465A','006C79','ECF6F6','D6EDF0','FFDA68']
+ const fonts=[['183D46',10],['FFFFFF',18,true],['FFDE72',10,true],['FFFFFF',10,true],['00465A',10,true],['00465A',12,true],['385863',10]]
+ const formats=[
+  [0,0,'left'],[2,3,'left'],[1,3,'left'],[3,4,'left'],[4,5,'left'],[5,6,'right'],
+  [4,2,'center'],[0,2,'left'],[4,2,'left'],[0,2,'right',165],[0,2,'center',164],
+  [4,5,'center'],[0,5,'left'],[4,5,'left'],[0,5,'right',165],[0,5,'center',164],
+  [5,6,'right',165],[6,5,'left'],[4,7,'center'],[4,6,'left']
+ ]
+ const align=([font,fill,pos,num=0])=>`<xf numFmtId="${num}" fontId="${font}" fillId="${fill}" borderId="0" xfId="0" applyAlignment="1" applyFont="1" applyFill="1" applyNumberFormat="1"><alignment horizontal="${pos}" vertical="center" wrapText="1"${pos==='center'?'':' indent="1"'}/></xf>`
+ return `<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+ <numFmts count="2"><numFmt numFmtId="164" formatCode="dd mmm yyyy"/><numFmt numFmtId="165" formatCode="&quot;$&quot;#,##0.00"/></numFmts>
+ <fonts count="${fonts.length}">${fonts.map(([color,size,b])=>`<font>${b?'<b/>':''}<sz val="${size}"/><color rgb="FF${color}"/><name val="${lang==='kh'?'Khmer OS Battambang':'Calibri'}"/></font>`).join('')}</fonts>
+ <fills count="8"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${colors.map(col=>`<fill><patternFill patternType="solid"><fgColor rgb="FF${col}"/><bgColor indexed="64"/></patternFill></fill>`).join('')}</fills>
+ <borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>
+ <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+ <cellXfs count="${formats.length}">${formats.map(align).join('')}</cellXfs>
+ <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`
+}
+
+function makeWorkbook(r,pics,inCell){
+ const xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+ const main='http://schemas.openxmlformats.org/spreadsheetml/2006/main', rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships'
+ const types='application/vnd.openxmlformats-officedocument.', mime=types+'spreadsheetml.'
+ const files={},overrides=[],links=[[rel+'/worksheet','worksheets/sheet1.xml'],[rel+'/styles','styles.xml']]
+ const clean=value=>esc(String(value??'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g,'').replace(/_x(?=[\da-fA-F]{4}_)/g,'_x005F_x'))
+ function put(path,body,type){
+  files[path]=xml+body
+  if(type)overrides.push(`<Override PartName="/${path}" ContentType="${type}"/>`)
+ }
+ function relationships(path,items){
+  put(path,`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${items.map(([type,target],i)=>`<Relationship Id="rId${i+1}" Type="${type}" Target="${target}"/>`).join('')}</Relationships>`)
+ }
+ const imageLinks=pics.map(({bytes},i)=>{
+  files['xl/media/photo'+(i+1)+'.jpeg']=bytes
+  return [rel+'/image','../media/photo'+(i+1)+'.jpeg']
+ })
+ const photoIndex=Object.fromEntries(pics.map(({id},i)=>[id,i+1]))
+ const count=pics.length
+ if(inCell){
+  // Excel 365 local-image rich values. One metadata entry per unique printer.
+  const rich='http://schemas.microsoft.com/office/spreadsheetml/2017/richdata',ms='http://schemas.microsoft.com/office/2017/06/relationships/'
+  const each=fn=>pics.map((p,i)=>fn(i,p)).join('')
+  const attrs=['Self','DisplayString','Flags','Format','SubLabel','Attribution','Icon','Display','CanonicalPropertyNames','ClassificationId']
+  links.push([rel+'/sheetMetadata','metadata.xml'],['http://schemas.microsoft.com/office/2022/10/relationships/richValueRel','richData/richValueRel.xml'],[ms+'rdRichValue','richData/rdrichvalue.xml'],[ms+'rdRichValueStructure','richData/rdrichvaluestructure.xml'],[ms+'rdRichValueTypes','richData/rdRichValueTypes.xml'])
+  put('xl/metadata.xml',`<metadata xmlns="${main}" xmlns:xlrd="${rich}"><metadataTypes count="1"><metadataType name="XLRICHVALUE" minSupportedVersion="120000" copy="1" pasteAll="1" pasteValues="1" merge="1" splitFirst="1" rowColShift="1" clearFormats="1" clearComments="1" assign="1" coerce="1"/></metadataTypes>
+  <futureMetadata name="XLRICHVALUE" count="${count}">${each(i=>`<bk><extLst><ext uri="{3e2802c4-a4d2-4d8b-9148-e3be6c30e623}"><xlrd:rvb i="${i}"/></ext></extLst></bk>`)}</futureMetadata>
+  <valueMetadata count="${count}">${each(i=>`<bk><rc t="1" v="${i}"/></bk>`)}</valueMetadata></metadata>`,mime+'sheetMetadata+xml')
+  const richPart=(file,body)=>put('xl/richData/'+file+'.xml',body,'application/vnd.ms-excel.'+file.toLowerCase()+'+xml')
+  richPart('richValueRel',`<richValueRels xmlns="http://schemas.microsoft.com/office/spreadsheetml/2022/richvaluerel" xmlns:r="${rel}">${each(i=>`<rel r:id="rId${i+1}"/>`)}</richValueRels>`)
+  richPart('rdrichvalue',`<rvData xmlns="${rich}" count="${count}">${each((i,p)=>`<rv s="0"><v>${i}</v><v>5</v><v>${clean(p.name)}</v></rv>`)}</rvData>`)
+  richPart('rdrichvaluestructure',`<rvStructures xmlns="${rich}" count="1"><s t="_localImage"><k n="_rvRel:LocalImageIdentifier" t="i"/><k n="CalcOrigin" t="i"/><k n="Text" t="s"/></s></rvStructures>`)
+  richPart('rdRichValueTypes',`<rvTypesInfo xmlns="${rich}2" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x" xmlns:x="${main}"><global><keyFlags>${attrs.map(k=>`<key name="_${k}">${k==='Self'?'<flag name="ExcludeFromFile" value="1"/>':''}<flag name="ExcludeFromCalcComparison" value="1"/></key>`).join('')}</keyFlags></global></rvTypesInfo>`)
+  relationships('xl/richData/_rels/richValueRel.xml.rels',imageLinks)
+ }
+ const cells=(ref,value,style)=>value==null?`<c r="${ref}" s="${style}"/>`:typeof value==='number'&&Number.isFinite(value)?`<c r="${ref}" s="${style}"><v>${value}</v></c>`:`<c r="${ref}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${clean(value)}</t></is></c>`
+ const row=(n,h,body)=>`<row r="${n}" ht="${h}" customHeight="1">${body}</row>`
+ const col='ABCDEFG',widths=[14,18,28,22,44,26,19],last=r.lines.length+4
+ const data=[
+  row(1,23,cells('A1',r.label,1)),
+  row(2,38,cells('A2',r.title,2)),
+  row(3,r.scope.length>65?46:29,cells('A3',r.scope,4)+cells('F3',r.summary,19)+cells('G3',r.total,16)),
+  row(4,29,r.heads.map((h,i)=>cells(col[i]+'4',h,3)).join(''))
+ ]
+ const anchors=[]
+ const lines=(v,w)=>String(v||'').split('\n').reduce((sum,s)=>sum+Math.max(1,Math.ceil(s.length/(w*(lang==='kh'?.6:.83)))),0)
+ for(const [i,{pid,p,cells:c}] of r.lines.entries()){
+  const n=i+5,id=photoIndex[pid],alt=(i%2)*5
+  const height=Math.min(408,Math.max(54,12+(lang==='kh'?20:16)*Math.max(...[2,3,4,5].map(j=>lines(c[j],widths[j]-2)))))
+  const imageCell=inCell?`<c r="A${n}" s="6" t="e" vm="${id}"><v>#VALUE!</v></c>`:cells('A'+n,null,6)
+  const serial=Math.round(Date.parse(c[1]+'T00:00:00Z')/86400000)+25569
+  data.push(row(n,height,imageCell+cells('B'+n,serial,10+alt)+cells('C'+n,c[2],8+alt)+cells('D'+n,c[3],7+alt)+cells('E'+n,c[4],7+alt)+cells('F'+n,c[5],7+alt)+cells('G'+n,c[6],9+alt)))
+  if(!inCell){
+   // Both corners are inside column A of the same row. Excel moves and
+   // sizes each picture with that row in the compatibility download.
+   const margin=Math.floor((height*4/3-54)/2)
+   const corner=(tag,x,y)=>`<xdr:${tag}><xdr:col>0</xdr:col><xdr:colOff>${x*9525}</xdr:colOff><xdr:row>${n-1}</xdr:row><xdr:rowOff>${y*9525}</xdr:rowOff></xdr:${tag}>`
+   anchors.push(`<xdr:twoCellAnchor>${corner('from',7,margin)}${corner('to',90,margin+54)}<xdr:pic><xdr:nvPicPr><xdr:cNvPr id="${i+2}" name="Printer ${i+1}" descr="${clean(p.name)}"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId${id}"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:twoCellAnchor>`)
+  }
+ }
+ if(anchors.length){
+  relationships('xl/worksheets/_rels/sheet1.xml.rels',[[rel+'/drawing','../drawings/drawing1.xml']])
+  relationships('xl/drawings/_rels/drawing1.xml.rels',imageLinks)
+  put('xl/drawings/drawing1.xml',`<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="${rel}">${anchors.join('')}</xdr:wsDr>`,types+'drawing+xml')
+ }
+ const columns=widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')
+ put('xl/worksheets/sheet1.xml',`<worksheet xmlns="${main}" xmlns:r="${rel}">
+ <sheetPr><tabColor rgb="FF006C79"/><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:G${last}"/>
+ <sheetViews><sheetView showGridLines="0" workbookViewId="0" zoomScale="90"><pane ySplit="4" topLeftCell="A5" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="B5" sqref="B5"/></sheetView></sheetViews>
+ <sheetFormatPr defaultRowHeight="16"/><cols>${columns}</cols><sheetData>${data.join('')}</sheetData>
+ <autoFilter ref="A4:G${last}"/><mergeCells count="3"><mergeCell ref="A1:G1"/><mergeCell ref="A2:G2"/><mergeCell ref="A3:E3"/></mergeCells>
+ <printOptions horizontalCentered="1"/><pageMargins left="0.32" right="0.32" top="0.42" bottom="0.48" header="0.18" footer="0.2"/>
+ <pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>
+ <headerFooter><oddFooter>&amp;LPrinter Info   /   ${clean(r.period)}&amp;R&amp;P / &amp;N</oddFooter></headerFooter>
+ ${anchors.length?'<drawing r:id="rId1"/>':''}</worksheet>`,mime+'worksheet+xml')
+ put('xl/styles.xml',workbookStyles(),mime+'styles+xml')
+ put('xl/workbook.xml',`<workbook xmlns="${main}" xmlns:r="${rel}"><bookViews><workbookView/></bookViews><sheets><sheet name="Report" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm.Print_Area" localSheetId="0">Report!$A$1:$G$${last}</definedName><definedName name="_xlnm.Print_Titles" localSheetId="0">Report!$4:$4</definedName></definedNames></workbook>`,mime+'sheet.main+xml')
+ relationships('xl/_rels/workbook.xml.rels',links)
+ relationships('_rels/.rels',[[rel+'/officeDocument','xl/workbook.xml']])
+ put('[Content_Types].xml',`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpeg" ContentType="image/jpeg"/>${overrides.join('')}</Types>`)
+ return zipReport(files)
+}
+
 function show(title,html,save,handler){
  modal.innerHTML=`<div class="between bar"><h2 id="dialogTitle">${esc(title)}</h2>${tool('close','x',t('Close','បិទ'))}</div><form><div class="stack pad">${html}<div class="error" role="alert" hidden></div></div>
  ${save?`<div class="between foot">${btn('close',t('Cancel','បោះបង់'))}<button type="submit" class="btn primary">${save}</button></div>`:''}</form>`
+ fillModels(modal)
  const f=modal.querySelector('form')
  f.onsubmit=async ev=>{
-  ev.preventDefault();if(!handler||busy||f.querySelector('[type=submit]')?.disabled)return
+  ev.preventDefault();if(!handler||busy||f.dataset.stale||f.querySelector('[type=submit]')?.disabled)return
   const b=f.querySelector('[type=submit]'),label=b.textContent;b.disabled=true;busy=true;b.textContent=t('Saving…','កំពុងរក្សាទុក…')
   try{await handler(Object.fromEntries(new FormData(f)),f)}
   catch(error){
    if(!f.isConnected)return
+   if(error.message==='changed')f.dataset.stale='1'
    const denied=f.querySelector('.attach .thumbs img')&&/permission.denied/i.test(error?.code+' '+error?.message)
    fail(denied?t('Report not saved. Ask the admin to check team access and publish the new photo rules in Firebase.','មិនបានរក្សាទុករបាយការណ៍ទេ។ សូមឱ្យអ្នកគ្រប់គ្រងពិនិត្យសិទ្ធិ និងដាក់ច្បាប់រូបថតថ្មីក្នុង Firebase។'):errorText(error))
   }
-  finally{busy=false;b.disabled=false;b.textContent=label}
+  finally{busy=false;b.disabled=!!f.dataset.stale;b.textContent=label}
  }
+ modal.oncancel=ev=>{if(busy&&!session)ev.preventDefault()}
  modal.onclose=()=>{if(!modal.open)modal.replaceChildren()}
  if(!modal.open)modal.showModal()
  modal.scrollTop=0
@@ -521,11 +973,15 @@ function fail(message){
  el.textContent=message;el.hidden=false;el.scrollIntoView({block:'nearest'})
 }
 const saveText=()=>t('Save','រក្សាទុក')
+function printerPhoto(p){
+ if(!isAdmin())return photo(p,true)+'<small>'+t('Ask the admin to change this printer photo. You can attach photos to a report.','សូមឱ្យអ្នកគ្រប់គ្រងប្ដូររូបថតម៉ាស៊ីន។ អ្នកអាចភ្ជាប់រូបក្នុងរបាយការណ៍។')+'</small>'
+ return btn('photo:'+p.id,photo(p,true)+'<span>'+icon('camera')+(p.photo?t('Change photo','ប្ដូររូបថត'):t('Add printer photo','បន្ថែមរូបថតម៉ាស៊ីន'))+'</span>','','change-photo')
+}
 function detail(id){
  const p=byId(id);if(!p)return
  const meters=palette[p.pal].map(c=>`<div class="meter">${c}<span><i style="width:${p.levels[c]??0}%;background:${inks[c]}"></i></span>${p.levels[c]!=null?p.levels[c]+'%':'—'}</div>`).join('')
  const issue=p.repair||p.last
- show(p.name,`<div class="between"><small>${esc(variant(p))} · ${esc(p.link)}</small>${badge(p)}</div>${photo(p,true)}
+ show(p.name,`<div class="between"><small>${esc(variant(p))} · ${esc(p.link)}</small>${badge(p)}</div>${printerPhoto(p)}
  ${p.note?`<p class="note">${esc(p.note)}</p>`:''}
  ${issue&&['repair','problem'].includes(p.state)?`<p class="note"><strong>${esc(issue.shop||verb(issue.kind))} · ${dt(issue.date)}</strong>${esc(issue.note)}</p>`:''}
  <div class="between"><h3>${L(p.img===5?'toner':'ink')} (%)</h3><small>${t('Low at 15%','កម្រិតទាប 15%')}</small></div><div class="meters">${meters}</div>
@@ -573,9 +1029,8 @@ function attachPhotos(f){
   count.textContent=pics.length+' / 3';inputs.forEach(x=>x.disabled=pics.length===3)
   thumbs(box.querySelector('.thumbs'),pics,i=>{if(!save.disabled){pics.splice(i,1);error.hidden=true;draw()}})
  }
- for(const input of inputs)input.onchange=async()=>{
-  const files=Array.from(input.files);input.value=''
-  if(!files.length||busy||save.disabled)return
+ const addFiles=async files=>{
+  if(!files.length||busy||save.disabled||box.hidden)return
   save.disabled=true;inputs.forEach(x=>x.disabled=true)
   count.textContent=t('Preparing…','កំពុងរៀបចំ…');error.hidden=true
   const warnings=new Set()
@@ -583,20 +1038,22 @@ function attachPhotos(f){
    if(pics.length===3){warnings.add(t('Only 3 photos fit. Check your selection.','អាចដាក់បានតែ ៣ រូប។ សូមពិនិត្យរូបថត។'));break}
    if(file.size>32000000){warnings.add(t('Choose a photo under 32 MB.','សូមជ្រើសរូបថតតូចជាង 32 MB។'));continue}
    try{pics.push(await compress(file,1280,240000))}
-   catch{warnings.add(t('Could not read a photo. Try a JPG or PNG.','មិនអាចអានរូបថតបានទេ។ សូមសាក JPG ឬ PNG។'))}
+   catch{warnings.add(pictureError(file))}
    if(!f.isConnected||!modal.open)return
   }
   save.disabled=false;draw();error.textContent=[...warnings].join(' ');error.hidden=!warnings.size
   box.scrollIntoView({block:'nearest'})
  }
+ for(const input of inputs)input.onchange=()=>{const files=Array.from(input.files);input.value='';addFiles(files)}
+ acceptDroppedPhotos(f,box,addFiles)
  return pics
 }
 async function loadPhotos(id,count){
  const box=$('#reportPhotos'),gen=generation
  try{
-  const pics=isDemo()?fleet.reportPhotos?.[id]:(await bounded(F.get(F.ref(db,root+'/reportPhotos/'+id)))).val()
+  const pics=personal()?(useSite?fleet.events[id].pictures:await localData("photos/"+id)):isDemo()?fleet.reportPhotos?.[id]:(await bounded(F.get(F.ref(db,root+'/reportPhotos/'+id)))).val()
   if(!box.isConnected||!modal.open||gen!==generation)return
-  if(!Array.isArray(pics)||pics.length!==count||!pics.every(s=>typeof s==='string'&&s.length<=240000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(s)))throw Error()
+  if(!Array.isArray(pics)||pics.length!==count||!pics.every(s=>typeof s==='string'&&s.length<=240000&&(personal()&&useSite?/^\/api\/photo\/[a-f0-9-]{36}$/.test(s):/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(s))))throw Error()
   box.className='thumbs';thumbs(box,pics)
  }catch{
   if(box.isConnected&&modal.open&&gen===generation)box.innerHTML=`<small>${t('Photos unavailable.','មិនអាចបង្ហាញរូបបានទេ។')}</small> `+btn('event:'+id,t('Retry','សាកម្ដងទៀត'))
@@ -683,11 +1140,11 @@ function checkStatus(id){
 // Cloudinary is optional, never enabled for sample data, and scoped to the admin's browser.
 const photoKey=()=> 'storage:'+firebaseConfig.projectId+':'+session?.uid
 function photoSettings(){
- if(!isAdmin()||isDemo())return null
+ if(!isAdmin()||!session)return null
  try{return JSON.parse(store(photoKey()))||null}catch{return null}
 }
 function storageDialog(){
- if(!isAdmin()||isDemo())return
+ if(!isAdmin()||!session)return
  const settings=photoSettings()
  const f=show(t('Photo storage','កន្លែងរក្សារូបថត'),
  field(t('New printer photos','រូបថតម៉ាស៊ីនថ្មី'),select('provider',[['firebase','Firebase Realtime Database'],['cloud','Cloudinary']],settings?'cloud':'firebase'))+
@@ -710,53 +1167,114 @@ async function uploadCloudinaryImage(file,{cloudName,uploadPreset}){
  return data.secure_url
 }
 
-async function compress(file,edge=520,limit=155000){
- if(!file.size||file.size>32000000||!/^image\/(jpeg|png|webp|avif|gif|heic|heif|bmp)$/i.test(file.type))throw Error()
+function pictureError(file){
+ if(!file.size)return t('That file is empty. Choose another photo.','ឯកសារនេះទទេ។ សូមជ្រើសរូបផ្សេង។')
+ if(file.size>32000000)return t('Choose a photo under 32 MB.','សូមជ្រើសរូបថតតូចជាង 32 MB។')
+ if(/heic|heif/i.test(file.type+' '+file.name))return t('This browser cannot read this HEIC photo. Try a JPEG or take a new photo.','សូមប្រើរូប JPEG ឬថតរូបថ្មី។')
+ return t('Cannot open this file. Choose a JPG, PNG or WebP photo.','មិនអាចបើកឯកសារនេះបានទេ។ សូមជ្រើស JPG, PNG ឬ WebP។')
+}
+async function compress(file,edge=1080,limit=155000){
+ if(!file.size||file.size>32000000||/svg/i.test(file.type)||/\.svgz?$/i.test(file.name))throw Error('file')
  const cv=document.createElement('canvas'),ctx=cv.getContext('2d')
- const pic=new Image(),url=URL.createObjectURL(file)
+ const img=new Image(),url=URL.createObjectURL(file)
+ let pic
  try{
-  pic.src=url;await pic.decode()
-  for(;edge>=400;edge=Math.floor(edge*.72)){
-   const scale=Math.min(1,edge/Math.max(pic.naturalWidth,pic.naturalHeight))
-   cv.width=Math.max(1,Math.round(pic.naturalWidth*scale));cv.height=Math.max(1,Math.round(pic.naturalHeight*scale))
-   ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(pic,0,0,cv.width,cv.height)
-   for(const q of [.82,.66,.5]){
-    const img=cv.toDataURL('image/jpeg',q)
-    if(img.startsWith('data:image/jpeg;base64,')&&img.length<=limit)return img
+  try{
+   await bounded(new Promise((done,reject)=>{img.onload=done;img.onerror=reject;img.src=url}),15000)
+   pic=img
+  }catch(e){
+   if(typeof createImageBitmap!=='function')throw e
+   pic=await bounded(createImageBitmap(file))
+  }
+  const w=pic.naturalWidth||pic.width,h=pic.naturalHeight||pic.height
+  if(!w||!h)throw Error('file')
+  for(;edge>=200;edge=Math.floor(edge*.74)){
+   const scale=Math.min(1,edge/Math.max(w,h))
+   cv.width=Math.max(1,Math.round(w*scale));cv.height=Math.max(1,Math.round(h*scale))
+   ctx.imageSmoothingQuality='high';ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(pic,0,0,cv.width,cv.height)
+   for(const q of [.86,.74,.60,.48]){
+    const data=cv.toDataURL('image/jpeg',q)
+    if(data.startsWith('data:image/jpeg;base64,')&&data.length<=limit)return data
    }
   }
- }finally{URL.revokeObjectURL(url);cv.width=0}
- throw Error(t('Please choose a smaller photo.','សូមជ្រើសរូបថតតូចជាងនេះ។'))
+  throw Error('size')
+ }finally{pic?.close?.();URL.revokeObjectURL(url);cv.width=0}
 }
-function edit(id){
+function acceptDroppedPhotos(form,zone,add){
+ zone.ondragover=e=>{e.preventDefault();zone.classList.add('over')}
+ zone.ondragleave=()=>zone.classList.remove('over')
+ zone.ondrop=e=>{e.preventDefault();zone.classList.remove('over');add(Array.from(e.dataTransfer.files))}
+ form.onpaste=e=>{
+  const files=Array.from(e.clipboardData?.files||[])
+  if(files.length){e.preventDefault();add(files)}
+ }
+}
+function edit(id,onlyPhoto=false){
  if(!isAdmin())return
  const p=byId(id),pid='printers/'+id+'/'
+ if(!p)return
  const cloud=photoSettings(),gen=generation
  let src=p.photo||''
- const f=show(L('edit'),`<img class="photo big-photo" id="preview" src="${esc(src||images[p.img])}" alt="">
- <div class="row"><label class="btn file">${icon('upload')}${cloud?'Cloudinary':t('Choose photo','ជ្រើសរូបថត')}<input type="file" accept="image/*"></label>${btn('original',t('Use default','រូបដើម'),'','link')}</div>`+
- field(t('Model','ម៉ូដែល'),input('name',p.name,'maxlength="75" required'))+field(t('Type or ink variant','ប្រភេទម៉ាស៊ីន ឬទឹកថ្នាំ'),input('variant',p.variant,'maxlength="50" required'))+
+ const choose=t('Choose photo','ជ្រើសរូបថត'),take=t('Take photo','ថតរូប'),storage=cloud?'Cloudinary':storageName()
+ const title=onlyPhoto?t('Printer photo','រូបថតម៉ាស៊ីន'):L('edit')
+ const f=show(title,`<div class="photo-tools">
+ ${onlyPhoto?'<strong>'+esc(full(p))+'</strong>':''}
+ <button class="photo-view" type="button" aria-label="${t('View photo','មើលរូបថត')}"><img class="photo big-photo" id="preview" src="${esc(src||images[p.img])}" alt="${esc(p.name)}"></button>
+ <div class="grid2">
+ <label class="btn file primary">${icon('gallery')}${choose}<input type="file" accept="image/*" aria-label="${choose}"></label>
+ <label class="btn file">${icon('camera')}${take}<input type="file" accept="image/*" capture="environment" aria-label="${take}"></label></div>
+ <div class="between"><small role="status"></small>${btn('original',t('Use default','រូបដើម'),'','link')}</div>
+ <small class="destination">${icon('shield')}${esc(storage)}</small></div>`+
+ (onlyPhoto?'':field(t('Model','ម៉ូដែល'),input('name',p.name,'maxlength="75" required'))+field(t('Type or ink variant','ប្រភេទម៉ាស៊ីន ឬទឹកថ្នាំ'),input('variant',p.variant,'maxlength="50" required'))+
  field(t('Connection','ការតភ្ជាប់'),select('link',['Wi-Fi','USB','LAN','Other'].map(k=>[k,k]),p.link))+
- field(t('Printer notes','កំណត់ត្រាម៉ាស៊ីន'),`<textarea name="note" maxlength="700">${esc(p.note)}</textarea>`),saveText(),async d=>{
-   if(!d.name.trim()||!d.variant.trim())return fail(t('Enter a model and type.','សូមបញ្ចូលម៉ូដែល និងប្រភេទ។'))
+ field(t('Printer notes','កំណត់ត្រាម៉ាស៊ីន'),`<textarea name="note" maxlength="700">${esc(p.note)}</textarea>`)),onlyPhoto?t('Save photo','រក្សាទុករូបថត'):saveText(),async d=>{
+   if(!onlyPhoto&&(!d.name.trim()||!d.variant.trim()))return fail(t('Enter a model and type.','សូមបញ្ចូលម៉ូដែល និងប្រភេទ។'))
    const patch={}
    for(const [k,v] of Object.entries(d))if(v.trim()!==p[k])patch[pid+k]=v.trim()
    if((p.photo||'')!==src){
-    if(cloud&&src){canWrite();src=await uploadCloudinaryImage(src,cloud);if(gen!==generation)return}
-    patch[pid+'photo']=src||null
+    let next=src
+    if(cloud&&src){canWrite();next=await uploadCloudinaryImage(src,cloud);if(gen!==generation||!f.isConnected)return}
+    patch[pid+'photo']=next||null
    }
    if(!Object.keys(patch).length)return modal.close()
-   await writeLog('edit',{pid:id,note:d.note.trim()||d.name,date:date()},patch)
+   const note=onlyPhoto?(src?t('Printer photo updated','បានកែរូបថតម៉ាស៊ីន'):t('Default photo restored','បានស្ដាររូបដើម')):d.note.trim()||d.name.trim()
+   await writeLog('edit',{pid:id,note,date:date()},patch)
  })
- const file=f.querySelector('[type=file]'),save=f.querySelector('[type=submit]')
- f.querySelector('[data-act=original]').onclick=()=>{file.value='';src='';$('#preview').src=images[p.img]}
- file.onchange=async()=>{if(!file.files[0])return;save.disabled=true
-  try{let img=await compress(file.files[0]);if(f.isConnected){src=img;$('#preview').src=img;f.querySelector('.error').hidden=true}}catch{if(f.isConnected)fail(t('Use a smaller JPEG or PNG.','សូមប្រើរូប JPEG ឬ PNG តូចជាងនេះ។'))}finally{save.disabled=false}}
+ const zone=f.querySelector('.photo-tools'),files=zone.querySelectorAll('input'),save=f.querySelector('[type=submit]')
+ const target=zone.querySelector('img'),status=zone.querySelector('[role=status]'),reset=zone.querySelector('[data-act=original]')
+ const initial=t('JPG, PNG or WebP · Up to 32 MB','JPG, PNG ឬ WebP · ដល់ 32 MB')
+ zone.querySelector('.photo-view').onclick=()=>viewPhotos([src||images[p.img]],0)
+ function update(message,loading=false){
+  status.textContent=message;save.disabled=loading||(onlyPhoto&&src===(p.photo||''))
+  reset.hidden=!src;reset.disabled=loading;files.forEach(input=>input.disabled=loading)
+ }
+ reset.onclick=()=>{
+  if(busy)return
+  src='';target.src=images[p.img];f.querySelector('.error').hidden=true
+  update(t('Default photo selected','បានជ្រើសរូបដើម'))
+ }
+ const handle=async list=>{
+  if(!list.length||busy||files[0].disabled)return
+  const file=list[0]
+  f.querySelector('.error').hidden=true
+  update(t('Preparing photo…','កំពុងរៀបចំរូបថត…'),true)
+  try{
+   const img=await compress(file)
+   if(!f.isConnected||gen!==generation)return
+   src=img;target.src=img
+   update(t('Ready to save','អាចរក្សាទុកបាន'))
+  }catch{
+   if(f.isConnected&&gen===generation){update(initial);fail(pictureError(file))}
+  }
+ }
+ for(const file of files)file.onchange=()=>{const selected=Array.from(file.files);file.value='';handle(selected)}
+ acceptDroppedPhotos(f,zone,handle);update(initial)
 }
+
 function manage(){
  return heading(L('manage'))+`<div class="stack"><div class="panel">
  ${choice('nav:printers','printer',L('printers'),isAdmin()?t('Edit details, photos and status','កែព័ត៌មាន រូបថត និងស្ថានភាព'):'')}
- ${choice('nav:reports','history',L('reports'),t('History, print and CSV','ប្រវត្តិ បោះពុម្ព និង CSV'))}
+ ${choice('nav:reports','history',L('reports'),t('History, Excel, CSV and print','ប្រវត្តិ Excel, CSV និងបោះពុម្ព'))}
  ${choice('nav:supplies','box',L('supplies'),t('Ink, toner, chips and maintenance boxes','ទឹកថ្នាំ ឈីប និងប្រអប់ទឹកថ្នាំសំណល់'))}
  ${choice('nav:repairs','wrench',L('repairs'),t('Issues, repair shops and costs','បញ្ហា ហាងជួសជុល និងតម្លៃ'))}</div>
  ${isAdmin()?`<div class="panel">${choice('access','user',t('Team access','សិទ្ធិក្រុម'),t('Manager and staff accounts','គណនីប្រធាន និងបុគ្គលិក'))}
@@ -765,11 +1283,13 @@ function manage(){
 function account(){
  const demo=isDemo()
  return heading(L('account'))+`<div class="stack">
- <div class="panel pad stack"><div class="between"><strong>${esc(profile())}</strong><small>${L(role)}</small></div><div class="grow">${demo?t('Sample data stays in this browser.','ទិន្នន័យគំរូរក្សាទុកនៅក្នុងកម្មវិធីរុករកនេះ។'):esc(session.email)}</div>
- ${demo?btn('login',google+t('Continue with Google','បន្តជាមួយ Google')):btn('logout',t('Sign out','ចាកចេញ'),'exit')}</div>
+ <div class="panel pad stack"><div class="between"><strong>${esc(profile())}</strong><small>${L(role)}</small></div><div class="grow">${demo?t('Sample data stays in this browser.','ទិន្នន័យគំរូរក្សាទុកនៅក្នុងកម្មវិធីរុករកនេះ។'):session?esc(session.email):useSite?t('Your records and photos are saved to this private site. Firebase team records are separate.','ទិន្នន័យ និងរូបថតត្រូវបានរក្សាទុកនៅលើគេហទំព័រឯកជននេះ ដាច់ពីក្រុម Firebase។'):t('Saved in this browser only. Clearing site data removes these records and photos.','ទិន្នន័យ និងរូបថតស្ថិតក្នុងកម្មវិធីរុករកនេះតែប៉ុណ្ណោះ។')}</div>
+ ${!session?btn('login',google+t('Open Firebase team','បើកក្រុម Firebase')):btn('logout',t('Sign out','ចាកចេញ'),'exit')}
+ ${demo||(!session&&hosted&&!useSite)?btn('personal',t('Back to my printers','ត្រឡប់ទៅម៉ាស៊ីនរបស់ខ្ញុំ'),'printer','btn primary'):''}
+ ${personal()&&store('demo2')?btn('oldPreview',t('Open previous preview','បើកទិន្នន័យគំរូចាស់'),'history'):''}</div>
  <div class="panel">${choice('theme','grid',t('Appearance','រូបរាង'),theme.replaceAll('-',' '))}
  ${choice('lang:'+(lang==='kh'?'en':'kh'),'note',t('Language','ភាសា'),t('English / ខ្មែរ','ខ្មែរ / English'))}
- ${isAdmin()&&!demo?choice('storage','upload',t('Photo storage','កន្លែងរក្សារូបថត'),photoSettings()?'Cloudinary':'Firebase'):''}
+ ${isAdmin()&&session?choice('storage','upload',t('Photo storage','កន្លែងរក្សារូបថត'),photoSettings()?'Cloudinary':'Firebase'):''}
  ${choice('install','download',t('Add to phone','បន្ថែមទៅទូរសព្ទ'))}
  ${isAdmin()?choice('setup','gear',t('Firebase setup','ដំឡើង Firebase'),'printer-info-report'):''}</div>
  ${demo?`<div class="panel">${choice('previewRole','user',t('Preview as','សាកល្បងជា'),L(role))}${choice('reset','history',t('Restore sample data','ស្ដារទិន្នន័យគំរូ'))}</div>`:''}
@@ -781,10 +1301,14 @@ function appearance(){
 function render(){
  document.documentElement.lang=t('en','km')
  shell()
- if(waiting)page.innerHTML=`<div class="panel pad stack"><h2>${t('Connecting…','កំពុងភ្ជាប់…')}</h2><small>${t('Connecting to your office database.','កំពុងភ្ជាប់ទិន្នន័យការិយាល័យ។')}</small>${btn('retry',t('Retry','សាកល្បងម្ដងទៀត'))}${btn('logout',t('Use preview','ប្រើទិន្នន័យគំរូ'))}</div>`
+ $('#printout').replaceChildren()
+ if(personal()&&lastError)page.innerHTML=`<div class="panel pad stack"><h2>${t('Unable to open records','មិនអាចបើកទិន្នន័យបានទេ')}</h2><p>${esc(lastError)}</p>${btn('retry',t('Retry','ព្យាយាមម្ដងទៀត'),'','btn primary')}${useSite?btn('device',t('Use separate device records','ប្រើទិន្នន័យលើឧបករណ៍')):''}${btn('login',google+t('Open Firebase team','បើកក្រុម Firebase'))}</div>`
+ else if(waiting&&personal()&&store('resume')!=='yes')page.innerHTML=`<div class="panel pad stack" role="status">${t('Loading your printers…','កំពុងផ្ទុកម៉ាស៊ីនរបស់អ្នក…')}</div>`
+ else if(waiting)page.innerHTML=`<div class="panel pad stack"><h2>${t('Connecting…','កំពុងភ្ជាប់…')}</h2><small>${t('Connecting to your office database.','កំពុងភ្ជាប់ទិន្នន័យការិយាល័យ។')}</small>${btn('retry',t('Retry','សាកល្បងម្ដងទៀត'))}${btn('logout',t('Open my printers','បើកម៉ាស៊ីនរបស់ខ្ញុំ'))}</div>`
  else if(session&&lastError)page.innerHTML=`<div class="panel pad stack"><strong>${t('Unable to load office data','មិនអាចផ្ទុកទិន្នន័យ')}</strong><p>${esc(lastError)}</p>${btn('retry',t('Retry','ព្យាយាមម្ដងទៀត'))}${btn('setup','Firebase setup')}${btn('logout',t('Sign out','ចាកចេញ'))}</div>`
  else if(!list().length&&screen!=='account')page.innerHTML=`<div class="panel pad stack"><h2>Printer Info</h2>${isAdmin()?`<p>${t('Create your seven office printers with blank readings and no sample activity.','បង្កើតម៉ាស៊ីនទាំង ៧ ដោយគ្មានទិន្នន័យគំរូ។')}</p>${btn('seed',t('Set up 7 printers','បង្កើតម៉ាស៊ីន ៧ គ្រឿង'),'printer','btn primary')}`:t('Ask your admin to set up the printers.','សូមឱ្យអ្នកគ្រប់គ្រងបង្កើតម៉ាស៊ីន។')}</div>`
- else page.innerHTML=({home,printers,manage,account}[screen]||reports)()+`<div class="tip">${t('Manual updates','ធ្វើបច្ចុប្បន្នភាពដោយដៃ')} · ${isDemo()?t('Preview only','សម្រាប់សាកល្បង'):online?t('Synced with Firebase','បានភ្ជាប់ Firebase'):t('Offline · Read only','គ្មានអ៊ីនធឺណិត · មើលប៉ុណ្ណោះ')}</div>`
+ else page.innerHTML=({home,printers,manage,account}[screen]||reports)()+`<div class="tip">${t('Manual updates','ធ្វើបច្ចុប្បន្នភាពដោយដៃ')} · ${!session?storageName():online?t('Synced with Firebase','បានភ្ជាប់ Firebase'):t('Offline · Read only','គ្មានអ៊ីនធឺណិត · មើលប៉ុណ្ណោះ')}</div>`
+ fillModels(page)
 }
 
 
@@ -831,11 +1355,11 @@ function setup(){
  ${pair(btn('copyRules',t('Copy rules','ចម្លងច្បាប់'),'copy','btn primary'),btn('rulesFile','JSON','download'))}
  <a class="link" href="${base}/database/${firebaseConfig.projectId}-default-rtdb/rules" target="_blank" rel="noopener">Realtime Database · Rules</a>
  <p>3. ${t('Open this app on HTTPS, sign in as admin, set up the seven printers and use Manage → Team access.','បើកតាម HTTPS រួចចូលជាអ្នកគ្រប់គ្រង បង្កើតម៉ាស៊ីន ៧ គ្រឿង និងបន្ថែមក្រុមក្នុងផ្នែកគ្រប់គ្រង។')}</p>
- ${isDemo()?btn('login',google+t('Sign in','ចូល')):''}`)
+ ${!session?btn('login',google+t('Sign in','ចូល')):''}`)
 }
 function accessPage(){
  if(!isAdmin())return
- if(isDemo())return show(t('Team access','សិទ្ធិក្រុម'),`<p>${t('Sign in as admin to add your manager or staff by Google email. Both roles can view the printer history and report issues.','ចូលជាអ្នកគ្រប់គ្រងដើម្បីបន្ថែមប្រធាន ឬបុគ្គលិកតាមអ៊ីមែល Google។ អ្នកទាំងពីរអាចមើលប្រវត្តិ និងរាយការណ៍បញ្ហា។')}</p>${btn('login',google+t('Sign in','ចូល'))}${btn('previewRole',t('Preview roles','សាកល្បងតួនាទី'))}`)
+ if(!session)return show(t('Team access','សិទ្ធិក្រុម'),`<p>${t('Sign in as admin to add your manager or staff by Google email. Both roles can view the printer history and report issues.','ចូលជាអ្នកគ្រប់គ្រងដើម្បីបន្ថែមប្រធាន ឬបុគ្គលិកតាមអ៊ីមែល Google។ អ្នកទាំងពីរអាចមើលប្រវត្តិ និងរាយការណ៍បញ្ហា។')}</p>${btn('login',google+t('Sign in','ចូល'))}${btn('previewRole',t('Preview roles','សាកល្បងតួនាទី'))}`)
  show(t('Team access','សិទ្ធិក្រុម'),`<div class="note">${t('Approved accounts can read reports and costs, add notes and report issues. Only the admin can change equipment, purchases, repairs and permissions.','គណនីដែលបានអនុញ្ញាតអាចមើលរបាយការណ៍ និងតម្លៃ បន្ថែមកំណត់ត្រា និងរាយការណ៍បញ្ហា។ អ្នកគ្រប់គ្រងអាចកែសិទ្ធិ និងព័ត៌មានម៉ាស៊ីន។')}</div>
  <div class="panel">${Object.entries(access).map(([k,v])=>choice('remove:'+k,'user',k.replaceAll(',','.'),L(v),icon('x'))).join('')}</div>
  ${field(t('Google email','អ៊ីមែល Google'),input('email','','required type="email" maxlength="150"'))}
@@ -848,6 +1372,8 @@ function accessPage(){
 let sdkPromise,F,auth,db,unsubs=[],generation=0,stopAuth=null
 function errorText(e){
  const m=(e?.code||'')+' '+(e?.message||'')
+ if(/changed/.test(m))return t('Another tab or device saved a change. Close this form and reopen it to see the latest data.','ទិន្នន័យបានផ្លាស់ប្ដូរ។ សូមបិទហើយបើកម្ដងទៀត។')
+ if(/private-save|AbortError|Failed to fetch|offline/i.test(m))return t('Save not confirmed. Check your connection and reopen the printer before retrying.','មិនទាន់បានបញ្ជាក់ការរក្សាទុក។ សូមពិនិត្យអ៊ីនធឺណិត។')
  if(/permission.denied|permission_denied/i.test(m))return t('Access denied. Check database rules and your team email.','គ្មានសិទ្ធិ។ សូមពិនិត្យច្បាប់ទិន្នន័យ និងអ៊ីមែល។')
  if(/unauthorized-domain/.test(m))return t('Authorize this domain in Firebase Authentication settings.','សូមបន្ថែមដែនក្នុង Firebase Authentication។')+' '+location.hostname
  if(/popup-blocked|popup-closed|cancelled-popup/.test(m))return t('Allow pop-ups in Chrome, then try Google sign-in again.','សូមអនុញ្ញាតផ្ទាំងលោតឡើងក្នុង Chrome ហើយចូលម្ដងទៀត។')
@@ -870,9 +1396,9 @@ function bounded(p,ms=13500){
 }
 function login(){
  const local=!['https:'].includes(location.protocol)&&!['localhost','127.0.0.1'].includes(location.hostname)
- show('Printer Info',`<div class="note">${local?t('Google sign-in needs the hosted app. Open it over HTTPS. You can still test the preview here.','សូមបើកកម្មវិធីតាម HTTPS ដើម្បីចូល Google។ អ្នកអាចសាកល្បងនៅទីនេះ។'):t('Sign in with your approved office Google account. Preview data stays separate.','ចូលដោយគណនី Google ដែលបានអនុញ្ញាត។ ទិន្នន័យគំរូត្រូវបានទុកដោយឡែក។')}</div>
+ show('Printer Info',`<div class="note">${local?t('Google sign-in needs the hosted app. Open it over HTTPS. You can save records in this browser.','សូមបើកកម្មវិធីតាម HTTPS ដើម្បីចូល Google។ អ្នកអាចរក្សាទុកក្នុងកម្មវិធីរុករកនេះ។'):t('Sign in with your approved office Google account. Your personal printers and photos stay separate.','ចូលដោយគណនី Google ដែលបានអនុញ្ញាត។ ទិន្នន័យផ្ទាល់ខ្លួនត្រូវបានទុកដោយឡែក។')}</div>
  ${local?'':btn('google',google+t('Continue with Google','បន្តជាមួយ Google'))}
- ${btn('setup',t('Firebase setup','ដំឡើង Firebase'),'gear')}${btn('close',t('Keep using preview','បន្តសាកល្បង'),'','link')}`)
+ ${btn('setup',t('Firebase setup','ដំឡើង Firebase'),'gear')}${btn('close',t('Cancel','បោះបង់'),'','link')}`)
  if(local)return
  const b=$('[data-act=google]');b.disabled=true
  bounded(loadSDK()).then(()=>b.disabled=false).catch(e=>{if(b.isConnected){b.disabled=false;b.dataset.act='login';b.textContent=t('Retry','ម្ដងទៀត');fail(errorText(e))}})
@@ -881,7 +1407,7 @@ function watchAuth(){
  if(stopAuth)return
  stopAuth=F.onAuthStateChanged(auth,u=>{
   if(u)connect(u)
-  else{store('resume','');demo()}
+  else{store('resume','');openOffice()}
  })
 }
 async function googleSignIn(){
@@ -898,14 +1424,14 @@ function disconnect(){
  generation++;unsubs.forEach(fn=>fn());unsubs=[];online=false;waiting=false;lastError='';access={};fleet={};modal.close()
 }
 function demo(){
- disconnect();session=null;role='admin';fleet=demoData();go('home')
+ disconnect();session=null;role='admin';preview=true;fleet=demoData();go('home')
 }
 async function logout(){
  if(auth)await F.signOut(auth)
- stopAuth?.();stopAuth=null;store('resume','');demo()
+ stopAuth?.();stopAuth=null;store('resume','');await openOffice()
 }
 function connect(u){
- disconnect();session=u;store('resume','yes');waiting=true;role='staff';go('home')
+ disconnect();preview=false;session=u;store('resume','yes');waiting=true;role='staff';go('home')
  const gen=generation,email=(u.email||'').toLowerCase(),isOwner=email===owner
  const denied=e=>{
   if(gen!==generation)return
@@ -930,17 +1456,17 @@ function connect(u){
  })
 }
 function canWrite(){
- if(!isDemo()&&(!online||waiting||lastError))throw Error('offline')
+ if(waiting||lastError||(session&&!online))throw Error('offline')
 }
 async function commit(patch,msg,attachment){
  canWrite()
- if(isDemo()){
-  const next=structuredClone(fleet)
+ const token=generation
+ if(personal()){
+  await savePersonal(patch,attachment)
+  if(token!==generation)return
+ }else if(isDemo()){
+  const next=applyPatch(patch)
   if(attachment)(next.reportPhotos??={})[attachment.id]=attachment.images
-  for(const [path,v] of Object.entries(patch)){
-   const keys=path.split('/'),key=keys.pop(),obj=keys.reduce((o,k)=>o[k]??={},next)
-   if(v===null)delete obj[key];else obj[key]=v
-  }
   if(!store('demo2',JSON.stringify(next)))throw Error('storage')
   fleet=next
  }else{
@@ -952,22 +1478,22 @@ async function commit(patch,msg,attachment){
   }else await F.update(F.ref(db,root+'/fleet'),patch)
   if(gen!==generation)return
  }
- modal.close();render();toast(msg||t('Saved','បានរក្សាទុក'))
+ modal.close();render();toast(msg||(personal()?t('Saved · ','បានរក្សាទុក · ')+storageName():t('Saved','បានរក្សាទុក')))
 }
 async function writeLog(kind,data,patch={},photos=[]){
  if(!isAdmin()&&!['issue','note'].includes(kind))return
- const demo=isDemo(),id=demo?'s'+Date.now():F.push(F.ref(db,root+'/fleet/events')).key
- patch['events/'+id]={...data,kind,author:demo?profile():session.email,uid:demo?'preview':session.uid,at:demo?Date.now():F.serverTimestamp()}
+ const own=!session,id=own?'s'+uid():F.push(F.ref(db,root+'/fleet/events')).key
+ patch['events/'+id]={...data,kind,author:own?profile():session.email,uid:own?(isDemo()?'preview':'personal'):session.uid,at:own?Date.now():F.serverTimestamp()}
  if(photos.length)patch['events/'+id].photoCount=photos.length
  await commit(patch,null,photos.length?{id,images:[...photos]}:null)
 }
 async function writeAccess(key,value){
- if(!isAdmin()||isDemo())return
+ if(!isAdmin()||!session)return
  canWrite();await F.set(F.ref(db,root+'/access/'+key),value)
  modal.close();toast(t('Access updated','បានកែសិទ្ធិ'))
 }
 async function seed(){
- if(isDemo()||!isAdmin())return
+ if(!session||!isAdmin())return
  canWrite()
  await F.runTransaction(F.ref(db,root+'/fleet/printers'),old=>old==null?initialPrinters():undefined,{applyLocally:false})
  modal.close();render()
@@ -976,6 +1502,7 @@ async function seed(){
 
 // Navigation, phone installation and preview controls
 function go(next){
+ if(!['reports','supplies','repairs'].includes(screen)||!['reports','supplies','repairs'].includes(next))year=currentYear()
  screen=next;filter=printer=category=month='';modal.close();window.scrollTo(0,0);render()
 }
 let installEvent=null
@@ -995,7 +1522,7 @@ function phoneApp(){
 async function act(action){
  const [a,x,y]=action.split(':')
  if(waiting||lastError){
-  if(!['close','logout','setup','retry','copyRules','rulesFile','lang'].includes(a))return
+  if(!['close','logout','setup','retry','copyRules','rulesFile','lang','device','personal','login','google'].includes(a))return
  }
  if(!list().length&&session&&['alerts','report','record','detail','check','edit','access'].includes(a))return go('home')
  switch(a){
@@ -1014,10 +1541,16 @@ async function act(action){
  case 'report':newReport(x);break
  case 'record':addRecord(x,y);break
  case 'edit':edit(x);break
+ case 'photo':edit(x,true);break
+ case 'device':if(!session)await openOffice(false);break
+ case 'personal':if(!session)await openOffice();break
+ case 'oldPreview':if(personal())demo();break
  case 'check':checkStatus(x);break
  case 'storage':storageDialog();break
  case 'theme':if(x){store('theme',x);setTheme(x);render()}appearance();break
- case 'print':window.print();break
+ case 'print':await printReport();break
+ case 'xlsx':excelOptions();break
+ case 'exportExcel':await excelReport(x==='cell');break
  case 'csv':csv();break
  case 'recovery':if(isAdmin())show(t('Recovery','ស្ដារទិន្នន័យ'),rows(events(true)));break
  case 'archive':if(isAdmin()){
@@ -1032,7 +1565,7 @@ async function act(action){
  case 'role':if(isDemo()){role=x;go('home')}break
  case 'login':login();break
  case 'google':await googleSignIn();break
- case 'retry':if(session)connect(session);else login();break
+ case 'retry':if(session)connect(session);else if(store('resume')==='yes')login();else await openOffice(useSite);break
  case 'logout':await logout();break
  case 'setup':setup();break
  case 'copyRules':{
@@ -1043,7 +1576,7 @@ async function act(action){
  case 'rulesFile':download(databaseRules(),'printer-info.rules.json','application/json');break
  case 'seed':show('Printer Info',t('Initialize seven printers with unchecked status?','បង្កើតម៉ាស៊ីន ៧ គ្រឿងដែលមិនទាន់ពិនិត្យ?'),t('Create','បង្កើត'),seed);break
  case 'access':accessPage();break
- case 'remove':if(isAdmin()&&!isDemo())show(t('Remove access?','ដកសិទ្ធិ?'),esc(x.replaceAll(',','.')),t('Remove','ដកសិទ្ធិ'),()=>writeAccess(x,null));break
+ case 'remove':if(isAdmin()&&session)show(t('Remove access?','ដកសិទ្ធិ?'),esc(x.replaceAll(',','.')),t('Remove','ដកសិទ្ធិ'),()=>writeAccess(x,null));break
  case 'install':
   if(installEvent){await installEvent.prompt();installEvent=null}
   else show('Printer Info',t('On Android, open the hosted HTTPS link in Chrome. Use the ⋮ menu and choose Add to Home screen, then Install if available. Google sign-in and shared updates need an internet connection.','នៅលើ Android បើកតំណ HTTPS ក្នុង Chrome រួចចុច ⋮ និង Add to Home screen ហើយចុច Install ប្រសិនបើមាន។ Google និងទិន្នន័យរួមត្រូវការអ៊ីនធឺណិត។'))
@@ -1052,11 +1585,12 @@ async function act(action){
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('[data-act]')?.dataset.act
- if(a&&(!busy||a==='close'||a==='logout'||a==='nav'))act(a).catch(e=>fail(errorText(e)))
+ if(a&&(!busy||a==='logout'||(a==='close'&&!!session)))act(a).catch(e=>fail(errorText(e)))
 })
 page.onchange=e=>{
  const {name,value}=e.target
  if(name==='printer')printer=value
+ else if(name==='year'){year=value;month=''}
  else if(name==='month')month=value
  else if(name==='category')category=value
  else return
@@ -1071,15 +1605,17 @@ window.addEventListener('scroll',()=>{
  const el=$('#top');if(scrollY>95)el.classList.add('profile-compact')
  else if(scrollY<10)el.classList.remove('profile-compact')
 },{passive:true})
-window.addEventListener('storage',e=>{if(isDemo()&&e.key==='printerInfo:demo2'){$('#viewer').close();modal.close();fleet=demoData();render()}})
+document.addEventListener('visibilitychange',refreshOffice)
+ window.addEventListener('focus',refreshOffice)
+ window.addEventListener('storage',e=>{if(isDemo()&&e.key==='printerInfo:demo2'){$('#viewer').close();modal.close();fleet=demoData();render()}})
 setTheme(theme);render();phoneApp()
 if(store('resume')==='yes'&&location.protocol!=='file:'){
  waiting=true;render()
  bounded(loadSDK()).then(()=>{if(waiting){
  watchAuth()
- setTimeout(()=>{if(waiting&&!session){stopAuth?.();stopAuth=null;demo();toast(t('Sign in again to reconnect.','សូមចូលម្តងទៀត។'))}},14000)
- }}).catch(e=>{demo();toast(errorText(e))})
-}
+ setTimeout(()=>{if(waiting&&!session){stopAuth?.();stopAuth=null;store('resume','');openOffice();toast(t('Sign in again to reconnect.','សូមចូលម្តងទៀត។'))}},14000)
+ }}).catch(e=>{if(waiting&&!session){store('resume','');openOffice();toast(errorText(e))}})
+}else openOffice()
 </script>
 </body>
 </html>
