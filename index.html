@@ -194,6 +194,9 @@ h1,h2,h3,strong,.pro-action b,.title{font-weight:800;line-height:1.4;overflow-wr
 .note{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);background:var(--ps-tint);border-radius:13px;padding:12px 14px;font-size:15px}
 .note strong{display:block}
 .btn{font-size:15px;font-weight:700;min-height:44px;justify-content:center;border-radius:14px;background:var(--ps-control);color:var(--ps-control-text);padding:9px 15px;gap:7px;text-decoration:none}
+.pill{border-radius:25px;border:1px solid #ffffff5c;color:white;padding:7px 12px;background:#ffffff13;font-size:14px}
+.pill.on{background:var(--surface);color:var(--ink)}
+.pill.primary{font-weight:700}
 .primary{background:var(--ps-primary-fill,var(--ps-primary-strong));color:white}
 html[data-theme-mode=dark] .primary{color:#101923}
 .danger{background:#fff0f0;color:#ba2840}
@@ -220,8 +223,6 @@ html[data-theme-mode=dark] .error{color:#ff9ca7}
 #toast:empty{display:none}
 .tip{color:var(--ps-soft);font-size:14px;text-align:center;margin:18px 0 10px}
 .empty{padding:26px 14px;text-align:center;color:var(--secondary)}
-.pill{border-radius:25px;border:1px solid #ffffff5c;color:white;padding:7px 12px;background:#ffffff13;font-size:14px}
-.pill.on{background:var(--surface);color:var(--ink)}
 .themes button{border:1px solid var(--outline);border-radius:14px;padding:10px;display:grid;gap:7px;font-size:14px}
 .themes .on{box-shadow:inset 0 0 0 2px var(--ps-primary)}
 .themes i{height:18px;display:block;border-radius:7px}
@@ -1291,11 +1292,18 @@ function printerRow(p){
  return btn('detail:'+p.id,photo(p)+`<span class="grow"><strong>${esc(printerLabel(p))}</strong><small>${esc(variant(p))} · ${esc(connection(p.link))}</small></span>${badge(p)}`,'','listrow')
 }
 const addPrinterText=()=>t('Add printer','បន្ថែមម៉ាស៊ីនព្រីន','프린터 추가')
-const addPrinterButton=()=>canManage()?btn('addPrinter',addPrinterText(),'plus','btn primary'):''
+const addPrinterButton=(compact=false)=>canManage()?btn('addPrinter',addPrinterText(),compact?'':'plus',compact?'pill primary':'btn primary'):''
 function printers(){
- let ps=list().filter(p=>matches(p,filter))
+ const all=list(),ps=all.filter(p=>matches(p,filter))
+ const keys=['','ready','problem','repair']
+ if(all.some(p=>p.state==='unknown'))keys.push('unknown')
+ const pill=k=>btn('filter:'+k,k?L(k):t('All','ទាំងអស់','전체'),'','pill '+(k===filter?'on':''))
+ // Keep the action beside the last visible filter when the row wraps.
+ const last=keys.pop()
  return heading(L('printers'),btn('report',L('report'),'plus'))+
- `<div class="stack">${addPrinterButton()}<div class="row">${['','ready','problem','repair','unknown'].filter(k=>k!=='unknown'||list().some(p=>p.state==='unknown')).map(k=>btn('filter:'+k,k?L(k):t('All','ទាំងអស់','전체'),'','pill '+(k===filter?'on':''))).join('')}</div><div class="panel">${ps.map(printerRow).join('')||noData()}</div></div>`
+ `<div class="stack"><div class="row">${keys.map(pill).join('')}
+ <div class="row">${pill(last)}${addPrinterButton(true)}</div></div>
+ <div class="panel">${ps.map(printerRow).join('')||noData()}</div></div>`
 }
 function describe(e){
  return [e.item&&[L(e.item),L(e.color),e.qty+' '+L(e.unit)].filter(Boolean).join(' · '),e.status&&L(e.status),e.shop,e.note,e.levels&&Object.entries(e.levels).map(([k,n])=>k+' '+n+'%').join(' · ')].filter(Boolean).join(' · ')
