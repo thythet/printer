@@ -130,10 +130,12 @@ button svg,.icon{width:21px;height:21px;flex:none;vertical-align:middle}
  border-radius:14px;background:color-mix(in srgb,var(--tone) 9%,var(--surface));color:var(--ink)
 }
 .pro-summary-card strong{display:flex;align-items:center;justify-content:center;gap:7px;font-size:23px;line-height:1.2;font-variant-numeric:tabular-nums}
-.pro-summary-card svg{width:20px;height:20px;color:var(--tone);stroke-width:2.25}
+.pro-summary-card svg{
+ width:1.3em;height:1.3em;padding:.24em;border-radius:50%;
+ background:var(--tone);color:white;stroke-width:2.25
+}
 .pro-summary-card small{font-size:13px;line-height:1.5;font-weight:600;color:color-mix(in srgb,var(--ink) 85%,var(--tone));overflow-wrap:anywhere}
 html[data-theme-mode=dark] .pro-summary-card{background:color-mix(in srgb,var(--tone) 16%,var(--surface))}
-html[data-theme-mode=dark] .pro-summary-card svg{color:color-mix(in srgb,var(--tone) 66%,white)}
 @media(hover:hover){
  .pro-summary-card:hover{background:color-mix(in srgb,var(--tone) 21%,var(--surface))}
 }
@@ -196,7 +198,9 @@ h1,h2,h3,strong,.pro-action b,.title{font-weight:800;line-height:1.4;overflow-wr
 .btn{font-size:15px;font-weight:700;min-height:44px;justify-content:center;border-radius:14px;background:var(--ps-control);color:var(--ps-control-text);padding:9px 15px;gap:7px;text-decoration:none}
 .pill{border-radius:25px;border:1px solid #ffffff5c;color:white;padding:7px 12px;background:#ffffff13;font-size:14px}
 .pill.on{background:var(--surface);color:var(--ink)}
-.pill.primary{font-weight:700}
+.red-action,.pro-unchecked{background:#de2f49;color:white;font-weight:700}
+@media(hover:hover){.red-action:hover,.pro-unchecked:hover{background:#c7233e}}
+.red-action:active,.pro-unchecked:active{background:#ad1b33}
 .primary{background:var(--ps-primary-fill,var(--ps-primary-strong));color:white}
 html[data-theme-mode=dark] .primary{color:#101923}
 .danger{background:#fff0f0;color:#ba2840}
@@ -458,14 +462,12 @@ html[lang=ko] .activity time{font-size:12px}
 .pro-balance-card{margin-bottom:12px}
 .pro-unchecked{
  display:flex;align-items:center;width:100%;gap:11px;padding:11px 16px;
- background:var(--surface);color:var(--ink);font-weight:700;font-size:16px;
- box-shadow:0 6px 16px #001f2820;border:1px solid var(--outline);
+ font-size:16px;box-shadow:0 6px 16px #001f2820;border:1px solid #ffffff38;
  margin:0 0 16px;border-radius:20px
 }
-.pro-unchecked svg:first-child{width:34px;height:34px;background:var(--ps-tint);border-radius:12px;padding:7px;color:var(--accent)}
-.pro-unchecked strong{font-variant-numeric:tabular-nums;margin-left:auto;min-width:30px;font-size:17px;line-height:1.45;color:var(--accent)}
-.pro-unchecked svg:last-child{color:var(--secondary);width:17px;stroke-width:2.25;margin-left:-8px}
-@media(hover:hover){.pro-unchecked:hover{background:var(--ps-control)}}
+.pro-unchecked svg:first-child{width:34px;height:34px;background:#ffffff24;border-radius:12px;padding:7px}
+.pro-unchecked strong{font-variant-numeric:tabular-nums;margin-left:auto;min-width:30px;font-size:17px;line-height:1.45}
+.pro-unchecked svg:last-child{width:17px;stroke-width:2.25;margin-left:-8px}
 .headline.printer-heading{margin-top:14px;margin-bottom:5px;gap:4px}
 #hold{font-size:19px;color:white;position:relative;min-height:44px;display:flex;align-items:center;gap:7px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;line-height:1.4}
 #hold:active{transform:none}
@@ -630,7 +632,6 @@ Object.assign(paths,{
  eye:'M2 12q10-16 20 0-10 16-20 0M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
  hide:'M3 3l18 18M9 5q8-2 13 7l-3 4m-3 2Q8 22 2 12l4-5m4 3a3 3 0 0 0 4 4',
  gear:'m9 3 1-1h4l1 3 2 1 3-1 2 4-2 2v2l2 2-2 4-3-1-2 1-1 3h-4l-1-3-2-1-3 1-2-4 2-2v-2L2 9l2-4 3 1 2-1zM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0',
- exit:'M10 3H4v18h6m-1-9h12m-5-5 5 5-5 5',
  shield:'M12 2 3 6v6c0 6 9 10 9 10s9-4 9-10V6zm-4 10 3 3 5-6',
  copy:'M8 8h13v13H8zM4 16H3V3h13v1'
 })
@@ -1292,7 +1293,7 @@ function printerRow(p){
  return btn('detail:'+p.id,photo(p)+`<span class="grow"><strong>${esc(printerLabel(p))}</strong><small>${esc(variant(p))} · ${esc(connection(p.link))}</small></span>${badge(p)}`,'','listrow')
 }
 const addPrinterText=()=>t('Add printer','បន្ថែមម៉ាស៊ីនព្រីន','프린터 추가')
-const addPrinterButton=(compact=false)=>canManage()?btn('addPrinter',addPrinterText(),compact?'':'plus',compact?'pill primary':'btn primary'):''
+const addPrinterButton=(compact=false)=>canManage()?btn('addPrinter',addPrinterText(),compact?'':'plus',compact?'pill red-action':'btn red-action'):''
 function printers(){
  const all=list(),ps=all.filter(p=>matches(p,filter))
  const keys=['','ready','problem','repair']
@@ -1960,7 +1961,7 @@ function account(){
  return heading(L('account'))+`<div class="stack">
  <div class="panel pad stack"><div class="between"><strong>${esc(profile())}</strong><small>${L(role)}</small></div>
  <div class="account-id">${esc(session.email)}</div>
- ${btn('logout',t('Sign out','ចាកចេញ','로그아웃'),'exit')}</div>
+ ${btn('logout',t('Sign out','ចាកចេញ','로그아웃'),'','btn red-action')}</div>
  ${isAdmin()?`<div class="panel">${teamButton()}${deviceButton()}</div>`:''}
  <div class="panel">${choice('theme','grid',t('Appearance','រូបរាង','화면 테마'),themeLabel(theme))}
  ${choice('lang:account','note',t('Language','ភាសា','언어'),nativeName[lang]+' → '+nativeName[nextLanguage()])}
