@@ -89,10 +89,10 @@ body::before,body::after{display:none}
 .page{width:min(100%,var(--ps-width));margin:0 auto;color:#fff}
 .pro-balance-card{position:relative;background:#f9fbfc;color:var(--ps-text);border:1px solid rgba(255,255,255,.58);border-radius:var(--card-radius);padding:22px 24px 16px;margin:2px 0 26px;box-shadow:0 12px 28px rgba(0,30,42,.16);overflow:hidden}
 .pro-balance-card::after{content:"";position:absolute;right:-22px;top:10px;width:160px;height:120px;border-radius:24px;background:rgba(22,169,195,.055);transform:rotate(-32deg)}
-.pro-balance-top{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.pro-balance-top>div:first-child{min-width:0;flex:1}.pro-balance-title{font-size:13px;color:#8b989e;font-weight:700}.pro-balance-value{margin-top:4px;width:100%;font-size:26px;font-weight:900;line-height:1.25;color:#30363a;white-space:normal;overflow:visible;overflow-wrap:anywhere}.pro-balance-value.slide-left{animation:slideLeft .2s ease}.pro-balance-value.slide-right{animation:slideRight .2s ease}@keyframes slideLeft{from{transform:translateX(8px);opacity:.45}to{transform:none;opacity:1}}@keyframes slideRight{from{transform:translateX(-8px);opacity:.45}to{transform:none;opacity:1}}.pro-privacy-btn{width:38px;height:38px;flex:0 0 38px;border:0;border-radius:var(--media-radius);background:#e7f2f4;color:#007b94;font-size:23px;display:grid;place-items:center}
+.pro-balance-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pro-privacy-btn{width:38px;height:38px;flex:0 0 38px;border-radius:var(--media-radius);display:grid;place-items:center}
 .pro-balance-mode-row{position:relative;z-index:2;display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px}.pro-balance-chip{position:relative;z-index:1;display:inline-flex;margin-top:10px;padding:4px 9px;border-radius:var(--avatar-radius);background:#12b8c8;color:#fff;font-size:12px;font-weight:900}.pro-balance-mode-row .pro-balance-chip{margin-top:0}.pro-balance-meta{position:relative;z-index:1;margin-left:7px;color:#a7b0b4;font-size:17px;line-height:1.35}.pro-balance-mode-row .pro-balance-meta{margin-left:0}
-.pro-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 14px}.pro-action,.panel{background:#fff;border:1px solid rgba(255,255,255,.7);box-shadow:none;color:var(--ps-text)}
-.pro-action{border-radius:var(--media-radius);min-height:118px;padding:18px 22px;text-align:left}.pro-action i{width:42px;height:42px;border-radius:var(--media-radius);display:grid;place-items:center;background:#eaf8fa;color:#09a6bf;font-size:26px;margin-bottom:10px}.pro-action b{color:#3d4448;font-size:17px}.pro-action span{display:none}.pro-action:active{transform:translateY(1px)}
+.pro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .home-area-carousel-title{font-size:17px;font-weight:900;color:#fff}
 .home-area-carousel{display:flex;gap:8px;overflow-x:auto;padding:8px; background: #a6d7f770; border:1px solid rgba(255, 255, 255, 0.037);border-radius:28px;scroll-snap-type:x proximity;scrollbar-width:none}
 .home-area-carousel::-webkit-scrollbar{display:none}
@@ -119,11 +119,11 @@ button svg,.icon{width:21px;height:21px;flex:none;vertical-align:middle}
 .google-g,.join svg{width:18px;height:18px}
 .pro-balance-card,.pro-action,.panel,.bottom-nav,.smallcard{background:var(--surface);color:var(--ink);border:1px solid var(--outline)}
 .pro-balance-card{margin:0 0 18px;padding:18px 20px 19px}
-.pro-balance-value{font-size:25px;margin:1px 0;color:var(--ink)}
-.pro-balance-title,.pro-balance-meta,small,.muted{color:var(--secondary);font-size:14px;font-weight:400}
+.pro-balance-value{min-width:0;font-size:25px;font-weight:900;line-height:1.25;color:var(--ink);overflow-wrap:anywhere}
+.pro-balance-meta,small,.muted{color:var(--secondary);font-size:14px;font-weight:400}
 .pro-balance-mode-row{margin-top:7px}
 .pro-balance-chip{background:var(--ps-primary-fill,var(--ps-primary));font-size:13px;padding:3px 8px;border-radius:7px}
-.pro-privacy-btn,.tile,.pro-action i{background:var(--ps-tint);color:var(--accent)}
+.pro-privacy-btn,.tile{background:var(--ps-tint);color:var(--accent)}
 .pro-summary{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:17px}
 .pro-summary-card{
  display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 3px 9px;
@@ -139,12 +139,20 @@ html[data-theme-mode=dark] .pro-summary-card{background:color-mix(in srgb,var(--
 @media(hover:hover){
  .pro-summary-card:hover{background:color-mix(in srgb,var(--tone) 21%,var(--surface))}
 }
-.pro-action{padding:15px 19px;min-height:108px}
-.pro-action i{margin-bottom:8px;border-radius:15px}
-.pro-action i svg{width:25px;height:25px}
-.pro-action b{color:var(--ink);font-size:17px}
+.pro-action{
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;
+ min-height:94px;padding:13px 17px;text-align:left;border-radius:var(--media-radius);
+ position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+ -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent
+}
+.pro-action .shortcut-icon{display:block;width:34px;height:34px;margin-left:4px;pointer-events:none}
+.pro-action b{font-size:16px}
+.pro-action:active{transform:translateY(1px)}
 .pro-action:hover,.smallcard:hover{border-color:var(--ps-accent)}
-html[data-theme-mode=dark] .pro-action i{background:var(--ps-tint);color:var(--accent)}
+.shortcut-art{position:absolute;pointer-events:none;--deep:#005d80;--teal:#008fa3}
+.shortcut-icon{color:#08b7c7}
+html[data-theme-mode=dark] .shortcut-art{--deep:#128fb4;--teal:#11b6c4}
+html[data-theme-mode=dark] .shortcut-icon{color:#66e1e1}
 .bottom-nav{padding:6px 7px;height:66px;bottom:max(10px,env(safe-area-inset-bottom));border-color:var(--outline)}
 .bottom-tab,.bottom-tab.create-tab span{font-size:12px}
 .bottom-tab{height:52px;color:var(--secondary);gap:4px;border-radius:13px}
@@ -482,29 +490,20 @@ html[lang=ko] .activity time{font-size:12px}
 .home-area-carousel{scroll-padding-inline:8px}
 .smallcard{flex-basis:calc((100% - 18px)/3);min-width:88px}
 .smallcard img{user-select:none;-webkit-user-drag:none}
-.home-hint{color:#e0f4f7;font-size:14px;text-align:center;margin:14px auto 12px;text-wrap:balance;max-width:320px}
 html[lang=km] #hold{font-size:17px}
 html[lang=km] .printer-heading .link{font-size:13px}
 @media(max-width:355px){#hold{font-size:17px}html[lang=km] #hold{font-size:15px}.pro-unchecked{padding:9px 12px}.pro-grid{gap:11px}.pro-action{min-height:92px}}
-.home-area-carousel,#hold-hint{scroll-margin-bottom:90px}
+.home-area-carousel{scroll-margin-bottom:90px}
 @media(max-height:820px){
- .pro-action{min-height:88px;padding:12px 16px}
- .pro-action i{width:36px;height:36px;margin-bottom:5px}
- .pro-action i svg{height:22px;width:22px}
+ .pro-action{min-height:86px;padding:11px 16px;gap:6px}
+ .pro-action .shortcut-icon{width:32px;height:32px}
  .pro-grid{gap:11px}
  .pro-unchecked{margin-bottom:12px}
  .headline.printer-heading{margin-top:10px}
 }
 
 
-/* Keep each shortcut's color attached to its action as it moves. */
-.pro-action[data-act="nav:printers"] i{background:#eaf8fa;color:#00889a}
-.pro-action[data-act="nav:reports"] i{background:#edf3ff;color:#447de7}
-.pro-action[data-act="nav:supplies"] i{background:#fff5df;color:#cc9223}
-.pro-action[data-act="nav:repairs"] i{background:#eaf5fb;color:#559eb7}
-.pro-action{position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 [data-wait]::after{content:attr(data-wait);position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;font-size:20px;background:#003848e8;color:#ffdb32}
-.pro-action{touch-action:pan-y}
 .editing #page>[inert]{opacity:.6}
 .editing #top .ps-topbar-inner{opacity:.62}
 .edit-head{margin:17px 0 14px;color:#fff}
@@ -568,6 +567,35 @@ html[lang=km] .printer-heading .link{font-size:13px}
  </main>
 </section>
 <noscript>សូមបើក JavaScript ដើម្បីចូល Printer Info។<br><span lang="en">Enable JavaScript to sign in to Printer Info.</span><br><span lang="ko">Printer Info에 로그인하려면 JavaScript를 사용 설정하세요.</span></noscript>
+<svg class="shortcut-art" width="0" height="0" aria-hidden="true" focusable="false">
+ <defs>
+  <linearGradient id="shortcut-ink" x2="0" y2="1">
+   <stop stop-color="var(--deep)"/><stop offset="1" stop-color="var(--teal)"/>
+  </linearGradient>
+  <symbol id="shortcut-printers" viewBox="0 0 32 32">
+   <path fill="currentColor" d="M7 8V4.5A2.5 2.5 0 0 1 9.5 2h13A2.5 2.5 0 0 1 25 4.5V8Z"/>
+   <path fill="url(#shortcut-ink)" d="M5 9.5h22a4 4 0 0 1 4 4V22a3 3 0 0 1-3 3h-2v-6H6v6H4a3 3 0 0 1-3-3v-8.5a4 4 0 0 1 4-4Z"/>
+   <circle cx="25.5" cy="14.5" r="1.5" fill="white"/>
+   <path fill="url(#shortcut-ink)" d="M7.5 20.5h17V28a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/>
+   <path d="M11.5 24h9m-9 3h6" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="shortcut-reports" viewBox="0 0 32 32">
+   <path fill="url(#shortcut-ink)" d="M7 2h11v7a3 3 0 0 0 3 3h7v15a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Z"/>
+   <path fill="currentColor" d="M19.5 2 28 10.5h-7A1.5 1.5 0 0 1 19.5 9Z"/>
+   <path d="M9.5 8.5H14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+   <path d="M10.5 24v-4m5.5 4v-9m5.5 9v-6" stroke="white" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="shortcut-supplies" viewBox="0 0 32 32">
+   <path fill="currentColor" d="M3 8 15 2.1a2.3 2.3 0 0 1 2 0l4.5 2.2-13 6.4Zm7.4 3.6 13-6.4L29 8l-13 6.4Z"/>
+   <path fill="url(#shortcut-ink)" d="M2 9.5 15.2 16v14L3.6 24.3A2.8 2.8 0 0 1 2 21.8Zm28 0v12.3a2.8 2.8 0 0 1-1.6 2.5L16.8 30V16Z"/>
+   <path fill="white" d="m6 19 5 2.45v2.3L6 21.3Z"/>
+  </symbol>
+  <symbol id="shortcut-repairs" viewBox="0 0 32 32">
+   <path fill="currentColor" d="M14 13.1a9 9 0 0 1 10.5-11.4.9.9 0 0 1 .5 1.5l-5.2 5.2.9 3.2 3.2.9 5.2-5.2a.9.9 0 0 1 1.5.5A9 9 0 0 1 19.2 18.3Z"/>
+   <path fill="url(#shortcut-ink)" fill-rule="evenodd" d="m12.8 14.3 5.2 5.2-9.5 9.8a4 4 0 0 1-5.6-5.6Zm-5.5 12.1a1.65 1.65 0 1 0-3.3 0 1.65 1.65 0 1 0 3.3 0Z"/>
+  </symbol>
+ </defs>
+</svg>
 <div id="app" class="app" hidden><header id="top" class="ps-topbar"></header><main class="page" id="page"></main><nav class="bottom-nav"></nav></div>
 <section id="printout"></section>
 <dialog aria-labelledby="dialogTitle" id="dialog"></dialog>
@@ -1266,13 +1294,14 @@ function shell(){
  $('nav').innerHTML=['home','printers','report',canManage()?'manage':'reports','account'].map(k=>btn(k==='report'?'report':'nav:'+k,`<span>${L(k)}</span>${k==='account'?bubble(requestCount()):''}`,names[k].icon,'bottom-tab '+(k==='report'?'create-tab ':'' )+(screen===k?'active':''))).join('')
 }
 const myTitle=()=>t('My printers','ម៉ាស៊ីនរបស់ខ្ញុំ','내 프린터')
-const hint=()=>t('Hold a shortcut for 5 seconds to rearrange the four home cards.','ចុចកាតផ្លូវកាត់ឱ្យជាប់ ៥ វិនាទី ដើម្បីប្ដូរលំដាប់កាតទាំងបួន។','홈 화면의 바로가기 카드를 5초간 길게 눌러 순서를 변경하세요.')
+const reorderTitle=()=>t('Reorder home cards','ប្ដូរលំដាប់កាត','홈 카드 순서 변경')
+const shortcutIcon=k=>`<svg class="shortcut-icon" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="#shortcut-${k}"/></svg>`
 function home(){
  const ps=list(),items=events().slice(0,4)
  const count=k=>ps.filter(p=>matches(p,k)).length
  const unchecked=count('unknown')
- return `<section class="pro-balance-card"><div class="pro-balance-top"><div><div class="pro-balance-title">${t('Office overview','ទិដ្ឋភាពទូទៅ','사무실 프린터 현황')}</div>
- <div class="pro-balance-value">${hidden?'••••':t(ps.length+(ps.length===1?' printer':' printers'),'ម៉ាស៊ីនព្រីន '+ps.length+' គ្រឿង','프린터 '+ps.length+'대')}</div></div>
+ return `<section class="pro-balance-card"><div class="pro-balance-top">
+ <div class="pro-balance-value">${hidden?'••••':t(ps.length+(ps.length===1?' printer':' printers'),'ម៉ាស៊ីនព្រីន '+ps.length+' គ្រឿង','프린터 '+ps.length+'대')}</div>
  ${tool('hide',hidden?'eye':'hide',t('Toggle summary','បង្ហាញ ឬលាក់សង្ខេប','요약 표시 전환'),'pro-privacy-btn')}</div>
  <div class="pro-balance-mode-row"><span class="pro-balance-chip">${t('Office','ការិយាល័យ','사무실')}</span><span class="pro-balance-meta">${dt(date())}</span></div>
  <div class="pro-summary">${['ready','problem','repair'].map(k=>btn('filter:'+k,
@@ -1280,13 +1309,12 @@ function home(){
   '','pro-summary-card '+k)).join('')}</div>
  </section>
  ${unchecked?btn('filter:unknown',`${L('unknown')}<strong>${hidden?'••':unchecked}</strong>${icon('next')}`,'info','pro-unchecked'):''}
- <div class="pro-grid">${homeCards.order().map(k=>btn('nav:'+k,`<i>${icon(names[k].icon)}</i><b>${L(k)}</b>`,'','pro-action')).join('')}</div>
+ <div class="pro-grid">${homeCards.order().map(k=>btn('nav:'+k,shortcutIcon(k)+`<b>${L(k)}</b>`,'','pro-action')).join('')}</div>
  <div class="between headline printer-heading">
-  <h2><button id="hold" type="button" aria-describedby="hold-hint">${myTitle()}<span class="seconds"></span><span class="track"></span></button></h2>
+  <h2><button id="hold" type="button" aria-description="${reorderTitle()}">${myTitle()}<span class="seconds"></span><span class="track"></span></button></h2>
   ${btn('nav:printers',t('View all','មើលទាំងអស់','전체 보기'),'','link')}
  </div>
  <div class="home-area-carousel">${ps.map(p=>btn('detail:'+p.id,`<img alt="" src="${esc(p.photo||images[p.img])}"><b>${esc(p.img>=6?p.name:printerLabel(p).split(' ').at(-1))}</b><small>${esc(p.img===3||p.img>=6?variant(p):p.name.split(' ')[0])}</small>`,'','smallcard '+p.state)).join('')}</div>
- <p id="hold-hint" class="home-hint">${hint()}</p>
  ${area(t('Recent activity','សកម្មភាពថ្មីៗ','최근 활동'),btn('nav:reports',t('View all','មើលទាំងអស់','전체 보기'),'','link'))}${rows(items)}`
 }
 function printerRow(p){
@@ -2126,7 +2154,7 @@ function makeHomeCards(){
    card.insertAdjacentHTML('beforeend','<span class="grip" aria-hidden="true"></span>')
   }
   grid.insertAdjacentHTML('beforebegin',`<div class="edit-head">
-    <div class="between"><h2 id="edit-title" tabindex="-1">${t('Reorder home cards','ប្ដូរលំដាប់កាត','홈 카드 순서 변경')}</h2>
+    <div class="between"><h2 id="edit-title" tabindex="-1">${reorderTitle()}</h2>
      ${btn('reset',t('Reset','ដូចដើម','초기화'),'history','link')}</div>
     <p id="guide" role="status">${tip()}</p></div>`)
   $('#guide').style.minHeight=Math.ceil($('#guide').getBoundingClientRect().height)+'px'
@@ -2234,7 +2262,6 @@ function makeHomeCards(){
    const {node,start}=hold
    cancelHold()
    if(performance.now()-start>=5000)startEditor(node)
-   else if(node.id==='hold')toast(hint())
   }
   if(drag?.id===e.pointerId)endDrag(true)
  })
