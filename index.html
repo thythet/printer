@@ -66,7 +66,7 @@ body::before,body::after{display:none}
 .ps-profile-chip{position:absolute;left:0;top:48px;display:flex;align-items:center;gap:14px;min-width:0;width:100%;height:64px;border:0;background:transparent;color:#fff;padding:4px 0 0;text-align:left;cursor:pointer;transition:top .28s cubic-bezier(.22,.61,.36,1),width .28s ease,height .28s ease,padding .28s ease,gap .28s ease}
 .ps-profile-avatar{position:relative;width:60px;height:60px;border-radius:50%;border:3px solid rgba(255,255,255,.92);background:#d9e3ea;color:#006f84;font-size:28px;font-weight:900;display:grid;place-items:center;flex:0 0 60px;overflow:visible;z-index:1;transition:width .28s cubic-bezier(.22,.61,.36,1),height .28s cubic-bezier(.22,.61,.36,1),flex-basis .28s cubic-bezier(.22,.61,.36,1),border-width .28s ease,font-size .28s ease}
 .ps-profile-avatar::after{content:"";position:absolute;right:-7.2px;top:3px;width:13px;height:13px;border-radius:50%;background:#62aa2f;border:3px solid #fff;z-index:4;box-shadow:0 1px 4px rgba(0,0,0,.18);transition:width .28s ease,height .28s ease,right .28s ease,top .28s ease,border-width .28s ease}
-.ps-profile-avatar img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}.ps-profile-avatar i{font-size:19px}
+.ps-profile-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}.ps-profile-avatar i{font-size:19px}
 .ps-profile-copy{min-width:0;max-width:300px;padding-top:4px;opacity:1;overflow:hidden;transform:translateY(0);transition:max-width .22s ease,opacity .16s ease,transform .22s ease,padding .22s ease}.ps-profile-name{font-size:28px;font-weight:900;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ps-profile-email{margin-top:2px;font-size:15px;color:var(--ps-soft);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px}
 .ps-top-actions{position:absolute;right:0;top:0;width:auto;display:flex;justify-content:flex-end;gap:13px}.ps-circle-btn{position:relative;width:36px;height:36px;border-radius:var(--media-radius);border:1px solid rgba(255,255,255,.48);background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}.ps-circle-btn i{font-size:23px}.ps-circle-btn.active{background:#fff;color:#008aa2}.ps-circle-btn:active{transform:translateY(1px)}.ps-alert-dot::after{content:"";position:absolute;right:4px;top:2px;width:9px;height:9px;border-radius:50%;background:#ff5b67;border:1px solid rgba(255,255,255,.9);z-index:4}.notification-count{position:absolute;right:-7px;top:-7px;z-index:5;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#ff5b67;border:2px solid #fff;color:#fff;font-size:10px;font-weight:900;line-height:14px;text-align:center}
 .ps-language-btn{
@@ -400,7 +400,31 @@ html[data-theme-mode=dark] .change-photo span{background:var(--surface)}
 .team-members .tile{width:34px;height:34px}
 .team-members strong{font-size:14px}
 .team-members small{margin-top:2px}
-.account-id{overflow-wrap:anywhere}
+/* Account */
+.ps-topbar-inner.account-header{min-height:36px}
+.ps-topbar.profile-compact .account-header .brand{display:flex}
+.account-profile{display:flex;align-items:center;gap:16px;padding:19px 18px}
+.account-profile .ps-profile-avatar{border:2px solid var(--surface);box-shadow:0 0 0 1px var(--outline);font-size:22px}
+.account-profile .ps-profile-avatar:after{top:auto;bottom:0;right:0;border:2px solid var(--surface);width:11px;height:11px;box-shadow:none}
+.account-profile h2{line-height:1.3}
+.account-email{display:block;line-height:1.4;margin-top:2px}
+.account-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;color:var(--secondary);font-size:13px;margin-top:8px}
+.account-role{padding:2px 10px;border-radius:20px;background:var(--ps-tint);color:color-mix(in srgb,var(--accent) 74%,var(--ink));font-weight:700}
+.account-row{--inset:17px;position:relative;min-height:63px;gap:12px;padding:14px var(--inset)}
+.account-row .shortcut-icon{height:29px;width:29px}
+.account-row .icon{width:17px;height:17px;color:var(--secondary)}
+.account-row .right{font-size:14px;color:var(--secondary)}
+.account-row small{margin-top:2px;font-size:13px}
+.account-row+.account-row{border-top:0}
+.account-row+.account-row:before{content:'';position:absolute;top:0;left:calc(var(--inset) + 41px);right:var(--inset);height:1px;background:var(--outline)}
+.account-row:focus-visible{outline-offset:-4px;border-radius:12px}
+.account-signout{min-height:48px;font-size:16px;border-radius:17px}
+@media(max-width:355px){
+ .account-profile{gap:12px;padding:16px 14px}
+ .account-profile .ps-profile-avatar{flex-basis:50px;height:50px;font-size:19px}
+ .account-row{--inset:13px;min-height:58px;gap:9px}
+ .account-row+.account-row:before{left:calc(var(--inset) + 38px)}
+}
 
 
 /* Team access */
@@ -572,6 +596,35 @@ html[lang=km] .printer-heading .link{font-size:13px}
   <linearGradient id="shortcut-ink" x2="0" y2="1">
    <stop stop-color="var(--deep)"/><stop offset="1" stop-color="var(--teal)"/>
   </linearGradient>
+  <symbol id="shortcut-user" viewBox="0 0 32 32">
+   <g fill="currentColor">
+    <circle cx="23" cy="10" r="4.5"/>
+    <path d="M19 16.6a9 9 0 0 1 12 8.5A1.9 1.9 0 0 1 29.1 27h-5.2A12.6 12.6 0 0 0 19 16.6Z"/>
+   </g>
+   <circle fill="url(#shortcut-ink)" cx="11.5" cy="9" r="6"/>
+   <path fill="url(#shortcut-ink)" d="M1 27.5a10.5 10.5 0 0 1 21 0A1.5 1.5 0 0 1 20.5 29h-18A1.5 1.5 0 0 1 1 27.5Z"/>
+  </symbol>
+  <symbol id="shortcut-appearance" viewBox="0 0 32 32">
+   <rect fill="url(#shortcut-ink)" x="2" y="2" width="12.5" height="12.5" rx="3.5"/>
+   <rect fill="currentColor" x="17.5" y="2" width="12.5" height="12.5" rx="3.5"/>
+   <rect fill="currentColor" x="2" y="17.5" width="12.5" height="12.5" rx="3.5"/>
+   <rect fill="url(#shortcut-ink)" x="17.5" y="17.5" width="12.5" height="12.5" rx="3.5"/>
+  </symbol>
+  <symbol id="shortcut-language" viewBox="0 0 32 32">
+   <path fill="currentColor" d="M13 21h4a4 4 0 0 0 4-4v-5h7a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-1v3l-5-3h-6a3 3 0 0 1-3-3Z"/>
+   <path fill="url(#shortcut-ink)" d="M4 2h12.5a3 3 0 0 1 3 3v11.5a3 3 0 0 1-3 3h-7L5 23v-3.5H4a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Z"/>
+   <path stroke="white" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M6.1 15 10.2 6l4.1 9m-6.7-3h5.2"/>
+   <path stroke="white" fill="none" stroke-width="1.7" stroke-linecap="round" d="M24.5 15v2m-2.3 0H28m-1.2 0q-.4 5-6.5 8m2-5q1.2 3 5.7 5"/>
+  </symbol>
+  <symbol id="shortcut-phone" viewBox="0 0 32 32">
+   <path fill="url(#shortcut-ink)" fill-rule="evenodd" d="M9 1h14a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4Zm0 3a1 1 0 0 0-1 1v19h16V5a1 1 0 0 0-1-1Z"/>
+   <path stroke="currentColor" fill="none" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" d="M16 8v11m-5-5 5 5 5-5"/>
+   <path stroke="white" stroke-width="2" stroke-linecap="round" d="M13.5 27.5h5"/>
+  </symbol>
+  <symbol id="shortcut-upload" viewBox="0 0 32 32">
+   <path fill="url(#shortcut-ink)" d="M2 19h5v6h18v-6h5v7a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z"/>
+   <path stroke="currentColor" fill="none" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" d="M16 20V4m-8 8 8-8 8 8"/>
+  </symbol>
   <symbol id="shortcut-printers" viewBox="0 0 32 32">
    <path fill="currentColor" d="M7 8V4.5A2.5 2.5 0 0 1 9.5 2h13A2.5 2.5 0 0 1 25 4.5V8Z"/>
    <path fill="url(#shortcut-ink)" d="M5 9.5h22a4 4 0 0 1 4 4V22a3 3 0 0 1-3 3h-2v-6H6v6H4a3 3 0 0 1-3-3v-8.5a4 4 0 0 1 4-4Z"/>
@@ -997,7 +1050,7 @@ function identity(key,entry={}){
  <span class="grow"><strong dir="auto">${esc(name||email)}</strong>${name?`<small dir="ltr">${esc(email)}</small>`:''}</span></span>`
 }
 document.addEventListener('error',e=>{
- if(e.target?.matches?.('.team-avatar img'))e.target.remove()
+ if(e.target?.matches?.('.team-avatar img,.ps-profile-avatar img'))e.target.remove()
 },true)
 function requestScreen(){
  const pending=phase==='pending',rejected=phase==='rejected',unavailable=phase==='unavailable'
@@ -1043,9 +1096,9 @@ async function syncMember(u,gen){
   },{applyLocally:false})
  }catch{ /* Access already granted by email remains usable without a profile. */ }
 }
-function teamButton(){
+function teamButton(row=choice){
  const n=requestCount()
- return choice('access','user',teamTitle(),n?requestTitle():t('Approve accounts and assign roles','អនុម័តគណនី និងកំណត់តួនាទី','계정 승인 및 역할 지정'),bubble(n))
+ return row('access','user',teamTitle(),n?requestTitle():t('Approve accounts and assign roles','អនុម័តគណនី និងកំណត់តួនាទី','계정 승인 및 역할 지정'),bubble(n))
 }
 function requestRow(k){
  const email=mailOf(k)
@@ -1182,9 +1235,9 @@ function importPlan(){
  const entries=Object.entries(legacy?.events||{}).filter(([id,e])=>/^s[a-f0-9]{32}$/.test(id)&&!fleet.events?.[id]&&Object.hasOwn(printers,e.pid))
  return {entries,changes,needed:!!(entries.length||Object.keys(changes).length)}
 }
-function deviceButton(){
+function deviceButton(row=choice){
  if(!isAdmin()||!legacy||(!legacy.unavailable&&!importPlan().needed))return ''
- return choice('import','upload',t('Import device records','នាំចូលទិន្នន័យពីឧបករណ៍','기기 기록 가져오기'),t('Review reports and printer photos','ពិនិត្យរបាយការណ៍ និងរូបថតម៉ាស៊ីន','보고서와 프린터 사진 확인'))
+ return row('import','upload',t('Import device records','នាំចូលទិន្នន័យពីឧបករណ៍','기기 기록 가져오기'),t('Review reports and printer photos','ពិនិត្យរបាយការណ៍ និងរូបថតម៉ាស៊ីន','보고서와 프린터 사진 확인'))
 }
 function importPage(){
  if(!isAdmin()||!legacy)return
@@ -1279,13 +1332,18 @@ function themeLabel(key,titleCase=false){
  const label=key.replaceAll('-',' ')
  return titleCase?label.replace(/\b\w/g,ch=>ch.toUpperCase()):label
 }
+function profileAvatar(){
+ const initials=profile().trim().split(/\s+/).slice(0,2).map(s=>Array.from(s)[0]).join('').toUpperCase()
+ const photo=googlePicture(session.photoURL)
+ return `<span class="ps-profile-avatar ${online?'':'off'}" aria-hidden="true">${esc(initials)}${photo?`<img src="${esc(photo)}" alt="" referrerpolicy="no-referrer">`:''}</span>`
+}
+const connectionLabel=()=>online?t('Online','អនឡាញ','온라인'):t('Reconnecting…','កំពុងភ្ជាប់…','다시 연결 중…')
 function shell(){
  const all=list(),count=all.filter(p=>['repair','low','problem'].includes(p.state)).length
- const initials=profile().split(' ').map(s=>s[0]).join('').slice(0,2).toUpperCase()
- $('#top').innerHTML=`<div class="ps-topbar-inner"><button data-act="nav:home" class="brand">${brand}</button>
- <button data-act="nav:account" class="ps-profile-chip live"><div class="ps-profile-avatar ${online?'':'off'}">${googlePicture(session?.photoURL)?`<img src="${esc(googlePicture(session.photoURL))}" alt="" referrerpolicy="no-referrer">`:esc(initials)}</div>
- <div class="ps-profile-copy"><div class="ps-profile-name">${esc(profile())}</div><div class="ps-profile-email">${online?t('Online','អនឡាញ','온라인'):t('Reconnecting…','កំពុងភ្ជាប់…','다시 연결 중…')} · ${L(role)}</div></div></button>
-
+ const inAccount=screen==='account'
+ const chip=inAccount?'':`<button data-act="nav:account" class="ps-profile-chip live">${profileAvatar()}
+ <div class="ps-profile-copy"><div class="ps-profile-name">${esc(profile())}</div><div class="ps-profile-email">${connectionLabel()} · ${L(role)}</div></div></button>`
+ $('#top').innerHTML=`<div class="ps-topbar-inner${inAccount?' account-header':''}"><button data-act="nav:home" class="brand">${brand}</button>${chip}
  <div class="ps-top-actions">${tool('nav:home','home',L('home'),'ps-circle-btn '+(screen==='home'?'active':''))}
  ${btn('alerts',count?`<span class="notification-count">${count}</span>`:'','bell','ps-circle-btn')}
  ${tool('nav:reports','note',L('reports'),'ps-circle-btn '+(screen==='reports'?'active':''))}${language()}</div></div>`
@@ -1985,15 +2043,27 @@ function manage(){
  ${isAdmin()?`<div class="panel">${teamButton()}
  ${choice('recovery','history',t('Recovery','ស្ដារទិន្នន័យ','휴지통'),events(true).length+' · '+L('reports'))}</div>`:''}</div>`
 }
+function accountRow(action,art,label,description='',trailing=''){
+ const text=`<span class="grow"><strong>${esc(label)}</strong>${description?`<small>${esc(description)}</small>`:''}</span>`
+ return btn(action,shortcutIcon(art)+text+trailing+icon('next'),'','listrow account-row')
+}
 function account(){
+ const name=session.displayName?.trim()
+ const value=text=>`<span class="right">${esc(text)}</span>`
  return heading(L('account'))+`<div class="stack">
- <div class="panel pad stack"><div class="between"><strong>${esc(profile())}</strong><small>${L(role)}</small></div>
- <div class="account-id">${esc(session.email)}</div>
- ${btn('logout',t('Sign out','ចាកចេញ','로그아웃'),'','btn red-action')}</div>
- ${isAdmin()?`<div class="panel">${teamButton()}${deviceButton()}</div>`:''}
- <div class="panel">${choice('theme','grid',t('Appearance','រូបរាង','화면 테마'),themeLabel(theme))}
- ${choice('lang:account','note',t('Language','ភាសា','언어'),nativeName[lang]+' → '+nativeName[nextLanguage()])}
- ${choice('install','download',t('Add to phone','បន្ថែមទៅទូរសព្ទ','홈 화면에 추가'))}</div>
+ <div class="panel account-profile">${profileAvatar()}
+  <div class="grow"><h2 dir="auto">${esc(name||session.email)}</h2>
+   ${name&&name!==session.email?`<small class="account-email" dir="ltr">${esc(session.email)}</small>`:''}
+   <div class="account-meta"><span class="account-role">${L(role)}</span>${connectionLabel()}</div>
+  </div>
+ </div>
+ ${isAdmin()?`<div class="panel">${teamButton(accountRow)}${deviceButton(accountRow)}</div>`:''}
+ <div class="panel">
+  ${accountRow('theme','appearance',t('Appearance','រូបរាង','화면 테마'),'',value(themeLabel(theme,true)))}
+  ${accountRow('lang:account','language',t('Language','ភាសា','언어'),'',value(nativeName[lang]))}
+  ${accountRow('install','phone',t('Add to phone','បន្ថែមទៅទូរសព្ទ','홈 화면에 추가'))}
+ </div>
+ ${btn('logout',t('Sign out','ចាកចេញ','로그아웃'),'','btn red-action account-signout')}
  </div>`
 }
 function render(){
