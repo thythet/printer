@@ -188,6 +188,7 @@ h1,h2,h3,strong,.pro-action b,.title{font-weight:800;line-height:1.4;overflow-wr
 .section{padding-top:13px}
 .listrow:hover,.choice:hover{background:var(--ps-control)}
 .listrow small,.listrow strong{display:block}
+.listrow .shortcut-icon{width:29px;height:29px;pointer-events:none}
 .listrow .right{text-align:right;font-size:13px;max-width:38%}
 .tile,.square{display:grid;place-items:center;width:39px;height:39px;flex:none;border-radius:13px}
 .tile{color:var(--tone,var(--accent));background:color-mix(in srgb,var(--tone,var(--accent)) 11%,var(--surface))}
@@ -411,7 +412,6 @@ html[data-theme-mode=dark] .change-photo span{background:var(--surface)}
 .account-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;color:var(--secondary);font-size:13px;margin-top:8px}
 .account-role{padding:2px 10px;border-radius:20px;background:var(--ps-tint);color:color-mix(in srgb,var(--accent) 74%,var(--ink));font-weight:700}
 .account-row{--inset:17px;position:relative;min-height:63px;gap:12px;padding:14px var(--inset)}
-.account-row .shortcut-icon{height:29px;width:29px}
 .account-row .icon{width:17px;height:17px;color:var(--secondary)}
 .account-row .right{font-size:14px;color:var(--secondary)}
 .account-row small{margin-top:2px;font-size:13px}
@@ -632,6 +632,15 @@ html[lang=km] .printer-heading .link{font-size:13px}
    <path fill="url(#shortcut-ink)" d="M7.5 20.5h17V28a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/>
    <path d="M11.5 24h9m-9 3h6" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
   </symbol>
+  <symbol id="shortcut-add-printer" viewBox="0 0 32 32">
+   <use href="#shortcut-printers" width="26" height="26"/>
+   <circle cx="23" cy="23" r="8" fill="url(#shortcut-ink)" stroke="var(--surface)" stroke-width="2"/>
+   <path d="M23 19v8m-4-4h8" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="shortcut-recovery" viewBox="0 0 32 32">
+   <path fill="url(#shortcut-ink)" d="M6.1 6.9A13.6 13.6 0 1 1 3.8 22a2 2 0 1 1 3.6-1.8A9.6 9.6 0 1 0 9 9.7l3 3A.8.8 0 0 1 11.4 14H3a1 1 0 0 1-1-1V4.6A.8.8 0 0 1 3.4 4Z"/>
+   <path d="M16 10.5V16l4.2 2.8" stroke="currentColor" stroke-width="3.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  </symbol>
   <symbol id="shortcut-reports" viewBox="0 0 32 32">
    <path fill="url(#shortcut-ink)" d="M7 2h11v7a3 3 0 0 0 3 3h7v15a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Z"/>
    <path fill="currentColor" d="M19.5 2 28 10.5h-7A1.5 1.5 0 0 1 19.5 9Z"/>
@@ -646,6 +655,42 @@ html[lang=km] .printer-heading .link{font-size:13px}
   <symbol id="shortcut-repairs" viewBox="0 0 32 32">
    <path fill="currentColor" d="M14 13.1a9 9 0 0 1 10.5-11.4.9.9 0 0 1 .5 1.5l-5.2 5.2.9 3.2 3.2.9 5.2-5.2a.9.9 0 0 1 1.5.5A9 9 0 0 1 19.2 18.3Z"/>
    <path fill="url(#shortcut-ink)" fill-rule="evenodd" d="m12.8 14.3 5.2 5.2-9.5 9.8a4 4 0 0 1-5.6-5.6Zm-5.5 12.1a1.65 1.65 0 1 0-3.3 0 1.65 1.65 0 1 0 3.3 0Z"/>
+  </symbol>
+  <symbol id="shortcut-issue" viewBox="0 0 32 32">
+   <path fill="url(#shortcut-ink)" d="M13.3 4.6a3.1 3.1 0 0 1 5.4 0L30.3 25a3 3 0 0 1-2.6 4.5H4.3A3 3 0 0 1 1.7 25Z"/>
+   <path fill="currentColor" d="M13.3 4.6a3.1 3.1 0 0 1 5.4 0L29 22.7Q16 13 4.8 19.5Z"/>
+   <path stroke="white" stroke-width="3.4" stroke-linecap="round" d="M16 11.5V19"/>
+   <circle cx="16" cy="24" r="1.8" fill="white"/>
+  </symbol>
+  <symbol id="shortcut-check" viewBox="0 0 32 32">
+   <path fill="url(#shortcut-ink)" d="M8 5h1v2a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V5h1a4 4 0 0 1 4 4v17a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/>
+   <path fill="currentColor" d="M12 8a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 12 3.5h1a3 3 0 0 1 6 0h1A1.5 1.5 0 0 1 21.5 5v1.5A1.5 1.5 0 0 1 20 8Z"/>
+   <path fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m10.5 19 3.6 3.6 7.4-7.4"/>
+  </symbol>
+  <symbol id="shortcut-buy" viewBox="0 0 32 32">
+   <path d="M2.8 4.5H6l4 15.8a2 2 0 0 0 2 1.5h13.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+   <path fill="url(#shortcut-ink)" d="M9.7 7.5h19a1.7 1.7 0 0 1 1.6 2.2l-2.2 7.1a2.5 2.5 0 0 1-2.4 1.7H12.5Z"/>
+   <path stroke="white" stroke-width="2.3" stroke-linecap="round" d="M16.5 12.8h7"/>
+   <g fill="url(#shortcut-ink)"><circle cx="13" cy="27.5" r="2.7"/><circle cx="24" cy="27.5" r="2.7"/></g>
+  </symbol>
+  <symbol id="shortcut-use" viewBox="0 0 32 32">
+   <path fill="currentColor" d="M14.8 2a1.6 1.6 0 0 1 2.4 0C21 6.3 27 13.3 27 19a11 11 0 0 1-22 0C5 13.3 11 6.3 14.8 2Z"/>
+   <path fill="url(#shortcut-ink)" d="M5 19c7-6.6 13 5.7 22 0a11 11 0 0 1-22 0Z"/>
+   <path fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round" d="M9.6 20.4a6.6 6.6 0 0 0 4.8 5"/>
+  </symbol>
+  <symbol id="shortcut-back" viewBox="0 0 32 32">
+   <path fill="currentColor" d="M12.5 2.2a1 1 0 0 1 1.7.8v4.2H17c7.6 0 11 4 11 10.4v1.1a1 1 0 0 1-1.9.4c-2.1-4.1-4.9-6.2-9.8-6.2h-2.1v4a1 1 0 0 1-1.7.8L4.7 11a1.4 1.4 0 0 1 0-2.1Z"/>
+   <path fill="url(#shortcut-ink)" d="M3 17h3a1 1 0 0 1 1 1v5h5a4 4 0 0 0 8 0h5v-1h5v4a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-8a1 1 0 0 1 1-1Z"/>
+  </symbol>
+  <symbol id="shortcut-fixed" viewBox="0 0 32 32">
+   <path fill="url(#shortcut-ink)" d="M16 1 28.5 6v8.3c0 7.7-5.7 13.1-12.5 16.7C9.2 27.4 3.5 22 3.5 14.3V6Z"/>
+   <path fill="currentColor" d="M16 1 28.5 6v8.3c0 7.7-5.7 13.1-12.5 16.7Z"/>
+   <path fill="none" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="m10 15.5 4.1 4.1L22 11.7"/>
+  </symbol>
+  <symbol id="shortcut-note" viewBox="0 0 32 32">
+   <path fill="url(#shortcut-ink)" d="M7 2.5h17a3 3 0 0 1 3 3v4L13.5 23l-1 6.5H7a3 3 0 0 1-3-3v-21a3 3 0 0 1 3-3Z"/>
+   <path stroke="white" stroke-linecap="round" stroke-width="2.3" d="M9.5 9h12m-12 5H17m-7.5 5h4"/>
+   <path fill="currentColor" d="m15.3 24.2 9.1-9.1 4 4-9.1 9.1-4.8.9Zm10.4-10.4 1.1-1.1a2.8 2.8 0 0 1 4 4l-1.1 1.1Z"/>
   </symbol>
  </defs>
 </svg>
@@ -1827,7 +1872,7 @@ function newReport(id){
  const p=id&&byId(id)
  let keys=canManage()?['issue','check','buy','use','send','back','fixed','note']:['issue','note']
  if(p)keys=keys.filter(k=>k==='back'?p.repair:k==='send'?!p.repair:k==='fixed'?p.state==='problem':true)
- show(t('New report','របាយការណ៍ថ្មី','새 보고서'),(p?`<strong>${esc(full(p))}</strong>`:'')+'<div class="panel">'+keys.map(k=>choice((k==='check'?'check:':'record:'+k+':')+(id||''),names[k].icon,L(k),'','',names[k].tone)).join('')+'</div>')
+ show(t('New report','របាយការណ៍ថ្មី','새 보고서'),(p?`<strong>${esc(full(p))}</strong>`:'')+'<div class="panel">'+keys.map(k=>menuRow((k==='check'?'check:':'record:'+k+':')+(id||''),k==='send'?'repairs':k,L(k))).join('')+'</div>')
 }
 function addRecord(kind,id){
  if(!canManage()&&!['issue','note'].includes(kind))return
@@ -2035,17 +2080,20 @@ function edit(id,onlyPhoto=false){
 
 function manage(){
  return heading(L('manage'))+`<div class="stack"><div class="panel">
- ${canManage()?choice('addPrinter','plus',addPrinterText(),t('Add a printer for your team','បន្ថែមម៉ាស៊ីនព្រីនសម្រាប់ក្រុម','팀에서 사용할 프린터 등록')):''}
- ${choice('nav:printers','printer',L('printers'),canManage()?t('Edit details, photos and status','កែព័ត៌មាន រូបថត និងស្ថានភាព','상세 정보, 사진 및 상태 수정'):'')}
- ${choice('nav:reports','history',L('reports'),t('History, Excel, CSV and print','ប្រវត្តិ Excel, CSV និងបោះពុម្ព','기록 조회, Excel·CSV 내보내기 및 인쇄'))}
- ${choice('nav:supplies','box',L('supplies'),t('Ink, toner, chips and maintenance boxes','ទឹកថ្នាំ ឈីប និងប្រអប់ទឹកថ្នាំសំណល់','잉크, 토너, 칩 및 유지보수 박스'))}
- ${choice('nav:repairs','wrench',L('repairs'),t('Issues, repair shops and costs','បញ្ហា ហាងជួសជុល និងតម្លៃ','문제, 수리 업체 및 비용'))}</div>
- ${isAdmin()?`<div class="panel">${teamButton()}
- ${choice('recovery','history',t('Recovery','ស្ដារទិន្នន័យ','휴지통'),events(true).length+' · '+L('reports'))}</div>`:''}</div>`
+ ${canManage()?menuRow('addPrinter','add-printer',addPrinterText(),t('Add a printer for your team','បន្ថែមម៉ាស៊ីនព្រីនសម្រាប់ក្រុម','팀에서 사용할 프린터 등록')):''}
+ ${menuRow('nav:printers','printers',L('printers'),canManage()?t('Edit details, photos and status','កែព័ត៌មាន រូបថត និងស្ថានភាព','상세 정보, 사진 및 상태 수정'):'')}
+ ${menuRow('nav:reports','reports',L('reports'),t('History, Excel, CSV and print','ប្រវត្តិ Excel, CSV និងបោះពុម្ព','기록 조회, Excel·CSV 내보내기 및 인쇄'))}
+ ${menuRow('nav:supplies','supplies',L('supplies'),t('Ink, toner, chips and maintenance boxes','ទឹកថ្នាំ ឈីប និងប្រអប់ទឹកថ្នាំសំណល់','잉크, 토너, 칩 및 유지보수 박스'))}
+ ${menuRow('nav:repairs','repairs',L('repairs'),t('Issues, repair shops and costs','បញ្ហា ហាងជួសជុល និងតម្លៃ','문제, 수리 업체 및 비용'))}</div>
+ ${isAdmin()?`<div class="panel">${teamButton(menuRow)}
+ ${menuRow('recovery','recovery',t('Recovery','ស្ដារទិន្នន័យ','휴지통'),events(true).length+' · '+L('reports'))}</div>`:''}</div>`
+}
+function menuRow(action,art,label,description='',trailing='',cls='listrow'){
+ const text=`<span class="grow"><strong>${esc(label)}</strong>${description?`<small>${esc(description)}</small>`:''}</span>`
+ return btn(action,shortcutIcon(art)+text+trailing,'',cls)
 }
 function accountRow(action,art,label,description='',trailing=''){
- const text=`<span class="grow"><strong>${esc(label)}</strong>${description?`<small>${esc(description)}</small>`:''}</span>`
- return btn(action,shortcutIcon(art)+text+trailing+icon('next'),'','listrow account-row')
+ return menuRow(action,art,label,description,trailing+icon('next'),'listrow account-row')
 }
 function account(){
  const name=session.displayName?.trim()
