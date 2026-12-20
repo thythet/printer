@@ -929,6 +929,206 @@ html[data-theme-mode=dark] .nav-switch:checked:before{background:#123143}
 @media(prefers-reduced-motion:reduce){
  .ps-topbar:is(.nav-auto,.nav-idle),.ps-topbar:is(.nav-auto,.nav-idle) .top-strip{transition:none}
 }
+/* The live summary and its picker share one layout for each style. */
+[data-card]{container-type:inline-size;--track:color-mix(in srgb,var(--ink) 10%,var(--surface))}
+.pro-summary .stat{
+ min-width:0;min-height:46px;display:grid;text-align:center;grid-template:"i n" auto "l l" auto / auto auto;
+ align-items:center;justify-content:center;align-content:center;gap:4px 7px;line-height:1.3;
+ border-radius:12px;font-variant-numeric:tabular-nums;--wash:color-mix(in srgb,var(--tone) 10%,var(--surface))
+}
+.stat-art{grid-area:i;display:grid;place-items:center}
+.stat-art .shortcut-icon{width:26px;height:26px}
+.stat b{grid-area:n;font-size:22px;line-height:1.17;font-weight:800;overflow-wrap:anywhere}
+.stat-label{grid-area:l;font-size:13px;line-height:1.5;font-weight:600;overflow-wrap:anywhere;text-align:center}
+.stat>.icon{grid-area:x;width:16px;color:var(--secondary)}
+.stat .stat-art .shortcut-icon{color:var(--bright);--symbol-base:var(--base)}
+.stat.ready{--base:#048663;--bright:#22c799}
+.stat.problem,#dialog:has(.issue-report) #dialogTitle .shortcut-icon{--base:#e98208;--bright:#ffbb35}
+.stat.repair{--base:#cf3457;--bright:#ff7189}
+.stat-meter{grid-area:m;background:var(--track);height:5px;border-radius:6px;overflow:hidden}
+.stat-meter i{display:block;height:100%;width:var(--share);background:var(--tone);border-radius:inherit}
+@media(hover:hover){button.stat:hover{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--tone) 43%,transparent)}}
+
+/* Compact, Ocean, Bars and Rings. Classic keeps the original pro-summary-card. */
+[data-card=compact] .pro-summary,[data-card=ocean] .pro-summary{gap:0}
+.pro-balance-card[data-card=compact] .pro-summary{padding-top:13px;border-top:1px solid var(--outline);margin-top:14px}
+:is([data-card=compact],[data-card=ocean]) .stat+.stat{border-left:1px solid var(--outline);border-radius:0}
+[data-card=compact] .stat{grid-template:"i l" auto "i n" auto / auto auto;gap:0 7px;text-align:left}
+[data-card=compact] .stat-label{text-align:left;font-weight:500;color:var(--secondary)}
+[data-card=compact] .stat-art svg{width:clamp(24px,8.5cqi,29px);height:clamp(24px,8.5cqi,29px)}
+:is([data-card=ocean],[data-card=glass],[data-card=night]){
+ color:white;--outline:#ffffff40;--secondary:#d6f1f6;--track:#ffffff26;
+ background:linear-gradient(145deg,#097588,#03425a 90%)
+}
+:is([data-card=ocean],[data-card=glass],[data-card=night]) .pro-balance-value{color:white}
+:is([data-card=ocean],[data-card=glass],[data-card=night]) .pro-balance-chip{background:#ffffff29;color:white}
+:is([data-card=ocean],[data-card=glass],[data-card=night]) .pro-privacy-btn{background:#ffffff20;color:white}
+:is([data-card=ocean],[data-card=glass],[data-card=night]).pro-balance-card:after{background:#ffffff09}
+[data-card=ocean] .stat{gap:6px 9px}
+[data-card=bars] .stat{grid-template:"i n" auto "l l" auto "m m" auto / auto 1fr;gap:4px 6px;text-align:left;padding:2px 5px}
+[data-card=bars] .stat-art svg{width:20px;height:20px}
+[data-card=bars] .stat-label{text-align:left;color:var(--secondary)}
+[data-card=bars] .stat b{font-size:19px}
+[data-card=bars] .stat-meter{margin-top:2px}
+:is([data-card=rings],[data-card=gauges]) .stat{grid-template:"n n" auto "i l" auto / auto auto;gap:5px 4px}
+:is([data-card=rings],[data-card=gauges]) .stat b{font-size:17px;z-index:1}
+:is([data-card=rings],[data-card=gauges]) .stat-art svg{width:17px;height:17px}
+.stat-ring{grid-area:n;width:46px;height:46px;justify-self:center;position:relative;border-radius:50%;background:conic-gradient(var(--tone) var(--share),var(--track) 0)}
+.stat-ring:before,[data-card=donut] .stat-total:before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--surface)}
+
+/* Tile layouts */
+[data-card=soft] .stat{grid-template:"i" auto "n" auto "l" auto / auto;gap:2px;padding:10px 3px;background:var(--wash);border-radius:19px}
+[data-card=soft] .stat b{font-size:24px;margin-top:3px}
+[data-card=soft] .stat-art svg{width:30px;height:30px}
+[data-card=outline] .stat{grid-template:"i" auto "n" auto "l" auto / auto;gap:1px;margin-top:13px;padding:0 3px 8px;border:1.5px solid color-mix(in srgb,var(--tone) 55%,var(--surface))}
+[data-card=outline] .stat-art{justify-self:center;margin:-14px 0 0;padding-inline:6px;background:var(--surface)}
+[data-card=color] .stat{color:white;justify-content:space-between;background:linear-gradient(135deg,var(--tile),color-mix(in srgb,var(--tile) 82%,black));padding:10px 9px;border-radius:14px;grid-template-areas:"n i" "l l";gap:9px 2px;text-align:left}
+[data-card=color] .ready{--tile:#008268}
+[data-card=color] .problem{--tile:#ac5900}
+[data-card=color] .repair{--tile:#be3057}
+[data-card=color] .stat .stat-art svg{--symbol-base:white;color:#ffffffab;--symbol-mark:var(--tile);width:22px;height:22px}
+[data-card=color] .stat-label{text-align:left}
+[data-card=color] b{font-size:25px}
+[data-card=flags] .stat{
+ grid-template:"l l" auto "i n" auto / auto auto;gap:6px;justify-content:space-between;align-content:space-between;text-align:left;
+ background:var(--ps-surface-soft);border:1px solid var(--outline);border-top:4px solid var(--tone);border-radius:6px 6px 13px 13px;padding:7px 10px 10px
+}
+[data-card=flags] .stat-label{text-align:left}
+[data-card=flags] .stat-art svg{width:21px;height:21px}
+[data-card=glass]{
+ background:radial-gradient(ellipse at 6% 135%,#148a9e 0%,transparent 60%),radial-gradient(ellipse at 95% 2%,#625598 0%,transparent 62%),linear-gradient(130deg,#182947,#273c69)
+}
+[data-card=glass] .stat{background:linear-gradient(110deg,#ffffff29,#ffffff0c);border:1px solid #ffffff45;box-shadow:inset 0 1px #ffffff16;padding:12px 3px 10px;border-radius:16px;gap:7px}
+[data-card=glass] .stat-label{color:#effbff}
+
+/* Proportions always use the complete fleet, including unchecked printers. */
+.stat-total{--parts:var(--good) 0 var(--a),var(--warn) var(--a) var(--b),var(--bad) var(--b) var(--c),#86969b var(--c) 100%}
+[data-card=segments] .stat-total{height:10px;grid-column:1/-1;background:linear-gradient(to right,var(--parts));border-radius:10px;margin:2px 0 5px}
+[data-card=segments] .stat{grid-template:"i n" auto "l l" auto / auto auto;gap:0 5px}
+[data-card=segments] .stat-art svg{width:20px;height:20px}
+[data-card=segments] .stat-label{color:var(--secondary)}
+[data-card=gauges] .stat-ring{width:68px;height:35px;border-radius:50% 50% 0 0 / 100% 100% 0 0;background:conic-gradient(from 270deg at 50% 100%,var(--tone) calc(var(--share)/2),var(--track) 0)}
+[data-card=gauges] .stat-ring:before{inset:7px 7px 0;border-radius:inherit}
+[data-card=gauges] .stat b{align-self:end;font-size:19px}
+[data-card=columns] .stat{grid-template:"m i" 1fr "m n" 1fr "l l" auto / auto auto;gap:4px 10px}
+[data-card=columns] .stat-meter{height:56px;width:14px;display:flex;align-items:end;justify-self:end;border-radius:5px}
+[data-card=columns] .stat-meter i{height:var(--share);width:100%;border-radius:4px}
+[data-card=steps] .stat{grid-template:"i" auto "l" auto "n" auto "m" auto / 1fr;gap:4px}
+[data-card=steps] .stat-meter{height:10px;border-radius:3px;mask:repeating-linear-gradient(90deg,black 0 calc(10% - 2px),transparent calc(10% - 2px) 10%)}
+[data-card=steps] .stat-meter i{border-radius:0}
+[data-card=donut] .pro-summary{grid-template-columns:32% minmax(0,1fr);align-items:center;gap:1px 6%}
+[data-card=donut] .stat-total{display:grid;place-items:center;grid-row:1/4;width:100%;max-width:104px;justify-self:center;aspect-ratio:1;position:relative;background:conic-gradient(var(--parts));border-radius:50%}
+[data-card=donut] .stat-total:before{inset:13%}
+[data-card=donut] .stat-total .shortcut-icon{width:36%;height:36%;position:relative}
+
+/* Row layouts */
+:is([data-card=list],[data-card=tracks],[data-card=pills],[data-card=night]) .pro-summary{grid-template-columns:minmax(0,1fr);gap:0}
+:is([data-card=list],[data-card=tracks],[data-card=pills],[data-card=night],[data-card=donut]) .stat,
+[data-card=focus] .stat:not(.ready){grid-template:"i l n" auto / auto minmax(0,1fr) auto;gap:10px;text-align:left;padding:5px 4px}
+:is([data-card=list],[data-card=tracks],[data-card=pills],[data-card=night],[data-card=donut],[data-card=focus]) .stat-label{text-align:left;font-size:14px}
+:is([data-card=list],[data-card=tracks],[data-card=pills],[data-card=night],[data-card=donut],[data-card=focus]) .stat-art svg{width:23px;height:23px}
+:is([data-card=list],[data-card=tracks],[data-card=pills],[data-card=night],[data-card=donut],[data-card=focus]) .stat b{font-size:18px}
+[data-card=list] .stat{grid-template:"i l n x" auto / auto 1fr auto auto}
+:is([data-card=list],[data-card=donut]) .stat+.stat{border-top:1px solid var(--outline);border-radius:0}
+[data-card=list] .stat b{border-radius:10px;background:var(--wash);font-size:16px;padding:3px 8px;min-width:34px;text-align:center}
+[data-card=tracks] .stat{grid-template:"i l m n" auto / auto 30% 1fr minmax(2ch,auto);gap:8px}
+[data-card=tracks] .stat b{text-align:right}
+[data-card=tracks] .stat-meter{height:9px}
+[data-card=focus] .pro-summary{grid-template-columns:34% minmax(0,1fr)}
+[data-card=focus] .stat{background:var(--wash);border-radius:14px}
+[data-card=focus] .stat.ready{grid-row:1/3;grid-template:"i" auto "n" auto "l" auto / auto;gap:2px;padding:8px 4px}
+[data-card=focus] .ready b{font-size:26px}
+[data-card=focus] .ready .stat-art svg{width:31px;height:31px}
+[data-card=focus] .ready .stat-label{text-align:center}
+[data-card=focus] .stat:not(.ready){padding-inline:12px}
+[data-card=pills] .pro-summary{gap:7px}
+[data-card=pills] .stat{border-radius:40px;padding:5px 19px 5px 6px;background:var(--wash);gap:12px}
+[data-card=pills] .stat-art{border-radius:50%;background:var(--surface);width:36px;height:36px}
+[data-card=night]{background:linear-gradient(120deg,#142c3e,#0b192b)}
+[data-card=night] .stat{grid-template:"i l m n" auto / auto auto 1fr auto;padding:5px 1px;gap:12px}
+[data-card=night] .stat-art{width:35px;height:35px;border-radius:11px;background:#ffffff12}
+[data-card=night] .stat:before{content:"";grid-area:m;border-top:2px dotted #ffffff38}
+[data-card=night] .stat b{color:color-mix(in srgb,var(--bright) 78%,white);font-size:21px}
+/* Narrow phones and longer translated labels */
+@container (max-width:325px){
+ .stat .stat-label{font-size:12px}
+ [data-card=compact] .stat{gap:0 4px}
+ [data-card=compact] .stat .stat-art svg{width:24px;height:24px}
+ :is([data-card=flags],[data-card=color]) .stat{padding-inline:6px;gap:7px 2px}
+ [data-card=tracks] .stat{gap:5px}
+}
+@container (max-width:285px){
+ [data-card=compact] .stat{grid-template:"i n" auto "l l" auto / auto auto;gap:3px 6px;text-align:center}
+ [data-card=compact] .stat-label{text-align:center}
+ :is([data-card=rings],[data-card=gauges]) .stat{gap:5px 2px}
+ .stat-art .shortcut-icon{width:21px;height:21px}
+ .stat b{font-size:19px}
+ [data-card=color] .stat b{font-size:21px}
+ [data-card=focus] .stat:not(.ready){padding-inline:7px;gap:6px}
+}
+html[lang=km] :is([data-card=compact],[data-card=rings],[data-card=gauges]) .stat-label{font-size:12px}
+html[lang=ko] .stat-label{word-break:keep-all}
+@container (max-width:345px){
+ html[lang=km] [data-card=compact] .stat{grid-template:"i n" auto "l l" auto / auto auto;gap:3px 6px;text-align:center}
+ html[lang=km] [data-card=compact] .stat-label{text-align:center}
+ html[lang=km] :is([data-card=rings],[data-card=gauges]) .stat{grid-template:"n n" auto "l l" auto / auto auto}
+ html[lang=km] :is([data-card=rings],[data-card=gauges]) .stat-art{display:none}
+}
+.nav-quick .card-current{margin-left:auto;text-align:right;max-width:38%;overflow-wrap:anywhere;color:var(--accent)}
+.nav-quick .card-current+.icon{margin-left:2px;margin-right:7px}
+.card-settings .pad{gap:10px;padding:12px 14px}
+.card-settings .foot{flex-wrap:wrap;gap:8px;padding-top:6px}
+.card-preview-toggle{flex:0 0 100%;justify-content:center;min-height:40px;font-size:14px;gap:6px}
+.card-tabs{display:flex;gap:3px;padding:4px;background:var(--ps-control);border-radius:15px}
+.card-tabs button{flex:1;border-radius:12px;min-height:39px;font-size:13px;font-weight:700;color:var(--secondary);overflow-wrap:anywhere}
+.card-tabs button[aria-pressed=true]{color:var(--accent);background:var(--surface);box-shadow:0 2px 6px #00293820}
+.card-options{display:grid;gap:9px;grid-template-columns:minmax(0,1fr)}
+.card-choice{display:block;border:1px solid var(--outline);padding:9px 10px 11px;border-radius:16px;cursor:pointer}
+.card-choice>.between{padding-inline:3px}
+.card-choice .pro-summary{margin-top:7px}
+.card-choice .pro-summary-card{padding-block:7px}
+.card-choice input{
+ appearance:none;min-height:0;height:19px;width:19px;margin:0;flex:none;border-radius:50%;
+ border:1.5px solid #b8c9cd;cursor:pointer;padding:0;display:grid;place-items:center;background:transparent
+}
+.card-choice input:checked{background:#008499;border-color:transparent;box-shadow:0 0 0 1px white}
+.card-choice input:checked:before{content:"";width:8px;height:4px;transform:rotate(-45deg);margin-top:-2px;border-left:2px solid white;border-bottom:2px solid white}
+.card-choice:has(:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.card-choice:is([data-card=ocean],[data-card=night],[data-card=glass]):has(:checked){border-color:#2be8d6;box-shadow:inset 0 0 0 1px #2be8d6}
+.card-choice:has(:focus-visible){outline:2px solid var(--ps-accent);outline-offset:1px}
+.card-choice .stat{font-weight:500}
+.card-paging{text-align:center}
+.card-paging small{display:block;font-size:13px}
+.card-live{background:linear-gradient(125deg,var(--ps-bg),var(--ps-bg2));padding:10px;border-radius:21px}
+.card-live .pro-balance-card{margin:0;border-radius:17px;padding:13px}
+@media(max-width:359px){
+ .card-settings .pad{padding-inline:10px}
+ .card-tabs button{font-size:12px}
+}
+@media(max-height:510px){
+ .card-settings .foot{position:static}
+}
+/* Issue reports keep printer and evidence photos separate. */
+#dialog:has(.issue-report) #dialogTitle .shortcut-icon{color:var(--bright);--symbol-base:var(--base)}
+.issue-report .snapshot-printer{gap:14px}
+.issue-photo{width:34%;max-width:120px;flex:none;border-radius:14px;cursor:zoom-in}
+.issue-photo .photo{width:100%;height:74px;padding:6px}
+.issue-report .snapshot-printer small{display:block;margin-top:4px;overflow-wrap:anywhere}
+.issue-copy{padding:13px 15px;border-radius:15px;background:color-mix(in srgb,#f7ad20 11%,var(--surface))}
+.issue-copy h3{color:color-mix(in srgb,var(--ink) 58%,var(--warn))}
+.issue-copy p{margin-top:6px;font-weight:700;white-space:pre-wrap;line-height:1.55}
+.issue-facts{display:grid;gap:12px;margin:4px 2px;font-size:13px}
+.issue-facts div{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.issue-facts dt{display:flex;gap:7px;align-items:center;flex:none;max-width:45%;color:var(--secondary)}
+.issue-facts dd{margin:0;text-align:right;min-width:0}
+.issue-facts svg{width:18px;height:18px;flex:none}
+.issue-report .btn:not(.danger,.primary){color:var(--accent)}
+.issue-report .danger .shortcut-icon{color:#ee6278;--symbol-base:#bd3050}
+html[data-theme-mode=dark] .issue-report .danger .shortcut-icon{color:#ee6278;--symbol-base:#ffa4af}
+.issue-report .primary .shortcut-icon{--symbol-base:currentColor}
+.issue-report .pad{gap:11px}
+.issue-report .snapshot{gap:15px}
+@media(max-width:355px){.issue-report .snapshot-printer{gap:10px}.issue-photo .photo{height:64px}.issue-facts dt{gap:4px}}
 </style>
 </head>
 <body>
@@ -977,6 +1177,17 @@ html[data-theme-mode=dark] .nav-switch:checked:before{background:#123143}
   <linearGradient id="shortcut-ink" x2="0" y2="1">
    <stop stop-color="var(--deep)"/><stop offset="1" stop-color="var(--teal)"/>
   </linearGradient>
+  <symbol id="shortcut-cards" viewBox="0 0 32 32">
+   <rect x="5" y="2" width="22" height="16" rx="4" fill="currentColor"/>
+   <rect x="1" y="8" width="30" height="22" rx="5" fill="url(#shortcut-ink)" stroke="white" stroke-width="1.5"/>
+   <rect x="5" y="12" width="22" height="6" rx="2" fill="#8bebeb"/>
+   <path stroke="white" stroke-width="5" stroke-dasharray="6 2" d="M5 23.5h22"/>
+  </symbol>
+  <symbol id="shortcut-shield" viewBox="0 0 32 32">
+   <path d="M16 1L29 6v9c0 8-6 13-13 16C9 28 3 23 3 15V6Z" fill="var(--symbol-base,url(#shortcut-ink))"/>
+   <path d="M16 1L29 6v8L3 19V6Z" fill="currentColor"/>
+   <path d="M9.4 15.8l4.5 4.5 8.7-9.2" stroke="var(--symbol-mark,white)" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
   <symbol id="shortcut-top" viewBox="0 0 32 32">
    <rect x="2" y="3" width="28" height="26" rx="6" fill="url(#shortcut-ink)"/>
    <path fill="currentColor" d="M2 15V9a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v6Z"/>
@@ -1065,7 +1276,7 @@ html[data-theme-mode=dark] .nav-switch:checked:before{background:#123143}
    <path d="M23 19v8m-4-4h8" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
   </symbol>
   <symbol id="shortcut-recovery" viewBox="0 0 32 32">
-   <path fill="url(#shortcut-ink)" d="M6.1 6.9A13.6 13.6 0 1 1 3.8 22a2 2 0 1 1 3.6-1.8A9.6 9.6 0 1 0 9 9.7l3 3A.8.8 0 0 1 11.4 14H3a1 1 0 0 1-1-1V4.6A.8.8 0 0 1 3.4 4Z"/>
+   <path fill="var(--symbol-base,url(#shortcut-ink))" d="M6.1 6.9A13.6 13.6 0 1 1 3.8 22a2 2 0 1 1 3.6-1.8A9.6 9.6 0 1 0 9 9.7l3 3A.8.8 0 0 1 11.4 14H3a1 1 0 0 1-1-1V4.6A.8.8 0 0 1 3.4 4Z"/>
    <path d="M16 10.5V16l4.2 2.8" stroke="currentColor" stroke-width="3.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
   </symbol>
   <symbol id="shortcut-reports" viewBox="0 0 32 32">
@@ -1081,7 +1292,7 @@ html[data-theme-mode=dark] .nav-switch:checked:before{background:#123143}
   </symbol>
   <symbol id="shortcut-repairs" viewBox="0 0 32 32">
    <path fill="currentColor" d="M14 13.1a9 9 0 0 1 10.5-11.4.9.9 0 0 1 .5 1.5l-5.2 5.2.9 3.2 3.2.9 5.2-5.2a.9.9 0 0 1 1.5.5A9 9 0 0 1 19.2 18.3Z"/>
-   <path fill="url(#shortcut-ink)" fill-rule="evenodd" d="m12.8 14.3 5.2 5.2-9.5 9.8a4 4 0 0 1-5.6-5.6Zm-5.5 12.1a1.65 1.65 0 1 0-3.3 0 1.65 1.65 0 1 0 3.3 0Z"/>
+   <path fill="var(--symbol-base,url(#shortcut-ink))" fill-rule="evenodd" d="m12.8 14.3 5.2 5.2-9.5 9.8a4 4 0 0 1-5.6-5.6Zm-5.5 12.1a1.65 1.65 0 1 0-3.3 0 1.65 1.65 0 1 0 3.3 0Z"/>
   </symbol>
   <symbol id="shortcut-shop" viewBox="0 0 32 32">
    <path fill="currentColor" d="M5 3h22a2 2 0 0 1 1.9 1.4L31 11a3.75 3.75 0 0 1-7.5 0 3.75 3.75 0 0 1-7.5 0 3.75 3.75 0 0 1-7.5 0A3.75 3.75 0 0 1 1 11l2.1-6.6A2 2 0 0 1 5 3Z"/>
@@ -1089,10 +1300,10 @@ html[data-theme-mode=dark] .nav-switch:checked:before{background:#123143}
    <rect x="7" y="19" width="7.5" height="6" rx="1" fill="white"/>
   </symbol>
   <symbol id="shortcut-issue" viewBox="0 0 32 32">
-   <path fill="url(#shortcut-ink)" d="M13.3 4.6a3.1 3.1 0 0 1 5.4 0L30.3 25a3 3 0 0 1-2.6 4.5H4.3A3 3 0 0 1 1.7 25Z"/>
+   <path fill="var(--symbol-base,url(#shortcut-ink))" d="M13.3 4.6a3.1 3.1 0 0 1 5.4 0L30.3 25a3 3 0 0 1-2.6 4.5H4.3A3 3 0 0 1 1.7 25Z"/>
    <path fill="currentColor" d="M13.3 4.6a3.1 3.1 0 0 1 5.4 0L29 22.7Q16 13 4.8 19.5Z"/>
-   <path stroke="white" stroke-width="3.4" stroke-linecap="round" d="M16 11.5V19"/>
-   <circle cx="16" cy="24" r="1.8" fill="white"/>
+   <path stroke="var(--symbol-mark,white)" stroke-width="3.4" stroke-linecap="round" d="M16 11.5V19"/>
+   <circle cx="16" cy="24" r="1.8" fill="var(--symbol-mark,white)"/>
   </symbol>
   <symbol id="shortcut-check" viewBox="0 0 32 32">
    <path fill="var(--icon-body,url(#shortcut-ink))" d="M8 5h1v2a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V5h1a4 4 0 0 1 4 4v17a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/>
@@ -1943,18 +2154,157 @@ function shell(){
 const myTitle=()=>t('My printers','ម៉ាស៊ីនរបស់ខ្ញុំ','내 프린터')
 const reorderTitle=()=>t('Reorder home cards','ប្ដូរលំដាប់កាត','홈 카드 순서 변경')
 const shortcutIcon=k=>`<svg class="shortcut-icon" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="#shortcut-${esc(k)}"/></svg>`
+// Each style uses the same filtered counts on Home and in the settings preview.
+const homeSummary=(()=>{
+ const groups=[
+  [['Core','មូលដ្ឋាន','기본'],[
+   ['classic','Classic','បែបដើម','클래식'],
+   ['compact','Compact','បង្រួម','간결형'],
+   ['ocean','Ocean','មហាសមុទ្រ','오션'],
+   ['bars','Bars','របារ','막대'],
+   ['rings','Rings','រង្វង់','링']
+  ]],
+  [['Tiles','ក្រឡា','타일'],[
+   ['soft','Soft','ពណ៌ស្រាល','파스텔'],
+   ['outline','Outline','គែម','테두리'],
+   ['color','Color','ពណ៌ចម្រុះ','컬러'],
+   ['flags','Flags','ទង់','플래그'],
+   ['glass','Glass','កញ្ចក់','글라스']
+  ]],
+  [['Charts','គំនូសតាង','차트'],[
+   ['segments','Segments','ចំណែក','비율'],
+   ['gauges','Gauges','រង្វាស់','게이지'],
+   ['columns','Columns','សសរ','세로 막대'],
+   ['steps','Steps','កម្រិត','단계'],
+   ['donut','Donut','កងរង្វង់','도넛']
+  ]],
+  [['Rows','ជួរដេក','목록'],[
+   ['list','List','បញ្ជី','리스트'],
+   ['tracks','Tracks','ខ្សែរបារ','가로 막대'],
+   ['focus','Focus','ផ្ដោត','포커스'],
+   ['pills','Pills','ចុងមូល','캡슐'],
+   ['night','Night','រាត្រី','야간']
+  ]]
+ ]
+ const styles=groups.flatMap(([,items])=>items)
+ const label=item=>t(...item.slice(1))
+ const title=()=>t('Card Settings','ការកំណត់កាត','카드 설정')
+ const key=()=>'home-style:'+session.uid
+ function read(){
+  const id=store(key())
+  return styles.find(item=>item[0]===id)||styles.find(item=>item[0]==='compact')
+ }
+ const states=['ready','problem','repair']
+ const art={ready:'shield',problem:'issue',repair:'repairs'}
+ function totals(ps){
+  const count=k=>ps.filter(p=>matches(p,k)).length
+  return {total:ps.length,values:states.map(count),unchecked:count('unknown')}
+ }
+ function summary(id,data,sample=false){
+  const {total,values}=data
+  const pct=n=>hidden||!total?0:100*n/total
+  const part=(k,i)=>{
+   const number=hidden?'••':values[i],name=L(k)
+   const classic=id==='classic'
+   const cls=(classic?'pro-summary-card':'stat')+' '+k
+   const content=classic?`<strong>${icon(names[k].icon)}${number}</strong><small>${name}</small>`:
+    `<span class="stat-art">${shortcutIcon(art[k])}</span><b>${number}</b><span class="stat-label">${name}</span>`+
+    (['bars','tracks','columns','steps'].includes(id)?`<span class="stat-meter" aria-hidden="true"><i style="--share:${pct(values[i])}%"></i></span>`:'')+
+    (['rings','gauges'].includes(id)?`<span class="stat-ring" aria-hidden="true" style="--share:${pct(values[i])}%"></span>`:'')+
+    (id==='list'?icon('next'):'')
+   return sample?`<span class="${cls}">${content}</span>`:btn('filter:'+k,content,'',cls)
+  }
+  // Unchecked printers occupy the neutral part. Mask chart data with the numbers.
+  let chart=''
+  if(id==='segments'||id==='donut'){
+   const [r,p]=values
+   chart=`<span class="stat-total" aria-hidden="true" style="--a:${pct(r)}%;--b:${pct(r+p)}%;--c:${pct(r+p+values[2])}%">${id==='donut'?shortcutIcon('printers'):''}</span>`
+  }
+  return `<span class="pro-summary">${chart}${states.map(part).join('')}</span>`
+ }
+ function card(data,id=read()[0],sample=false){
+  const n=data.total
+  const eye=sample?`<span class="pro-privacy-btn">${icon(hidden?'eye':'hide')}</span>`:
+   tool('hide',hidden?'eye':'hide',t('Toggle summary','បង្ហាញ ឬលាក់សង្ខេប','요약 표시 전환'),'pro-privacy-btn')
+  return `<section class="pro-balance-card" data-card="${id}"><div class="pro-balance-top">
+   <div class="pro-balance-value">${hidden?'••••':t(n+(n===1?' printer':' printers'),'ម៉ាស៊ីនព្រីន '+n+' គ្រឿង','프린터 '+n+'대')}</div>
+   ${eye}</div>
+   <div class="pro-balance-mode-row"><span class="pro-balance-chip">${t('Office','ការិយាល័យ','사무실')}</span><span class="pro-balance-meta">${dt(date())}</span></div>
+   ${summary(id,data,sample)}
+ </section>`
+ }
+ function accountRow(){
+  return `<div class="panel nav-quick"><button type="button" data-act="cardSetting" aria-haspopup="dialog">${shortcutIcon('cards')}<strong>${title()}</strong><small class="card-current">${label(read())}</small>${icon('next')}</button></div>`
+ }
+ function open(){
+  const owner=session.uid,data=totals(list())
+  let draft=read(),group=groups.findIndex(([,items])=>items.includes(draft)),preview=false
+  const f=show(title(),`<div class="card-tabs" role="group" aria-label="${t('Styles','រចនាប័ទ្ម','스타일')}">
+   ${groups.map(([name],i)=>`<button type="button" data-group="${i}">${t(...name)}</button>`).join('')}
+   </div><div class="card-options"></div><button type="button" class="card-preview-toggle link"></button>`,saveText(),()=>{
+   if(!allowed()||owner!==session.uid)throw Error('changed')
+   if(!store(key(),draft[0]))throw Error('storage')
+   modal.close()
+   const current=$('.card-current')
+   if(current)current.textContent=label(draft)
+  },'cards')
+  const tabs=f.querySelector('.card-tabs'),options=f.querySelector('.card-options')
+  const toggle=f.querySelector('.card-preview-toggle')
+  const previewLink=()=>icon('eye')+t('Preview','មើលជាមុន','미리보기')+' · '+label(draft)
+  function draw(){
+   tabs.hidden=preview
+   for(const b of tabs.children)b.setAttribute('aria-pressed',String(+b.dataset.group===group))
+   toggle.innerHTML=preview?icon('prev')+t('All styles','គ្រប់រចនាប័ទ្ម','전체 스타일'):previewLink()
+   if(preview){
+    const arrow=(k,step,text)=>`<button type="button" class="square" data-step="${step}" aria-label="${text}">${icon(k)}</button>`
+    options.innerHTML=`<div class="card-paging between">
+     ${arrow('prev',-1,t('Previous style','ម៉ូដមុន','이전 스타일'))}
+     <div aria-live="polite"><strong>${label(draft)}</strong><small>${styles.indexOf(draft)+1} / ${styles.length}</small></div>
+     ${arrow('next',1,t('Next style','ម៉ូដបន្ទាប់','다음 스타일'))}</div>
+     <div class="card-live">${card(data,draft[0],true)}</div>`
+   }else{
+    options.innerHTML=groups[group][1].map(item=>`<label class="card-choice" data-card="${item[0]}">
+     <span class="between"><span>${label(item)}</span><input type="radio" name="cardStyle" value="${item[0]}" ${draft===item?'checked':''}></span>
+     <span aria-hidden="true">${summary(item[0],data,true)}</span></label>`).join('')
+   }
+   modal.scrollTop=0
+  }
+  tabs.onclick=ev=>{
+   const b=ev.target.closest('[data-group]')
+   if(!b)return
+   group=+b.dataset.group
+   draw()
+  }
+  options.onchange=ev=>{
+   const item=styles.find(x=>x[0]===ev.target.value)
+   if(!item)return
+   draft=item
+   toggle.innerHTML=previewLink()
+  }
+  options.onclick=ev=>{
+   const b=ev.target.closest('[data-step]')
+   if(!b)return
+   draft=styles[(styles.indexOf(draft)+Number(b.dataset.step)+styles.length)%styles.length]
+   draw()
+   options.querySelector(`[data-step="${b.dataset.step}"]`).focus({preventScroll:true})
+  }
+  toggle.onclick=()=>{
+   preview=!preview
+   group=groups.findIndex(([,items])=>items.includes(draft))
+   draw()
+   if(!preview)options.querySelector(':checked')?.scrollIntoView({block:'center'})
+  }
+  f.classList.add('card-settings')
+  f.querySelector('.foot').prepend(toggle)
+  draw()
+ }
+ return {card,totals,accountRow,open}
+})()
+
 function home(){
  const ps=list(),items=events().slice(0,4)
- const count=k=>ps.filter(p=>matches(p,k)).length
- const unchecked=count('unknown')
- return `<section class="pro-balance-card"><div class="pro-balance-top">
- <div class="pro-balance-value">${hidden?'••••':t(ps.length+(ps.length===1?' printer':' printers'),'ម៉ាស៊ីនព្រីន '+ps.length+' គ្រឿង','프린터 '+ps.length+'대')}</div>
- ${tool('hide',hidden?'eye':'hide',t('Toggle summary','បង្ហាញ ឬលាក់សង្ខេប','요약 표시 전환'),'pro-privacy-btn')}</div>
- <div class="pro-balance-mode-row"><span class="pro-balance-chip">${t('Office','ការិយាល័យ','사무실')}</span><span class="pro-balance-meta">${dt(date())}</span></div>
- <div class="pro-summary">${['ready','problem','repair'].map(k=>btn('filter:'+k,
-  `<strong>${icon(names[k].icon)}${hidden?'••':count(k)}</strong><small>${L(k)}</small>`,
-  '','pro-summary-card '+k)).join('')}</div>
- </section>
+ const data=homeSummary.totals(ps),unchecked=data.unchecked
+ return `${homeSummary.card(data)}
  ${unchecked?btn('filter:unknown',`${L('unknown')}<strong>${hidden?'••':unchecked}</strong>${icon('next')}`,'info','pro-unchecked'):''}
  <div class="pro-grid">${homeCards.order().map(k=>btn('nav:'+k,shortcutIcon(k)+`<b>${L(k)}</b>`,'','pro-action')).join('')}</div>
  <div class="between headline printer-heading">
@@ -2455,14 +2805,36 @@ function statusSnapshot(e,p){
   ${e.note?`<div class="note"><h3 class="field-title">${shortcutIcon('note')}${t('Notes','កំណត់ត្រា','메모')}</h3><p>${esc(e.note)}</p></div>`:''}
  </div>`
 }
+function issueSnapshot(e,p){
+ return `<div class="snapshot">
+  <div class="snapshot-printer">
+   <button type="button" class="issue-photo" aria-label="${t('Enlarge printer photo','ពង្រីករូបថតម៉ាស៊ីនព្រីន','프린터 사진 확대')}">
+    <img class="photo" data-model="${esc(e.pid)}" alt="${esc(p.name)}">
+   </button>
+   <div class="grow"><h3>${esc(p.name)}</h3><small>${esc([variant(p),connection(p.link)].filter(Boolean).join(' · '))}</small></div>
+  </div>
+  <div class="issue-copy"><h3 class="field-title">${shortcutIcon('note')}${t('Issue details','ព័ត៌មានលម្អិតអំពីបញ្ហា','문제 내용')}</h3><p dir="auto">${esc(describe(e)||verb(e.kind))}</p></div>
+  <dl class="issue-facts">
+   <div><dt>${shortcutIcon('calendar')}${t('Date','កាលបរិច្ឆេទ','날짜')}</dt><dd><time datetime="${esc(e.date)}">${dt(e.date)}</time></dd></div>
+   ${e.author?`<div><dt>${shortcutIcon('account')}${t('Reported by','អ្នករាយការណ៍','보고자')}</dt><dd><bdi>${esc(e.author)}</bdi></dd></div>`:''}
+  </dl>
+ </div>`
+}
 function eventView(id){
  const e=fleet.events[id];if(!e||(e.deleted&&!isAdmin()))return
- const p=fleet.printers[e.pid],check=e.kind==='check'
- const body=check?statusSnapshot(e,p):`<strong>${esc(full(p))}</strong><small>${dt(e.date)} · ${esc(e.author)}</small><div class="note">${esc(describe(e)||verb(e.kind))}</div>`
- const openPrinter=check?artButton('detail:'+e.pid,'printers',t('View printer','មើលម៉ាស៊ីនព្រីន','프린터 보기')):btn('detail:'+e.pid,L('printers'),'printer')
- show(verb(e.kind),`${body}${e.cost?`<h2>${cash(e.cost)}</h2>`:''}
+ const p=fleet.printers[e.pid],check=e.kind==='check',issue=e.kind==='issue'
+ const body=issue?issueSnapshot(e,p):check?statusSnapshot(e,p):`<strong>${esc(full(p))}</strong><small>${dt(e.date)} · ${esc(e.author)}</small><div class="note">${esc(describe(e)||verb(e.kind))}</div>`
+ const openPrinter=check||issue?artButton('detail:'+e.pid,'printers',t('View printer','មើលម៉ាស៊ីនព្រីន','프린터 보기')):btn('detail:'+e.pid,L('printers'),'printer')
+ const action=e.deleted?t('Restore report','ស្ដាររបាយការណ៍','보고서 복원'):t('Move to recovery','ផ្លាស់ទៅកន្លែងស្ដារ','휴지통으로 이동')
+ const actionClass=e.deleted?'btn primary':'btn danger'
+ const f=show(verb(e.kind),`${body}${e.cost?`<h2>${cash(e.cost)}</h2>`:''}
  ${e.photoCount?`<div id="reportPhotos" aria-live="polite">${t('Loading photos…','កំពុងផ្ទុករូបថត…','사진 불러오는 중…')}</div>`:''}${openPrinter}
- ${isAdmin()?btn('archive:'+id,e.deleted?t('Restore report','ស្ដាររបាយការណ៍','보고서 복원'):t('Move to recovery','ផ្លាស់ទៅកន្លែងស្ដារ','휴지통으로 이동'),'history',e.deleted?'btn primary':'btn danger'):''}`,null,null,check?'check':'')
+ ${isAdmin()?(issue?artButton('archive:'+id,'recovery',action,actionClass):btn('archive:'+id,action,'history',actionClass)):''}`,null,null,issue?'issue':check?'check':'')
+ if(issue&&f){
+  f.classList.add('issue-report')
+  const button=f.querySelector('.issue-photo')
+  button.onclick=()=>viewPhotos([button.querySelector('img').src],0)
+ }
  if(e.photoCount)loadPhotos(id,e.photoCount)
 }
 function newReport(id){
@@ -3007,6 +3379,7 @@ function account(){
  ${btn('logout',t('Sign out','ចាកចេញ','로그아웃'),'','btn red-action account-signout')}
  ${bottomNav.accountRow()}
  ${topNav.accountRow()}
+ ${homeSummary.accountRow()}
  </div>`
 }
 function syncFullscreen(){
@@ -3077,6 +3450,7 @@ async function act(action){
  case 'nav':go(x);break
  case 'navSetting':bottomNav.open();break
  case 'topSetting':topNav.open();break
+ case 'cardSetting':homeSummary.open();break
  case 'lang':{
   lang=nextLanguage()
   store('lang',lang)
