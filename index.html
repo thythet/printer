@@ -259,7 +259,7 @@ body:has(dialog[open]){overflow:hidden}
 form .pad{padding-top:15px}
 .error{white-space:pre-line;color:#c03441}
 html[data-theme-mode=dark] .error{color:#ff9ca7}
-#toast{position:fixed;z-index:90;bottom:93px;left:50%;transform:translateX(-50%);background:#142f38;color:white;box-shadow:0 3px 18px #002a3544;width:max-content;max-width:91%;padding:11px 16px;border-radius:15px}
+#toast{position:fixed;pointer-events:none;z-index:90;bottom:93px;left:50%;transform:translateX(-50%);background:#142f38;color:white;box-shadow:0 3px 18px #002a3544;width:max-content;max-width:91%;padding:11px 16px;border-radius:15px}
 #toast:empty{display:none}
 .tip{color:var(--ps-soft);font-size:14px;text-align:center;margin:18px 0 10px}
 .empty{padding:26px 14px;text-align:center;color:var(--secondary)}
@@ -682,6 +682,101 @@ html[lang=km] .printer-heading .link{font-size:13px}
 @media(max-width:370px){.edit-head #edit-title{font-size:17px}#guide{font-size:13px}}
 @media(max-height:820px){.edit-head{margin-block:12px}}
 
+/* Bottom navigation and its live preview share the same tab styles. */
+#app.app{padding-bottom:calc(82px + max(10px,env(safe-area-inset-bottom)))}
+#app.app:has(>nav[hidden]){padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.bottom-nav{transition:opacity .2s,transform .24s ease-out}
+.bottom-nav.nav-away:not(:has(:focus-visible)){
+ transform:translate(-50%,calc(100% + 24px + env(safe-area-inset-bottom)));opacity:0;pointer-events:none
+}
+.bottom-tab:focus-visible{outline-offset:-2px}
+.nav-modern{border-radius:25px;padding:5px;gap:2px;height:68px}
+.nav-modern .bottom-tab{height:56px;border-radius:19px;gap:3px;transition:background .18s,transform .15s}
+.nav-modern .bottom-tab .shortcut-icon{display:block;width:25px;height:25px;flex:none}
+.nav-modern .bottom-tab.active{
+ background:color-mix(in srgb,var(--accent) 13%,var(--surface));
+ color:color-mix(in srgb,var(--accent) 72%,var(--ink));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 14%,transparent)
+}
+.nav-modern .bottom-tab.active:before{content:'';position:absolute;top:0;width:18px;height:3px;border-radius:3px;background:var(--accent)}
+.nav-icons{height:58px;padding-block:5px}
+.nav-icons .bottom-tab{height:46px}
+.nav-icons.nav-modern .bottom-tab .shortcut-icon{height:27px;width:27px}
+.bottom-tab .nav-name{line-height:1.25}
+html[lang=km] .bottom-tab .nav-name{font-size:11px}
+.nav-quick{display:flex;align-items:center;border-radius:17px}
+.nav-quick button{flex:1;display:flex;align-items:center;text-align:left;gap:11px;padding:13px 10px 13px 17px;min-height:54px;font-size:16px}
+.nav-quick button:focus-visible{outline-offset:-4px;border-radius:17px}
+.nav-quick button .shortcut-icon{width:26px;height:26px}
+.nav-quick button .icon{width:16px;height:16px;margin-left:auto;color:var(--secondary)}
+.nav-quick label{position:relative;display:grid;place-items:center;align-content:center;cursor:pointer;padding:0 16px 0 12px;min-height:48px}
+.nav-quick label:before{content:'';position:absolute;left:0;width:1px;height:22px;background:var(--outline)}
+input.nav-switch{
+ appearance:none;cursor:pointer;position:relative;flex:none;min-height:0;width:44px;height:26px;
+ border:none;border-radius:20px;background:color-mix(in srgb,var(--secondary) 55%,var(--surface));padding:0;
+ box-shadow:none;transition:background .18s
+}
+.nav-switch:before{
+ content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;box-shadow:0 1px 3px #001a3140;
+ background:white;border-radius:50%;transition:transform .18s
+}
+.nav-switch:checked{background:var(--accent)}
+.nav-switch:checked:before{transform:translateX(18px)}
+html[data-theme-mode=dark] .nav-switch:checked:before{background:#123143}
+.nav-switch:focus-visible{outline:3px solid var(--ps-accent);outline-offset:2px}
+.nav-settings .pad{gap:12px;padding-bottom:9px}
+.nav-preview{
+ background:linear-gradient(130deg,var(--ps-bg),var(--ps-bg2));padding:12px 9px;border-radius:18px;
+ display:grid;grid-template-columns:minmax(0,1fr);gap:8px;color:white
+}
+.nav-preview-head{display:flex;justify-content:space-between;align-items:center;padding:0 5px;gap:6px;font-size:13px;font-weight:700}
+.nav-preview-head span{font-size:12px;opacity:.85}
+.nav-hint{min-height:62px;display:flex;align-items:center;gap:10px;padding:8px 12px;background:#ffffff17;border-radius:14px;font-size:14px}
+.nav-sample{
+ display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;align-items:center;
+ background:var(--surface);padding:5px;border-radius:15px;box-shadow:0 5px 12px #00293d30
+}
+.nav-sample.nav-modern{border-radius:22px}
+.nav-sample .bottom-tab .nav-name{font-size:11px}
+.nav-sample .bottom-tab .request-count{right:0}
+.nav-settings fieldset{padding:0;border:none;margin:0;min-width:0}
+.nav-styles{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:15px;background:var(--ps-control)}
+.nav-styles label{position:relative;display:block;cursor:pointer}
+.nav-styles input{position:absolute;opacity:0;inset:0;cursor:pointer;height:100%;min-height:0}
+.nav-styles span{display:flex;justify-content:center;align-items:center;gap:6px;line-height:1.4;height:100%;min-height:42px;color:var(--secondary);border-radius:12px}
+.nav-styles .icon{width:16px;height:16px;stroke-width:3;display:none}
+.nav-styles input:checked+span{background:var(--surface);color:color-mix(in srgb,var(--accent) 70%,var(--ink));box-shadow:0 1px 5px #00233824}
+.nav-styles input:checked+span .icon{display:block}
+.nav-styles input:focus-visible+span{outline:2px solid var(--accent)}
+.nav-options,.nav-editor{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.nav-toggles{border:1px solid var(--outline);border-radius:16px;padding:0 13px}
+.nav-toggles label{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:53px;padding:10px 0;cursor:pointer;font-size:15px}
+.nav-toggles label+label{border-top:1px solid var(--outline)}
+.nav-toggles small,.nav-editor small{font-weight:400;font-size:13px;line-height:1.4;display:block}
+.nav-toggles small{margin-top:2px}
+.nav-settings .nav-edit{justify-content:flex-start;min-height:48px;gap:10px}
+.nav-settings .nav-edit .icon{margin-left:auto;width:16px}
+.nav-settings .nav-reset{justify-self:center;font-size:14px;min-height:40px;gap:6px}
+.nav-editor{gap:8px}
+.nav-editor .nav-back{justify-self:start;font-size:14px;gap:4px;min-height:36px}
+.nav-back .icon{width:16px}
+.nav-slot{scroll-margin-block:80px;display:grid;grid-template-columns:minmax(0,1fr) 42px 42px;gap:6px;align-items:center}
+.nav-slot label{position:relative}
+.nav-slot .shortcut-icon{position:absolute;pointer-events:none;left:10px;top:50%;transform:translateY(-50%);width:23px;height:23px}
+.nav-slot select{padding-left:40px;font-size:15px}
+.nav-slot button{width:100%;height:44px;border-radius:12px}
+.nav-slot button:disabled{opacity:.3}
+.nav-slot button[data-step="-1"] svg{transform:rotate(180deg)}
+@media(max-width:355px){
+ .nav-preview{padding-inline:6px}
+ .nav-sample .bottom-tab .nav-name,.nav-sample .bottom-tab.create-tab .nav-name{font-size:10px}
+ .nav-sample .bottom-tab{gap:2px}
+ .nav-sample .bottom-tab.create-tab svg{width:23px;height:23px}
+ .nav-slot{grid-template-columns:minmax(0,1fr) 38px 38px}
+ .nav-slot select{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .bottom-nav,.bottom-tab,.nav-switch,.nav-switch:before{transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -729,6 +824,24 @@ html[lang=km] .printer-heading .link{font-size:13px}
   <linearGradient id="shortcut-ink" x2="0" y2="1">
    <stop stop-color="var(--deep)"/><stop offset="1" stop-color="var(--teal)"/>
   </linearGradient>
+  <symbol id="shortcut-nav" viewBox="0 0 32 32">
+   <rect x="3" y="3" width="26" height="26" rx="6" fill="url(#shortcut-ink)"/>
+   <path fill="currentColor" d="M3 16V9a6 6 0 0 1 6-6h14a6 6 0 0 1 6 6v7Z"/>
+   <rect x="6" y="7" width="20" height="8" rx="2" fill="white" opacity=".94"/>
+   <g fill="white"><rect x="6" y="20" width="7" height="4" rx="2"/><circle cx="17.5" cy="22" r="2"/><circle cx="24" cy="22" r="2"/></g>
+  </symbol>
+  <symbol id="shortcut-home" viewBox="0 0 32 32">
+   <path fill="url(#shortcut-ink)" d="M4.5 14 16 5l11.5 9v12a3 3 0 0 1-3 3H20v-8a4 4 0 0 0-8 0v8H7.5a3 3 0 0 1-3-3Z"/>
+   <path fill="currentColor" d="M1.7 13 14 2.8a3.1 3.1 0 0 1 4 0L30.3 13a2.2 2.2 0 0 1-2.8 3.4L16 7 4.5 16.4A2.2 2.2 0 0 1 1.7 13Z"/>
+  </symbol>
+  <symbol id="shortcut-manage" viewBox="0 0 32 32">
+   <path fill="url(#shortcut-ink)" fill-rule="evenodd" d="M13 1h6l1.1 4 2.1.9 3.6-2.1 4.1 4.3-2.1 3.6.8 2L32 14v5l-3.9 1-.9 2.2 2 3.3-4.2 4-3.6-2-2 .8L19 31h-6l-1-3.5-2-.8-3.4 2-4.3-4.1 2-3.6-.8-2L0 18v-5l3.7-1 .8-2.1-2-3.3 4.3-4.1L10 5l2-.8Z M16 8a8 8 0 1 0 0 16 8 8 0 1 0 0-16"/>
+   <circle cx="16" cy="16" r="5.8" fill="currentColor"/>
+  </symbol>
+  <symbol id="shortcut-account" viewBox="0 0 32 32">
+   <circle cx="16" cy="9" r="7" fill="currentColor"/>
+   <path fill="url(#shortcut-ink)" d="M3 26.5C3 21 8 18 16 18s13 3 13 8.5A3.5 3.5 0 0 1 25.5 30h-19A3.5 3.5 0 0 1 3 26.5Z"/>
+  </symbol>
   <symbol id="shortcut-user" viewBox="0 0 32 32">
    <g fill="currentColor">
     <circle cx="23" cy="10" r="4.5"/>
@@ -1104,6 +1217,7 @@ function signInScreen(){
 }
 function disconnect(){
  homeCards.clear()
+ bottomNav.resetBar()
  generation++
  const stop=unsubs.splice(0);for(const fn of stop)fn()
  clearTimeout(restoreTimer);clearTimeout(toastTimer)
@@ -1580,15 +1694,14 @@ const connectionLabel=()=>online?t('Online','អនឡាញ','온라인'):t('Re
 function shell(){
  const all=list(),count=all.filter(p=>['repair','low','problem'].includes(p.state)).length
  const inAccount=screen==='account'
- const chip=inAccount?'':`<button data-act="nav:account" class="ps-profile-chip live">${profileAvatar()}
+ const chip=inAccount?'':`<button data-act="nav:account" aria-label="${L('account')} · ${esc(profile())}" class="ps-profile-chip live">${profileAvatar()}
  <div class="ps-profile-copy"><div class="ps-profile-name">${esc(profile())}</div><div class="ps-profile-email">${connectionLabel()} · ${L(role)}</div></div></button>`
  $('#top').innerHTML=`<div class="ps-topbar-inner${inAccount?' account-header':''}"><button data-act="nav:home" class="brand">${brand}</button>${chip}
  <div class="ps-top-actions">${tool('nav:home','home',L('home'),'ps-circle-btn '+(screen==='home'?'active':''))}
  ${btn('alerts',count?`<span class="notification-count">${count}</span>`:'','bell','ps-circle-btn')}
  ${tool('nav:reports','note',L('reports'),'ps-circle-btn '+(screen==='reports'?'active':''))}${language()}</div></div>`
  $('[data-act="alerts"]').setAttribute('aria-label',t('Alerts','ការជូនដំណឹង','알림'))
- $('nav').setAttribute('aria-label',t('Navigation','ម៉ឺនុយ','탐색 메뉴'))
- $('nav').innerHTML=['home','printers','report',canManage()?'manage':'reports','account'].map(k=>btn(k==='report'?'report':'nav:'+k,`<span>${L(k)}</span>${k==='account'?bubble(requestCount()):''}`,names[k].icon,'bottom-tab '+(k==='report'?'create-tab ':'' )+(screen===k?'active':''))).join('')
+ bottomNav.renderBar()
 }
 const myTitle=()=>t('My printers','ម៉ាស៊ីនរបស់ខ្ញុំ','내 프린터')
 const reorderTitle=()=>t('Reorder home cards','ប្ដូរលំដាប់កាត','홈 카드 순서 변경')
@@ -2370,6 +2483,194 @@ function menuRow(action,art,label,description='',trailing='',cls='listrow'){
 function accountRow(action,art,label,description='',trailing=''){
  return menuRow(action,art,label,description,trailing+icon('next'),'listrow account-row')
 }
+// Like the home cards, navigation belongs to the signed-in user on this device.
+const bottomNav=makeBottomNav()
+function makeBottomNav(){
+ const title=()=>t('Nav Setting','ការកំណត់ម៉ឺនុយ','하단 메뉴 설정')
+ const visibleText=()=>t('Show bottom navigation','បង្ហាញរបារម៉ឺនុយខាងក្រោម','하단 메뉴 표시')
+ const key=()=>'navigation:'+session.uid
+ const choices=()=>['home','printers','report','manage','account','reports','supplies','repairs'].filter(k=>k!=='manage'||canManage())
+ const defaults=()=>({style:'classic',visible:true,labels:true,auto:false,tabs:['home','printers','report',canManage()?'manage':'reports','account']})
+ function read(){
+  const prefs=defaults()
+  let saved
+  try{saved=JSON.parse(store(key()))}catch{}
+  if(!saved)return prefs
+  if(saved.style==='modern')prefs.style='modern'
+  for(const k of ['visible','labels','auto'])if(typeof saved[k]==='boolean')prefs[k]=saved[k]
+  const {tabs}=saved
+  if(!Array.isArray(tabs)||tabs.length!==5||new Set(tabs).size!==5)return prefs
+  const available=choices()
+  // Keep the other four positions on a change to Staff.
+  if(!canManage()&&tabs.includes('manage'))tabs[tabs.indexOf('manage')]=available.find(k=>!tabs.includes(k))
+  if(tabs.every(k=>available.includes(k)))prefs.tabs=tabs
+  return prefs
+ }
+ const art=k=>shortcutIcon(k==='report'?'new-report':k)
+ const style=p=>(p.style==='modern'?' nav-modern':'')+(p.labels?'':' nav-icons')
+ const tabName=k=>k==='report'?t('New report','របាយការណ៍ថ្មី','새 보고서'):L(k)
+ function tabs(p,preview=false){
+  const current=preview&&!p.tabs.includes(screen)?p.tabs.find(k=>k!=='report'):screen
+  return p.tabs.map(k=>{
+   const active=k===current
+   const cls='bottom-tab'+(k==='report'&&p.style==='classic'?' create-tab':'')+(active?' active':'')
+   const label=esc(tabName(k))
+   const count=k==='account'?requestCount():0
+   const content=(p.style==='modern'?art(k):icon(names[k].icon))+
+    (p.labels?`<span class="nav-name">${L(k)}</span>`:'')+bubble(count)
+   if(preview)return `<div class="${cls}">${content}</div>`
+   const action=k==='report'?'report':'nav:'+k
+   const status=count?' · '+requestTitle()+' '+count:''
+   return `<button type="button" data-act="${action}" class="${cls}" aria-label="${label}${esc(status)}"${active?' aria-current="page"':''}${p.labels?'':' title="'+label+'"'}>${content}</button>`
+  }).join('')
+ }
+ let timer,lastY
+ function resetBar(){
+  clearTimeout(timer)
+  const bar=$('nav')
+  bar.className='bottom-nav'
+  bar.hidden=false
+ }
+ function renderBar(p=read()){
+  resetBar()
+  const bar=$('nav')
+  lastY=window.scrollY
+  bar.hidden=!p.visible
+  bar.className='bottom-nav'+style(p)+(p.visible&&p.auto?' nav-auto':'')
+  bar.setAttribute('aria-label',t('Navigation','ម៉ឺនុយ','탐색 메뉴'))
+  bar.innerHTML=p.visible?tabs(p):''
+ }
+ function scroll(){
+  const bar=$('nav')
+  if(window.scrollY===lastY||!bar.classList.contains('nav-auto')||modal.open||$('#viewer').open||!allowed())return
+  lastY=window.scrollY
+  clearTimeout(timer)
+  bar.classList.add('nav-away')
+  timer=setTimeout(()=>bar.classList.remove('nav-away'),2000)
+ }
+ function accountRow(){
+  return `<div class="panel nav-quick">
+   <button type="button" data-act="navSetting" aria-haspopup="dialog">${shortcutIcon('nav')}<strong>${title()}</strong>${icon('next')}</button>
+   <label><input type="checkbox" class="nav-switch" name="navVisible" role="switch" aria-label="${visibleText()}" ${read().visible?'checked':''}></label>
+  </div>`
+ }
+ function save(p){
+  if(!store(key(),JSON.stringify(p)))throw Error('storage')
+  renderBar(p)
+  const toggle=$('[name=navVisible]')
+  if(toggle)toggle.checked=p.visible
+ }
+ const hint=()=>t('Tap your profile photo to open Account.','ចុចរូបប្រវត្តិរូបរបស់អ្នកដើម្បីបើកគណនី។','프로필 사진을 누르면 계정이 열립니다.')
+ function quick(input){
+  const p=read()
+  try{save({...p,visible:input.checked})}
+  catch(e){input.checked=p.visible;return toast(errorText(e))}
+  if(!input.checked)toast(hint())
+ }
+ function move(tabs,from,key){
+  const other=tabs.indexOf(key)
+  if(other!==-1)tabs[other]=tabs[from]
+  tabs[from]=key
+ }
+ function open(){
+  const owner=session.uid
+  let draft=read()
+  const editText=t('Edit shortcuts','កែផ្លូវកាត់','바로가기 편집')
+  const toggle=(key,label,sub='')=>`<label><span>${label}${sub?' <small>'+sub+'</small>':''}</span>
+   <input class="nav-switch" type="checkbox" role="switch" name="${key}" aria-label="${label}"></label>`
+  const mode=(value,text)=>`<label><input type="radio" name="navStyle" value="${value}"><span>${icon('check')}${text}</span></label>`
+  const slot=(k,i)=>{
+   const arrow=(step,label)=>`<button type="button" class="square" data-step="${step}" aria-label="${label}" ${i+step<0||i+step>=draft.tabs.length?'disabled':''}>${icon('down')}</button>`
+   return `<div class="nav-slot" data-slot="${i}">
+    <label>${art(k)}${select('slot'+i,choices().map(v=>[v,tabName(v)]),k,'aria-label="'+t('Shortcut','ផ្លូវកាត់','바로가기')+' '+(i+1)+'"')}</label>
+    ${arrow(-1,t('Move up','ផ្លាស់ទីឡើង','위로 이동')+' · '+tabName(k))}
+    ${arrow(1,t('Move down','ផ្លាស់ទីចុះ','아래로 이동')+' · '+tabName(k))}
+   </div>`
+  }
+  const f=show(title(),`<div class="nav-preview">
+   <div class="nav-preview-head">${t('Live preview','មើលជាមុន','미리보기')}<span class="nav-state"></span></div>
+   <div class="nav-sample" aria-hidden="true"></div>
+   <div class="nav-hint" hidden>${icon('hide')}${hint()}</div>
+  </div>
+  <div class="nav-options">
+   <fieldset aria-label="${t('Navigation style','រចនាប័ទ្មម៉ឺនុយ','메뉴 스타일')}"><div class="nav-styles">
+    ${mode('classic',t('Classic Nav','ម៉ឺនុយដើម','기본 메뉴'))}
+    ${mode('modern',t('New Nav','ម៉ឺនុយថ្មី','새 메뉴'))}
+   </div></fieldset>
+   <div class="nav-toggles">
+    ${toggle('visible',visibleText())}
+    ${toggle('labels',t('Show text labels','បង្ហាញឈ្មោះ','이름 표시'))}
+    ${toggle('auto',t('Auto-hide on scroll','លាក់ពេលរំកិល','스크롤할 때 숨기기'),t('Returns 2 seconds after you stop.','បង្ហាញវិញ ២ វិនាទីក្រោយឈប់រំកិល។','스크롤을 멈추면 2초 후 다시 표시됩니다.'))}
+   </div>
+   <button type="button" class="btn nav-edit">${shortcutIcon('edit')}${editText}${icon('next')}</button>
+  </div>
+  <div class="nav-editor" hidden>
+   <button type="button" class="link nav-back">${icon('prev')}${t('Back to settings','ត្រឡប់ទៅការកំណត់','설정으로 돌아가기')}</button>
+   <small>${t('Choose a shortcut or use the arrows to reorder. Choosing one already on the bar swaps the two.','ជ្រើសផ្លូវកាត់ ឬប្រើព្រួញដើម្បីប្ដូរលំដាប់។ ជ្រើសផ្លូវកាត់ដែលមានស្រាប់ ដើម្បីប្ដូរទីតាំងគ្នា។','바로가기를 선택하거나 화살표로 순서를 바꾸세요. 이미 있는 항목을 선택하면 서로 자리가 바뀝니다.')}</small>
+   <div class="stack nav-slots"></div>
+  </div>
+  <button type="button" class="link nav-reset">${icon('history')}${t('Reset to default','កំណត់ដូចដើម','기본값으로 재설정')}</button>`,saveText(),()=>{
+   if(!allowed()||owner!==session.uid||!draft.tabs.every(k=>choices().includes(k)))throw Error('changed')
+   save(draft)
+   modal.close()
+   if(!draft.visible)toast(hint())
+  },'nav')
+  f.classList.add('nav-settings')
+  const get=s=>f.querySelector(s)
+  const options=get('.nav-options'),editor=get('.nav-editor')
+  function preview(){
+   const sample=get('.nav-sample')
+   sample.className='nav-sample'+style(draft)
+   sample.hidden=!draft.visible&&editor.hidden
+   get('.nav-hint').hidden=!sample.hidden
+   sample.innerHTML=tabs(draft,true)
+   get('.nav-state').textContent=draft.visible?'':t('Hidden','លាក់','숨김')
+  }
+  function slots(){
+   get('.nav-slots').innerHTML=draft.tabs.map(slot).join('')
+  }
+  function sync(){
+   f.elements.namedItem('navStyle').value=draft.style
+   for(const k of ['visible','labels','auto'])f.elements.namedItem(k).checked=draft[k]
+   preview()
+   if(!editor.hidden)slots()
+  }
+  function edit(on){
+   options.hidden=on;editor.hidden=!on
+   if(on)slots()
+   preview()
+   modal.scrollTop=0
+   get(on?'.nav-back':'.nav-edit').focus({preventScroll:true})
+  }
+  get('.nav-edit').onclick=()=>edit(true)
+  get('.nav-back').onclick=()=>edit(false)
+  get('.nav-reset').onclick=()=>{draft=defaults();sync()}
+  f.onchange=e=>{
+   const el=e.target,row=el.closest('[data-slot]')
+   if(row){
+    move(draft.tabs,Number(row.dataset.slot),el.value)
+    slots()
+    f.elements.namedItem(el.name).focus({preventScroll:true})
+   }else if(el.name==='navStyle')draft.style=el.value
+   else if(['visible','labels','auto'].includes(el.name))draft[el.name]=el.checked
+   preview()
+  }
+  editor.onclick=e=>{
+   const button=e.target.closest('[data-step]')
+   if(!button||button.disabled)return
+   const i=Number(button.closest('[data-slot]').dataset.slot),step=Number(button.dataset.step)
+   move(draft.tabs,i,draft.tabs[i+step])
+   slots();preview()
+   const row=get('[data-slot="'+(i+step)+'"]')
+   const target=row.querySelector('[data-step="'+step+'"]:enabled')||row.querySelector('select')
+   target.focus({preventScroll:true})
+   row.scrollIntoView({block:'nearest'})
+  }
+  sync()
+ }
+ return {accountRow,quick,open,renderBar,resetBar,scroll}
+}
+
 function account(){
  const name=session.displayName?.trim()
  const value=text=>`<span class="right">${esc(text)}</span>`
@@ -2387,6 +2688,7 @@ function account(){
   ${accountRow('install','phone',t('Add to phone','បន្ថែមទៅទូរសព្ទ','홈 화면에 추가'))}
  </div>
  ${btn('logout',t('Sign out','ចាកចេញ','로그아웃'),'','btn red-action account-signout')}
+ ${bottomNav.accountRow()}
  </div>`
 }
 function render(){
@@ -2429,6 +2731,7 @@ async function act(action){
  switch(a){
  case 'close':modal.close();break
  case 'nav':go(x);break
+ case 'navSetting':bottomNav.open();break
  case 'lang':{
   lang=nextLanguage()
   store('lang',lang)
@@ -2527,6 +2830,7 @@ function makeHomeCards(){
   $('#app').classList.add('editing')
   $('#top').inert=true
   renderCards()
+  bottomNav.resetBar()
   $('nav').innerHTML=btn('leave',t('Cancel','បោះបង់','취소'))+btn('apply',t('Save order','រក្សាទុក','순서 저장'),'check','btn primary')
   $('nav').setAttribute('aria-label',t('Card order','លំដាប់កាត','카드 순서'))
   $('#edit-title').focus({preventScroll:true})
@@ -2704,6 +3008,7 @@ document.addEventListener('click',e=>{
 })
 page.onchange=e=>{
  const {name,value}=e.target
+ if(name==='navVisible')return bottomNav.quick(e.target)
  if(name==='printer')printer=value
  else if(name==='year'){year=value;month=''}
  else if(name==='month')month=value
@@ -2717,6 +3022,7 @@ document.addEventListener('pointerdown',e=>{
  void w.offsetHeight;w.style.animation='ripple .38s ease-out'
 })
 window.addEventListener('scroll',()=>{
+ bottomNav.scroll()
  const el=$('#top');if(scrollY>95)el.classList.add('profile-compact')
  else if(scrollY<10)el.classList.remove('profile-compact')
 },{passive:true})
