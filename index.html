@@ -270,6 +270,34 @@ html[data-theme-mode=dark] .error{color:#ff9ca7}
 .meter{flex:1;text-align:center;font-size:13px}
 .meter span{display:block;background:var(--ps-control);height:7px;margin:5px 0;border-radius:10px;overflow:hidden}
 .meter span i{display:block;height:100%;border-radius:10px}
+.snapshot{display:grid;gap:13px;min-width:0;overflow-wrap:anywhere}
+.snapshot-printer{display:flex;align-items:center;gap:12px}
+.snapshot-printer .photo{width:64px;height:54px;flex:none;border:1px solid var(--outline);border-radius:12px}
+.snapshot-printer .row{margin-top:4px;gap:6px 10px}
+.snapshot-printer .badge{font-size:12px;font-weight:700;padding:4px 9px 4px 6px;color:color-mix(in srgb,var(--tone) 55%,var(--ink))}
+dialog .snapshot-printer .badge .icon{background:var(--tone);color:white;width:17px;height:17px;padding:1px;stroke-width:2.5;border-radius:50%}
+.snapshot-printer .badge.ready .icon{stroke-width:3.4}
+html[data-theme-mode=dark] .snapshot-printer .badge{color:color-mix(in srgb,var(--tone) 50%,white)}
+html[data-theme-mode=dark] .snapshot~.danger{color:#ffacb8;background:#ff86981a}
+.snapshot-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 17px;font-size:13px;color:var(--secondary)}
+.snapshot-meta>*{display:flex;gap:6px;min-width:0}
+.snapshot-meta .shortcut-icon{width:17px;height:17px;flex:none;margin-top:1px}
+.snapshot .field-title{font-size:14px;gap:6px}
+.snapshot .field-title .shortcut-icon{width:19px;height:19px;flex:none}
+.snapshot-levels{
+ display:grid;grid-template-columns:repeat(var(--channels),minmax(0,1fr));
+ gap:12px 14px;margin-top:10px;font-size:13px;font-variant-numeric:tabular-nums
+}
+.snapshot-levels .between{gap:4px;flex-wrap:wrap}
+.snapshot-levels .track{height:7px;border-radius:8px;overflow:hidden;margin-top:5px;background:color-mix(in srgb,var(--ink) 10%,var(--surface))}
+.snapshot-levels .track i{display:block;height:100%;border-radius:inherit;background:var(--ink-color)}
+html[data-theme-mode=dark] .snapshot-levels .track i{box-shadow:inset 0 0 0 1px #ffffff45}
+.snapshot .note{display:grid;gap:5px}
+@media(max-width:359px){
+ .snapshot-printer .photo{width:54px;height:48px}
+ .snapshot-levels{gap:10px}
+ .snapshot-levels:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 .dim{font-size:13px;color:var(--secondary)}
 .file{position:relative;overflow:hidden}
 .file input{position:absolute;inset:0;cursor:pointer;opacity:0}
@@ -365,7 +393,16 @@ html[data-theme-mode=dark] .supply-colors label span:before{box-shadow:0 0 0 1px
 #viewer img{margin:auto;width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;cursor:zoom-in}
 #viewer .stage:not(.zoom){grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
 #viewer .zoom img{width:auto;height:auto;max-width:none;cursor:zoom-out}
-@media(max-width:440px){dialog{width:100%;max-width:100%;border-radius:24px 24px 0 0;margin:auto 0 0;max-height:94dvh;padding-bottom:env(safe-area-inset-bottom)}}
+@media(max-width:440px){
+ /* Paint the sheet to the edge. Keep sticky actions above the gesture area even mid-scroll. */
+ #dialog{
+  --sheet-inset:env(safe-area-inset-bottom,0px);
+  position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:100%;
+  border-radius:24px 24px 0 0;max-height:min(94dvh,calc(100dvh - env(safe-area-inset-top,0px)))
+ }
+ #dialog .foot{padding-bottom:calc(13px + var(--sheet-inset))}
+ #dialog form>.pad:last-child{padding-bottom:calc(17px + var(--sheet-inset))}
+}
 @media(max-width:385px){.brand{font-size:16px;gap:6px}.brand-logo{width:30px;height:30px}.ps-top-actions{gap:6px}.ps-profile-chip{gap:9px}.pro-balance-card{padding:16px 13px}.pro-summary{gap:6px}.pro-summary-card strong{gap:5px;font-size:21px}.pro-action{padding:13px}.pro-summary-card small{font-size:12px}.smallcard{flex-basis:100px}.bottom-tab,.bottom-tab.create-tab span{font-size:11px}.listrow{padding:12px 10px}.photo:not(.big-photo){width:54px}}
 @media(max-width:344px){.ps-circle-btn{width:31px;height:34px}.brand{font-size:15px;height:34px}.brand-logo{width:28px;height:28px}.pro-action b{font-size:15px}.ps-profile-name{font-size:21px}}
 .print-detail{display:none}
@@ -1803,7 +1840,18 @@ const values=(keys)=>keys.map(k=>[k,L(k)])
 function setTheme(k){
  theme=Object.hasOwn(themes,k)?k:'ocean'
  const el=document.documentElement;el.dataset.theme=theme;el.dataset.themeMode=themes[theme][1]?'dark':'light'
- $('meta[name=theme-color]').content=themes[theme][0][0]
+ syncThemeColor()
+}
+function syncThemeColor(){
+ const viewer=$('#viewer'),meta=$('meta[name=theme-color]')
+ let color=themes[theme][0][0]
+ if(modal.open||viewer.open){
+  // Some mobile browsers reserve the system bar and tint it using the page theme.
+  // Only request a matching tint for a bottom sheet with no exposed gesture inset.
+  const sheet=getComputedStyle(modal)
+  if(parseFloat(sheet.getPropertyValue('--sheet-inset'))===0)color=viewer.open?'#07151d':sheet.backgroundColor
+ }
+ if(meta.content!==color)meta.content=color
 }
 function toast(msg){clearTimeout(toastTimer);$('#toast').textContent=msg;toastTimer=setTimeout(()=>$('#toast').textContent='',3500)}
 const noRecords=()=>t('No records yet','មិនទាន់មានទិន្នន័យ','아직 기록이 없습니다')
@@ -2349,12 +2397,44 @@ async function loadPhotos(id,count){
   if(box.isConnected&&modal.open&&gen===generation)box.innerHTML=`<small>${t('Photos unavailable.','មិនអាចបង្ហាញរូបបានទេ។','사진을 불러올 수 없습니다.')}</small> `+btn('event:'+id,t('Retry','សាកម្ដងទៀត','다시 시도'))
  }
 }
+function statusSnapshot(e,p){
+ // This report can predate later checks and refills. Only show its recorded channels.
+ const channels=Object.keys(inks).filter(c=>Number.isFinite(e.levels?.[c]))
+ const columns=channels.length>4?Math.ceil(channels.length/2):channels.length
+ const meters=channels.map(c=>{
+  const n=e.levels[c],label=esc(L(c))
+  return `<div class="channel" title="${label}">
+   <div class="between" aria-hidden="true"><b>${c}</b><span>${n}%</span></div>
+   <div class="track" role="meter" aria-label="${label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${n}" aria-valuetext="${n}%"><i style="--ink-color:${inks[c]};width:${n}%"></i></div>
+  </div>`
+ }).join('')
+ const state=['ready','problem'].includes(e.status)?e.status:'unknown'
+ const mark=state==='ready'?'check':names[state].icon
+ return `<div class="snapshot">
+  <div class="snapshot-printer">${photo(p)}
+   <div class="grow"><h3>${esc(p.name)}</h3>
+    <div class="row"><small>${esc(variant(p))}</small><span class="badge ${state}">${icon(mark)}${state==='unknown'?L(state):statusText(e)}</span></div>
+   </div>
+  </div>
+  <div class="snapshot-meta">
+   <time datetime="${esc(e.date)}">${shortcutIcon('calendar')}${dt(e.date)}</time>
+   ${e.author?`<span>${shortcutIcon('account')}<bdi>${esc(e.author)}</bdi></span>`:''}
+  </div>
+  ${meters?`<section class="level-section">
+   <h3 class="field-title">${shortcutIcon('use')}${usesToner(p)?t('Toner levels','កម្រិតម្សៅ','토너 잔량'):t('Ink levels','កម្រិតទឹកថ្នាំ','잉크 잔량')}</h3>
+   <div class="snapshot-levels" style="--channels:${columns}">${meters}</div>
+  </section>`:''}
+  ${e.note?`<div class="note"><h3 class="field-title">${shortcutIcon('note')}${t('Notes','កំណត់ត្រា','메모')}</h3><p>${esc(e.note)}</p></div>`:''}
+ </div>`
+}
 function eventView(id){
  const e=fleet.events[id];if(!e||(e.deleted&&!isAdmin()))return
- const p=fleet.printers[e.pid]
- show(verb(e.kind),`<strong>${esc(full(p))}</strong><small>${dt(e.date)} · ${esc(e.author)}</small><div class="note">${esc(describe(e)||verb(e.kind))}</div>${e.cost?`<h2>${cash(e.cost)}</h2>`:''}
- ${e.photoCount?`<div id="reportPhotos" aria-live="polite">${t('Loading photos…','កំពុងផ្ទុករូបថត…','사진 불러오는 중…')}</div>`:''}${btn('detail:'+e.pid,L('printers'),'printer')}
- ${isAdmin()?btn('archive:'+id,e.deleted?t('Restore report','ស្ដាររបាយការណ៍','보고서 복원'):t('Move to recovery','ផ្លាស់ទៅកន្លែងស្ដារ','휴지통으로 이동'),'history',e.deleted?'btn primary':'btn danger'):''}`)
+ const p=fleet.printers[e.pid],check=e.kind==='check'
+ const body=check?statusSnapshot(e,p):`<strong>${esc(full(p))}</strong><small>${dt(e.date)} · ${esc(e.author)}</small><div class="note">${esc(describe(e)||verb(e.kind))}</div>`
+ const openPrinter=check?artButton('detail:'+e.pid,'printers',t('View printer','មើលម៉ាស៊ីនព្រីន','프린터 보기')):btn('detail:'+e.pid,L('printers'),'printer')
+ show(verb(e.kind),`${body}${e.cost?`<h2>${cash(e.cost)}</h2>`:''}
+ ${e.photoCount?`<div id="reportPhotos" aria-live="polite">${t('Loading photos…','កំពុងផ្ទុករូបថត…','사진 불러오는 중…')}</div>`:''}${openPrinter}
+ ${isAdmin()?btn('archive:'+id,e.deleted?t('Restore report','ស្ដាររបាយការណ៍','보고서 복원'):t('Move to recovery','ផ្លាស់ទៅកន្លែងស្ដារ','휴지통으로 이동'),'history',e.deleted?'btn primary':'btn danger'):''}`,null,null,check?'check':'')
  if(e.photoCount)loadPhotos(id,e.photoCount)
 }
 function newReport(id){
@@ -3243,6 +3323,9 @@ window.addEventListener('scroll',()=>{
 },{passive:true})
 window.addEventListener('pageshow',e=>{if(e.persisted)startAuth()})
 window.addEventListener('online',()=>{if(phase==='failed'&&!session)startAuth()})
+const dialogTheme=new MutationObserver(syncThemeColor)
+for(const dialog of [modal,$('#viewer')])dialogTheme.observe(dialog,{attributeFilter:['open']})
+window.addEventListener('resize',syncThemeColor)
 setTheme(theme);startAuth()
 </script>
 </body>
