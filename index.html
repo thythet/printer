@@ -454,6 +454,7 @@ html[data-theme-mode=dark] .change-photo span{background:var(--surface)}
  #printout th:first-child{text-align:center}
  #printout td:last-child{font-weight:700}
  #printout td:first-child,#printout th:first-child{padding-inline:1mm}
+ #printout .print-note{display:block;margin-top:1mm;color:#325660}
  #printout .print-end {padding-top:2.5mm;text-align:right;font-size:9pt;color:#325660;break-before:avoid}
 }
 
@@ -1672,7 +1673,7 @@ function csv(){
  const content=[headers,...rows].map(row=>fields.map(i=>quote(row[i])).join(',')).join('\r\n')
  download('\ufeff'+content+'\r\n',reportFile()+'.csv','text/csv;charset=utf-8')
 }
-function reportData(){
+function reportData({forPrint=false}={}){
  const items=selected()
  return {title:({reports:t('Printer activity','សកម្មភាពម៉ាស៊ីនព្រីន','프린터 활동 내역'),repairs:L('repairs'),supplies:L('supplies')})[screen]+'  /  '+periodName(),file:reportFile(),period:periodName(),
   label:'Printer Info'+'   ·   '+t('Report','របាយការណ៍','보고서'),scope:scope(),
@@ -1681,16 +1682,17 @@ function reportData(){
   lines:items.map(e=>{
    const p=fleet.printers[e.pid]
    const supply=e.item&&[L(e.item),L(e.color),e.qty+' '+L(e.unit)].filter(Boolean).join(' · ')
-   const info=[supply,statusText(e),e.shop,e.note,levelsText(e),e.photoCount&&t(e.photoCount+(e.photoCount===1?' photo':' photos'),'រូបថត '+e.photoCount,'사진 '+e.photoCount+'장')].filter(Boolean).join('\n')
-   return {pid:e.pid,p,cells:['',e.date,p.name+'\n'+variant(p),verb(e.kind),info||'—',e.author,e.cost===''||e.cost==null?null:Number(e.cost)]}
+   const model=forPrint?p.name:p.name+'\n'+variant(p)
+   const info=[supply,statusText(e),e.shop,!forPrint&&e.note,levelsText(e),e.photoCount&&t(e.photoCount+(e.photoCount===1?' photo':' photos'),'រូបថត '+e.photoCount,'사진 '+e.photoCount+'장')].filter(Boolean).join('\n')
+   return {pid:e.pid,p,note:forPrint?e.note?.trim():'',cells:['',e.date,model,verb(e.kind),info||'—',e.author,e.cost===''||e.cost==null?null:Number(e.cost)]}
   })}
 }
 function preparePrint(){
  if(!canExport()||!['reports','supplies','repairs'].includes(screen))return
- const r=reportData(),root=$('#printout')
+ const r=reportData({forPrint:true}),root=$('#printout')
  root.innerHTML=`<header><div><b>${esc(r.label)}</b><h1>${esc(r.title)}</h1>${esc(r.scope)}</div><div>${esc(r.summary)}<h2>${cash(r.total)}</h2></div></header>
- <table><colgroup>${[8,11,17,13,26,15,10].map(n=>`<col style="width:${n}%">`).join('')}</colgroup><thead><tr>${r.heads.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead>
- <tbody>${r.lines.map(({pid,cells:c})=>`<tr><td><img data-model="${esc(pid)}" alt=""></td><td>${dt(c[1])}</td><td><b>${esc(c[2].split('\n')[0])}</b><br>${esc(c[2].split('\n')[1])}</td><td>${esc(c[3])}</td><td>${esc(c[4])}</td><td>${esc(c[5])}</td><td>${c[6]==null?'':cash(c[6])}</td></tr>`).join('')}</tbody></table><div class="print-end">${esc(r.summary)} &nbsp; <b>${cash(r.total)}</b></div>`
+ <table><colgroup>${[8,11,14,13,26,18,10].map(n=>`<col style="width:${n}%">`).join('')}</colgroup><thead><tr>${r.heads.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead>
+ <tbody>${r.lines.map(({pid,note,cells:c})=>`<tr><td><img data-model="${esc(pid)}" alt=""></td><td>${dt(c[1])}</td><td><b>${esc(c[2])}</b></td><td>${esc(c[3])}</td><td>${esc(c[4])}</td><td>${esc(c[5])}${note?`<span class="print-note">${esc(note)}</span>`:''}</td><td>${c[6]==null?'':cash(c[6])}</td></tr>`).join('')}</tbody></table><div class="print-end">${esc(r.summary)} &nbsp; <b>${cash(r.total)}</b></div>`
  fillModels(root)
 }
 window.addEventListener('beforeprint',()=>{if(!$('#printout').hasChildNodes())preparePrint()})
