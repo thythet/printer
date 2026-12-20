@@ -303,12 +303,12 @@ html[data-theme-mode=dark] .level-fields span:before{box-shadow:0 0 0 1px #fffff
 .level-fields input{min-width:0;border:none;box-shadow:none;background:transparent;min-height:42px;text-align:right;padding:6px 9px 6px 2px;font-variant-numeric:tabular-nums;appearance:textfield}
 .level-fields input::-webkit-inner-spin-button,.level-fields input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 :is(.status-form,.supply-form) textarea{min-height:66px}
-.supply-form .stack{gap:11px}
+:is(.supply-form,.repair-form) .stack{gap:11px}
 .supply-form .grid2{gap:10px;align-items:end}
 .supply-form .supply-date{grid-template-columns:minmax(144px,1fr) minmax(0,1fr)}
 .supply-form.wide-supply .supply-date{grid-template-columns:minmax(0,1fr)}
-.supply-form .field-title{gap:6px;line-height:1.45}
-.supply-form .field-title .shortcut-icon{width:19px;height:19px;flex:none}
+:is(.supply-form,.repair-form) .field-title{gap:6px;line-height:1.45}
+:is(.supply-form,.repair-form) .field-title .shortcut-icon{width:19px;height:19px;flex:none}
 .supply-form input[type=date]{min-width:0;padding-inline:8px}
 .supply-form input[type=number]{min-width:0}
 .supply-form legend{font-size:14px;font-weight:700;padding:0;margin-bottom:6px}
@@ -336,7 +336,7 @@ html[data-theme-mode=dark] .supply-colors label span:before{box-shadow:0 0 0 1px
 }
 .status-form .field-title{font-size:15px}
 @media(max-width:360px){
- :is(.status-form,.supply-form) .pad{padding:12px}
+ :is(.status-form,.supply-form,.repair-form) .pad{padding:12px}
  .status-form .stack{gap:11px}
  .level-section{padding:10px}
  .level-fields{gap:6px}
@@ -804,6 +804,11 @@ html[lang=km] .printer-heading .link{font-size:13px}
   <symbol id="shortcut-repairs" viewBox="0 0 32 32">
    <path fill="currentColor" d="M14 13.1a9 9 0 0 1 10.5-11.4.9.9 0 0 1 .5 1.5l-5.2 5.2.9 3.2 3.2.9 5.2-5.2a.9.9 0 0 1 1.5.5A9 9 0 0 1 19.2 18.3Z"/>
    <path fill="url(#shortcut-ink)" fill-rule="evenodd" d="m12.8 14.3 5.2 5.2-9.5 9.8a4 4 0 0 1-5.6-5.6Zm-5.5 12.1a1.65 1.65 0 1 0-3.3 0 1.65 1.65 0 1 0 3.3 0Z"/>
+  </symbol>
+  <symbol id="shortcut-shop" viewBox="0 0 32 32">
+   <path fill="currentColor" d="M5 3h22a2 2 0 0 1 1.9 1.4L31 11a3.75 3.75 0 0 1-7.5 0 3.75 3.75 0 0 1-7.5 0 3.75 3.75 0 0 1-7.5 0A3.75 3.75 0 0 1 1 11l2.1-6.6A2 2 0 0 1 5 3Z"/>
+   <path fill="url(#shortcut-ink)" d="M3.5 16.2a5.3 5.3 0 0 0 5-1.4 5.3 5.3 0 0 0 7.5 0 5.3 5.3 0 0 0 7.5 0 5.3 5.3 0 0 0 5 1.4V27a2 2 0 0 1-2 2H24V19h-6v10H5.5a2 2 0 0 1-2-2Z"/>
+   <rect x="7" y="19" width="7.5" height="6" rx="1" fill="white"/>
   </symbol>
   <symbol id="shortcut-issue" viewBox="0 0 32 32">
    <path fill="url(#shortcut-ink)" d="M13.3 4.6a3.1 3.1 0 0 1 5.4 0L30.3 25a3 3 0 0 1-2.6 4.5H4.3A3 3 0 0 1 1.7 25Z"/>
@@ -2099,19 +2104,21 @@ function addRecord(kind,id){
  if(!canManage()&&!['issue','note'].includes(kind))return
  const buy=kind==='buy',use=kind==='use',supply=buy||use,send=kind==='send',back=kind==='back',fixed=kind==='fixed'
  const items=list().filter(p=>back?p.repair:send?!p.repair:fixed?p.state==='problem':true)
- if(!items.length)return show(L(kind),noData())
+ const art=send||supply?eventArt(kind):''
+ const label=(icon,text)=>art?fieldTitle(icon,text):text
+ if(!items.length)return show(L(kind),noData(),null,null,art)
  const choices=items.map(p=>[p.id,full(p)])
  const dateLabel=send?t('Date sent','ថ្ងៃបញ្ជូន','수리 의뢰일'):back?t('Date returned','ថ្ងៃទទួលវិញ','복귀일'):t('Date','កាលបរិច្ឆេទ','날짜')
- const when=field(supply?fieldTitle('calendar',dateLabel):dateLabel,input('date',date(),`type="date" required max="${date()}"`))
+ const when=field(label('calendar',dateLabel),input('date',date(),`type="date" required max="${date()}"`))
  const item=supply?field(fieldTitle('supplies',t('Supply','សម្ភារៈ','소모품')),select('item',values(['ink','toner','chip','box','boxChip','other']))):''
- const shop=send||buy?field(send?t('Repair shop','ហាងជួសជុល','수리 업체'):t('Supplier','ហាងលក់','공급 업체'),input('shop','',send?'required maxlength="90"':'maxlength="90"')):''
+ const shop=send||buy?field(send?fieldTitle('shop',t('Repair shop','ហាងជួសជុល','수리 업체')):t('Supplier','ហាងលក់','공급 업체'),input('shop','',send?'required maxlength="90"':'maxlength="90"')):''
  const cost=buy||back||fixed?field(buy?t('Total cost (USD)','តម្លៃសរុប (USD)','총비용 (USD)'):t('Repair cost (USD)','ថ្លៃជួសជុល (USD)','수리비 (USD)'),input('cost','','type="number" inputmode="decimal" min="0" max="9999999" step="0.01" placeholder="0.00" '+(buy?'required':''))):''
  const noteLabel=kind==='issue'?t('What went wrong?','តើមានបញ្ហាអ្វី?','어떤 문제가 발생했나요?'):back||fixed?t('Work completed','ការងារដែលបានធ្វើ','완료한 작업'):t('Notes','កំណត់ត្រា','메모')
- const f=show(L(kind),(supply?printerPicker(choices,id):field(L('printers'),select('pid',choices,id)))+
+ const f=show(L(kind),(supply?printerPicker(choices,id):field(label('printers',L('printers')),select('pid',choices,id)))+
  `<div class="note" id="context" hidden></div>`+
  (supply?`<div class="grid2 supply-date">${when}${item}</div><div class="stack" id="supply"></div>`:when)+
  (buy?pair(shop,cost):shop+cost)+
- field(supply?fieldTitle('note',noteLabel):noteLabel,`<textarea name="note" maxlength="700" ${supply?'rows="2"':'required'}></textarea>`)+photoPicker(),saveText(),async data=>{
+ field(label('note',noteLabel),`<textarea name="note" maxlength="700" ${supply?'rows="2"':'required'}></textarea>`)+photoPicker(),saveText(),async data=>{
    const p=byId(data.pid)
    data.note=data.note.trim()
    if(!supply&&!data.note)return fail(t('Enter a description.','សូមបញ្ចូលព័ត៌មាន។','설명을 입력하세요.'))
@@ -2124,8 +2131,9 @@ function addRecord(kind,id){
    if(data.cost)data.cost=+data.cost
    if(data.qty)data.qty=+data.qty
    await writeLog(kind,data,{},photos)
- },supply?kind:'')
+ },art)
  if(supply)f.classList.add('supply-form')
+ if(send)f.classList.add('repair-form')
  const photos=attachPhotos(f)
  const el=n=>f.elements.namedItem(n)
  function setSupply(){
