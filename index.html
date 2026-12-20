@@ -557,6 +557,9 @@ html[data-theme-mode=dark] .change-photo span{background:var(--surface)}
 .sign-body .auth-error{font-size:14px;color:#a0322d}
 .sign-body .connect-state{min-height:52px;display:flex;align-items:center;justify-content:center;gap:9px;color:#006779;font-weight:bold;font-size:16px;margin-top:25px}
 .connect-state:before{content:"";height:16px;width:16px;border:2px solid #c1dcdf;border-top-color:#006779;border-radius:50%;animation:spin .9s linear infinite}
+#sessionLoader{display:grid;place-items:center;height:100vh;height:100dvh}
+#sessionLoader:before{width:30px;height:30px;border:3px solid #ffffff42;border-top-color:white}
+@media print,(scripting:none){#sessionLoader{display:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.connect-state:before{animation:none}}
 @media(max-height:620px){.sign-main{padding:20px 0}.sign-art svg{max-height:125px}.sign-body{padding-block:18px}.sign-body .btn{margin-top:16px}}
@@ -737,6 +740,25 @@ html[lang=km] .printer-heading .link{font-size:13px}
 .bottom-nav.nav-away:not(:active):not(:has(:focus-visible)){
  transform:translate(-50%,calc(100% + 24px + env(safe-area-inset-bottom)));opacity:0;pointer-events:none
 }
+/* Keep the dot reachable when the bottom menu is hidden. */
+#fullscreenToggle{
+ position:fixed;z-index:51;right:max(16px,calc(50% - 185px),env(safe-area-inset-right,0px));
+ bottom:calc(max(10px,env(safe-area-inset-bottom)) + var(--menu-gap,76px));
+ width:44px;height:44px;border-radius:50%;display:grid;place-items:center;touch-action:manipulation
+}
+#fullscreenToggle:before{
+ content:'';width:14px;height:14px;border:3px solid white;border-radius:50%;background:#009bb1;
+ box-shadow:0 1px 5px #002b3e66,0 0 0 1px #00526825
+}
+#fullscreenToggle[aria-pressed=true]:before{box-shadow:0 1px 5px #002b3e66,inset 0 0 0 4px #009bb1;background:white}
+nav.nav-icons+#fullscreenToggle{--menu-gap:66px}
+nav[hidden]+#fullscreenToggle,nav.nav-away:not(:active):not(:has(:focus-visible))+#fullscreenToggle{--menu-gap:0px}
+#app.app:has(>#fullscreenToggle:not([hidden])){padding-bottom:calc(132px + max(10px,env(safe-area-inset-bottom)))}
+#app.app:has(>nav[hidden]+#fullscreenToggle:not([hidden])){padding-bottom:calc(56px + max(10px,env(safe-area-inset-bottom)))}
+.editing #fullscreenToggle,body:has(dialog[open]) #fullscreenToggle{display:none}
+@media(prefers-reduced-motion:no-preference){#fullscreenToggle{transition:bottom .24s ease-out,transform .14s}}
+@media print{#fullscreenToggle{display:none}}
+:root:fullscreen #top{padding-top:calc(12px + env(safe-area-inset-top,0px))}
 .bottom-tab:focus-visible{outline-offset:-2px}
 .nav-modern{border-radius:25px;padding:5px;gap:2px;height:68px}
 .nav-modern .bottom-tab{height:56px;border-radius:19px;gap:3px;transition:background .18s,transform .15s}
@@ -910,7 +932,8 @@ html[data-theme-mode=dark] .nav-switch:checked:before{background:#123143}
 </style>
 </head>
 <body>
-<section id="gate">
+<div id="sessionLoader" class="connect-state" role="status" aria-label="កំពុងផ្ទុក…"></div>
+<section id="gate" hidden>
  <div class="sign-brand" id="signBrand"></div>
  <main class="sign-main">
   <div class="sign-card">
@@ -1142,7 +1165,12 @@ html[data-theme-mode=dark] .nav-switch:checked:before{background:#123143}
   </symbol>
  </defs>
 </svg>
-<div id="app" class="app" hidden><header id="top" class="ps-topbar"></header><main class="page" id="page"></main><nav class="bottom-nav"></nav></div>
+<div id="app" class="app" hidden>
+ <header id="top" class="ps-topbar"></header>
+ <main class="page" id="page"></main>
+ <nav class="bottom-nav"></nav>
+ <button id="fullscreenToggle" type="button" data-act="fullscreen" hidden></button>
+</div>
 <section id="printout"></section>
 <dialog aria-labelledby="dialogTitle" id="dialog"></dialog>
 <dialog id="viewer"></dialog>
@@ -1359,16 +1387,16 @@ async function loadSDK(){
 function signInScreen(){
  $('#signBrand').innerHTML='<strong>'+brand+'</strong>'+language()
  if(session&&['eligible','pending','rejected','unavailable'].includes(phase))return requestScreen()
- const title=phase==='denied'?t('Access required','ត្រូវការសិទ្ធិ','접근 권한 필요'):phase==='failed'&&session?t('Connection interrupted','ការភ្ជាប់បានដាច់','연결이 끊어졌습니다'):t('Sign in','ចូលគណនី','로그인')
+ const title=phase==='denied'?t('Access required','ត្រូវការសិទ្ធិ','접근 권한 필요'):phase==='failed'?t('Connection interrupted','ការភ្ជាប់បានដាច់','연결이 끊어졌습니다'):t('Sign in','ចូលគណនី','로그인')
  const note=phase==='denied'?t('Ask your admin to approve this Google account, then retry.','សូមឱ្យអ្នកគ្រប់គ្រងអនុញ្ញាតគណនី Google នេះ រួចសាកម្ដងទៀត។','관리자에게 이 Google 계정의 승인을 요청한 후 다시 시도하세요.'):session?t('Checking your access to Printer Info.','កំពុងពិនិត្យសិទ្ធិរបស់អ្នក។','Printer Info 접근 권한을 확인하고 있습니다.'):t('Use your Google account to sign in or request access.','ប្រើគណនី Google ដើម្បីចូល ឬស្នើសុំសិទ្ធិ។','Google 계정으로 로그인하거나 접근 권한을 요청하세요.')
  const submit=google+t('Continue with Google','បន្តជាមួយ Google','Google로 계속하기')
  let controls=''
  if(location.protocol==='file:')controls=`<a class="btn" href="https://thythet.github.io/printer/">${t('Open Printer Info','បើក Printer Info','Printer Info 열기')}</a>`
- else if(phase==='signedOut'||phase==='starting')controls=`<button class="btn" data-act="google" type="button" ${phase==='starting'?'disabled':''}>${submit}</button>`
+ else if(phase==='signedOut')controls=`<button class="btn" data-act="google" type="button">${submit}</button>`
  else if(phase==='failed'||phase==='denied')controls=btn('retry',t('Try again','សាកម្តងទៀត','다시 시도'),'history')
  else controls=`<div class="connect-state" role="status">${phase==='popup'?t('Waiting for Google…','កំពុងរង់ចាំ Google…','Google 응답 대기 중…'):t('Connecting…','កំពុងភ្ជាប់…','연결 중…')}</div>`
  if(session)controls+=btn('logout',t('Sign out','ចាកចេញ','로그아웃'),'','return')
- $('#signBody').innerHTML=`<h1>${title}</h1><p>${note}</p>${session?'<div class="identity">'+esc(session.email)+'</div>':''}${problem?'<p class="auth-error" role="alert">'+esc(problem())+'</p>':''}${controls}`
+ $('#signBody').innerHTML=`<h1>${title}</h1>${phase==='failed'?'':'<p>'+note+'</p>'}${session?'<div class="identity">'+esc(session.email)+'</div>':''}${problem?'<p class="auth-error" role="alert">'+esc(problem())+'</p>':''}${controls}`
 }
 function disconnect(){
  homeCards.clear()
@@ -1395,8 +1423,8 @@ function showLoginError(error){
 async function startAuth(){
  const attempt=++loginAttempt
  if(stopAuth){stopAuth();stopAuth=null}
+ if(location.protocol==='file:')return signedOut()
  disconnect();phase='starting';render()
- if(location.protocol==='file:')return
  try{
   await bounded(loadSDK())
   if(attempt!==loginAttempt)return
@@ -2742,7 +2770,7 @@ function makeNavigation(position){
  }
  const switches=['visible','auto','idle',...(isTop?['logo','name']:['labels'])]
  const defaults=()=>isTop
-  ? {style:'classic',visible:true,auto:false,idle:false,logo:true,name:true,hiddenTabs:[],tabs:['home','alerts','reports','lang']}
+  ? {style:'modern',visible:true,auto:false,idle:false,logo:true,name:true,hiddenTabs:[],tabs:['home','alerts','reports','lang']}
   : {style:'modern',visible:true,auto:false,idle:true,labels:false,tabs:['home','printers','report','reports','account']}
  function read(){
   const prefs=defaults()
@@ -2981,17 +3009,42 @@ function account(){
  ${topNav.accountRow()}
  </div>`
 }
+function syncFullscreen(){
+ const dot=$('#fullscreenToggle'),full=!!document.fullscreenElement
+ dot.hidden=!allowed()||(!full&&!document.fullscreenEnabled)
+ if(!allowed()&&full){document.exitFullscreen().catch(()=>{});return}
+ if(dot.hidden)return
+ dot.title=full?t('Exit full screen','ចេញពីពេញអេក្រង់','전체 화면 종료'):t('Full screen','ពេញអេក្រង់','전체 화면')
+ dot.setAttribute('aria-label',dot.title)
+ dot.setAttribute('aria-pressed',String(full))
+}
+async function toggleFullscreen(){
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen()
+  else await document.documentElement.requestFullscreen({navigationUI:'hide'})
+ }catch{
+  if(allowed())toast(t('Could not switch full screen mode.','មិនអាចប្ដូររបៀបពេញអេក្រង់បានទេ។','전체 화면 모드를 전환할 수 없습니다.'))
+ }
+}
 function render(){
  document.documentElement.lang=t('en','km','ko')
  const active=allowed()
  if(active&&screen==='home'&&homeCards.editing())return
  homeCards.clear()
- $('#app').hidden=!active;$('#gate').hidden=active
+ // Hold the sign-in card until both the saved session and team access are known.
+ const loading=['starting','checking','signingOut'].includes(phase)
+ const loader=$('#sessionLoader')
+ loader.hidden=!loading
+ if(loading)loader.setAttribute('aria-label',t('Loading…','កំពុងផ្ទុក…','불러오는 중…'))
+ $('#app').hidden=!active;$('#gate').hidden=active||loading
+ syncFullscreen()
  document.body.classList.toggle('can-export',canExport())
  $('#printout').replaceChildren()
  if(!active){
   $('#top').replaceChildren();$('nav').replaceChildren();page.replaceChildren()
-  signInScreen();return
+  if(loading){$('#signBrand').replaceChildren();$('#signBody').replaceChildren()}
+  else signInScreen()
+  return
  }
  $('#signBrand').replaceChildren();$('#signBody').replaceChildren()
  shell()
@@ -3020,6 +3073,7 @@ async function act(action){
  if(allowed()&&!list().length&&['alerts','report','record','detail','check','edit'].includes(a))return go('home')
  switch(a){
  case 'close':modal.close();break
+ case 'fullscreen':await toggleFullscreen();break
  case 'nav':go(x);break
  case 'navSetting':bottomNav.open();break
  case 'topSetting':topNav.open();break
@@ -3321,6 +3375,7 @@ window.addEventListener('scroll',()=>{
  if(!el.classList.contains('profile-only')&&scrollY>95)el.classList.add('profile-compact')
  else if(scrollY<10)el.classList.remove('profile-compact')
 },{passive:true})
+document.addEventListener('fullscreenchange',syncFullscreen)
 window.addEventListener('pageshow',e=>{if(e.persisted)startAuth()})
 window.addEventListener('online',()=>{if(phase==='failed'&&!session)startAuth()})
 const dialogTheme=new MutationObserver(syncThemeColor)
