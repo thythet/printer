@@ -300,10 +300,41 @@ html[data-theme-mode=dark] .level-fields span:before{box-shadow:0 0 0 1px #fffff
 .level-fields span:before{content:'';background:var(--ink-color);width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1px var(--outline)}
 .level-fields input{min-width:0;border:none;box-shadow:none;background:transparent;min-height:42px;text-align:right;padding:6px 9px 6px 2px;font-variant-numeric:tabular-nums;appearance:textfield}
 .level-fields input::-webkit-inner-spin-button,.level-fields input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.status-form textarea{min-height:66px}
+:is(.status-form,.supply-form) textarea{min-height:66px}
+.supply-form .stack{gap:11px}
+.supply-form .grid2{gap:10px;align-items:end}
+.supply-form .supply-date{grid-template-columns:minmax(144px,1fr) minmax(0,1fr)}
+.supply-form.wide-supply .supply-date{grid-template-columns:minmax(0,1fr)}
+.supply-form .field-title{gap:6px;line-height:1.45}
+.supply-form .field-title .shortcut-icon{width:19px;height:19px;flex:none}
+.supply-form input[type=date]{min-width:0;padding-inline:8px}
+.supply-form input[type=number]{min-width:0}
+.supply-form legend{font-size:14px;font-weight:700;padding:0;margin-bottom:6px}
+.supply-colors{min-width:0;margin:0;border:0;padding:0}
+.supply-colors legend span{color:var(--secondary);font-weight:400;margin-left:6px}
+.supply-colors>div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.supply-colors label{position:relative;cursor:pointer}
+.supply-colors input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.supply-colors label span{display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px;min-height:44px;background:var(--ps-surface-soft);border-radius:12px;border:1px solid var(--outline)}
+.supply-colors label span:before{content:'';width:12px;height:12px;border-radius:50%;background:var(--ink-color);box-shadow:0 0 0 1px var(--outline)}
+html[data-theme-mode=dark] .supply-colors label span:before{box-shadow:0 0 0 1px #ffffff63}
+.supply-colors input:checked+span{background:var(--ps-tint);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.supply-colors input:focus-visible+span{outline:2px solid var(--ps-accent);outline-offset:2px}
+.supply-level{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.supply-level input{width:84px;text-align:center;flex:none}
+@media(max-width:370px){
+ .supply-form .stack{gap:9px}
+ .supply-form .grid2{gap:7px}
+ .supply-form select{padding-left:8px;padding-right:23px;background-position:right 6px center}
+ .supply-form .supply-date{grid-template-columns:minmax(137px,1fr) minmax(0,1fr)}
+ .supply-colors>div{gap:4px}
+ .supply-colors label span{gap:3px;font-size:12px;border-radius:10px}
+ .supply-colors label span:before{width:10px;height:10px}
+ .supply-level input{width:69px}
+}
 .status-form .field-title{font-size:15px}
 @media(max-width:360px){
- .status-form .pad{padding:12px}
+ :is(.status-form,.supply-form) .pad{padding:12px}
  .status-form .stack{gap:11px}
  .level-section{padding:10px}
  .level-fields{gap:6px}
@@ -500,19 +531,19 @@ html[data-theme-mode=dark] .change-photo span{background:var(--surface)}
 .account-email{display:block;line-height:1.4;margin-top:2px}
 .account-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;color:var(--secondary);font-size:13px;margin-top:8px}
 .account-role{padding:2px 10px;border-radius:20px;background:var(--ps-tint);color:color-mix(in srgb,var(--accent) 74%,var(--ink));font-weight:700}
-.account-row{--inset:17px;position:relative;min-height:63px;gap:12px;padding:14px var(--inset)}
-.account-row .icon{width:17px;height:17px;color:var(--secondary)}
+:is(.account-row,.manage-row){--inset:17px;--row-gap:12px;position:relative;min-height:63px;gap:var(--row-gap);padding:14px var(--inset)}
+.listrow.manage-row{min-height:56px;padding-block:12px}
+:is(.account-row,.manage-row) .icon{width:17px;height:17px;color:var(--secondary)}
 .account-row .right{font-size:14px;color:var(--secondary)}
 .account-row small{margin-top:2px;font-size:13px}
-.account-row+.account-row{border-top:0}
-.account-row+.account-row:before{content:'';position:absolute;top:0;left:calc(var(--inset) + 41px);right:var(--inset);height:1px;background:var(--outline)}
-.account-row:focus-visible{outline-offset:-4px;border-radius:12px}
+:is(.account-row,.manage-row)+:is(.account-row,.manage-row){border-top:0}
+:is(.account-row,.manage-row)+:is(.account-row,.manage-row):before{content:'';position:absolute;top:0;left:calc(var(--inset) + 29px + var(--row-gap));right:var(--inset);height:1px;background:var(--outline)}
+:is(.account-row,.manage-row):focus-visible{outline-offset:-4px;border-radius:12px}
 .account-signout{min-height:48px;font-size:16px;border-radius:17px}
 @media(max-width:355px){
  .account-profile{gap:12px;padding:16px 14px}
  .account-profile .ps-profile-avatar{flex-basis:50px;height:50px;font-size:19px}
- .account-row{--inset:13px;min-height:58px;gap:9px}
- .account-row+.account-row:before{left:calc(var(--inset) + 38px)}
+ :is(.account-row,.manage-row){--inset:13px;min-height:58px;--row-gap:9px}
 }
 
 
@@ -534,7 +565,7 @@ html[data-theme-mode=dark] .change-photo span{background:var(--surface)}
 .team-manual{border:1px solid var(--outline);border-radius:15px;background:var(--ps-surface-soft)}
 .team-manual summary{cursor:pointer;list-style:none;font-weight:700;padding:12px 13px;display:flex;gap:9px;align-items:center;color:var(--ink)}
 .team-manual summary::-webkit-details-marker{display:none}
-.team-manual summary svg:first-child{color:var(--accent)}
+.team-manual .shortcut-icon{width:23px;height:23px;flex:none}
 .team-manual summary svg:last-child{margin-left:auto;width:17px}
 .team-manual[open] summary svg:last-child{transform:rotate(180deg)}
 .team-manual .stack{padding:0 13px 14px;gap:10px}
@@ -542,8 +573,12 @@ html[data-theme-mode=dark] .change-photo span{background:var(--surface)}
 .team-manual .btn{padding-inline:4px}
 .team-notice:empty{display:none}
 .team-notice{font-size:14px;font-weight:700;color:var(--ink);background:var(--ps-tint);border-radius:10px;padding:9px 12px}
-#teamLists{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
-#teamLists h3{display:flex;align-items:center;gap:8px;margin:1px 0 11px;font-size:16px}
+#teamLists{display:grid;gap:15px;grid-template-columns:minmax(0,1fr)}
+#teamLists h3{display:flex;align-items:center;gap:9px;font-size:15px;min-height:28px}
+#teamLists h3 .shortcut-icon{width:21px;height:21px;flex:none}
+#teamLists h3 span{margin-left:auto}
+#teamLists h3+*{margin-top:9px}
+#teamLists section+section{border-top:1px solid var(--outline);padding-top:13px}
 .team-request{border-radius:17px;border:1px solid var(--outline);padding:13px;background:var(--ps-surface-soft)}
 .team-request+.team-request{margin-top:10px}
 .request-actions{display:grid;grid-template-columns:1.28fr 1fr .95fr;gap:7px;margin-top:13px}
@@ -553,31 +588,30 @@ html[data-theme-mode=dark] .change-photo span{background:var(--surface)}
 .request-actions .danger{background:var(--surface);color:#b92943;border:1px solid #c33a552f}
 html[data-theme-mode=dark] .request-actions .danger{color:#ffacb8;border-color:#e9768c55;background:#ff869813}
 .team-request[aria-busy=true]{opacity:.6;pointer-events:none}
-.member-row{display:flex;gap:8px;padding:12px;align-items:center;text-align:left;width:100%;min-height:64px}
-.member-row+.member-row{border-top:1px solid var(--outline)}
-.member-row .team-id{flex:1;min-width:0;gap:9px}
-.member-row .team-avatar{height:36px;flex-basis:36px;font-size:14px}
-.member-row .team-id strong{font-size:14px}
-.member-row>.icon{width:16px;color:var(--secondary)}
+.member-row{position:relative;display:grid;align-items:center;text-align:left;width:100%;min-height:64px;grid-template-columns:auto minmax(0,1fr) auto auto;gap:2px 9px;padding:11px 12px}
+.member-row+.member-row:before{content:'';position:absolute;inset:0 12px auto 57px;height:1px;background:var(--outline)}
+.member-row .team-id,.member-row .team-id .grow{display:contents}
+.member-row .team-avatar{grid-row:1/3;grid-column:1;height:36px;width:36px;font-size:14px}
+.member-row .team-id strong{grid-column:2;grid-row:1;font-size:15px}
+.member-row .team-id small{grid-column:2/4;grid-row:2;margin:0}
+.member-role{grid-column:3;grid-row:1;padding:3px 8px;border-radius:20px;background:var(--ps-tint);color:color-mix(in srgb,var(--accent) 65%,var(--ink));font-size:12px;font-weight:700}
+.member-row>.shortcut-icon{grid-column:4;grid-row:1/3;width:17px;height:17px}
 .member-row:hover{background:var(--ps-control)}
-.member-role{padding:4px 8px;border-radius:8px;background:var(--ps-tint);color:var(--ink);font-size:12px;font-weight:700}
+.member-row:focus-visible{outline-offset:-4px;border-radius:12px}
 #teamLists .team-members{border-radius:15px}
-.team-help,.team-empty{font-size:14px;color:var(--secondary);line-height:1.5}
-.team-empty{padding:13px;background:var(--ps-surface-soft);border-radius:11px}
-.team-help{border-top:1px solid var(--outline);padding:13px 0 4px}
+.team-empty{font-size:14px;color:var(--secondary);line-height:1.5;padding:11px;background:var(--ps-surface-soft);border-radius:11px}
 @media(max-width:365px){
  .request-actions{grid-template-columns:1fr 1fr}
  .request-actions select{grid-column:1/-1}
- .member-row{flex-wrap:wrap;gap:4px 8px}
- .member-row .team-id{flex-basis:100%}
- .member-role{margin-left:45px}
+ .member-row{padding:10px;column-gap:7px}
+ .member-role{padding-inline:6px}
  .team-request{padding:11px}
 }
 
 html[lang=ko] body,html[lang=ko] #app,html[lang=ko] #app *,html[lang=ko] #printout:not(:empty){
  font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",Krasar,sans-serif
 }
-html[lang=ko] :is(h1,h2,h3,.btn,.team-help,.team-empty,.sign-body p,.activity time,.badge,.bottom-tab,.pro-summary-card){word-break:keep-all;overflow-wrap:anywhere}
+html[lang=ko] :is(h1,h2,h3,.btn,.team-empty,.sign-body p,.activity time,.badge,.bottom-tab,.pro-summary-card){word-break:keep-all;overflow-wrap:anywhere}
 html[lang=ko] .sign-body h1{font-size:clamp(22px,6vw,26px);letter-spacing:-.5px}
 html[lang=ko] .activity time{font-size:12px}
 .pro-balance-card{margin-bottom:12px}
@@ -692,6 +726,22 @@ html[lang=km] .printer-heading .link{font-size:13px}
    </g>
    <circle fill="url(#shortcut-ink)" cx="11.5" cy="9" r="6"/>
    <path fill="url(#shortcut-ink)" d="M1 27.5a10.5 10.5 0 0 1 21 0A1.5 1.5 0 0 1 20.5 29h-18A1.5 1.5 0 0 1 1 27.5Z"/>
+  </symbol>
+  <symbol id="shortcut-invite" viewBox="0 0 32 32">
+   <path fill="currentColor" d="M5 4h20a3 3 0 0 1 2.7 1.7L15 15 2.3 5.7A3 3 0 0 1 5 4Z"/>
+   <path fill="url(#shortcut-ink)" d="m2 8 13 9.5L28 8v6a10 10 0 0 0-14 11H5a3 3 0 0 1-3-3Z"/>
+   <circle cx="23.5" cy="22.5" r="8" fill="url(#shortcut-ink)"/>
+   <path d="M19.5 22.5h8m-4-4v8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="shortcut-pending" viewBox="0 0 32 32">
+   <circle cx="16" cy="16" r="14" fill="url(#shortcut-ink)"/>
+   <path d="M16 2a14 14 0 0 1 11.5 22L16 16Z" fill="currentColor"/>
+   <path d="M16 8v8l6 4" stroke="white" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="shortcut-edit" viewBox="0 0 32 32">
+   <path d="M5 19 20 4l8 8-15 15-10 2Z" fill="url(#shortcut-ink)"/>
+   <path d="m21.5 2.5 1-1a3.5 3.5 0 0 1 5 0l3 3a3.5 3.5 0 0 1 0 5l-1 1Z" fill="currentColor"/>
+   <path d="m7 21 4 4-5 1Z" fill="white"/>
   </symbol>
   <symbol id="shortcut-appearance" viewBox="0 0 32 32">
    <rect fill="url(#shortcut-ink)" x="2" y="2" width="12.5" height="12.5" rx="3.5"/>
@@ -1282,17 +1332,18 @@ function requestRow(k){
  ${btn('reject:'+k,t('Reject','បដិសេធ','거절'),'','btn danger')}</div></article>`
 }
 function approvedRow(k){
- return btn('member:'+k,`${identity(k,requests[k])}<span class="member-role">${L(access[k])}</span>${icon('edit')}`,'','member-row')
+ return btn('member:'+k,`${identity(k,requests[k])}<span class="member-role">${L(access[k])}</span>${shortcutIcon('edit')}`,'','member-row')
 }
 function updateTeamLists(){
  const box=$('#teamLists')
  if(!isAdmin()||!box)return
  const pending=pendingKeys(),members=grantKeys()
  const selectedRoles=new Map(Array.from(box.querySelectorAll('[data-key]'),row=>[row.dataset.key,row.querySelector('select').value]))
- const status=requestFeed==='loading'?t('Checking requests…','កំពុងពិនិត្យសំណើ…','요청 확인 중…'):requestFeed==='error'?t('Requests are unavailable. You can still add someone by email.','មិនអាចទាញសំណើបានទេ។ អ្នកអាចបន្ថែមសមាជិកតាមអ៊ីមែល។','요청을 불러올 수 없습니다. 이메일로 팀원을 추가할 수 있습니다.'):t('No pending requests','គ្មានសំណើកំពុងរង់ចាំ','대기 중인 요청이 없습니다')
- box.innerHTML=`<section><h3>${requestTitle()} ${bubble(pending.length)}</h3>
- ${pending.length?pending.map(requestRow).join(''):`<p class="team-empty" role="status">${status}</p>`}</section>
- <section><h3>${t('Approved members','សមាជិកបានអនុម័ត','승인된 팀원')} <span class="member-total">${members.length}</span></h3>
+ const status=requestFeed==='loading'?t('Checking requests…','កំពុងពិនិត្យសំណើ…','요청 확인 중…'):requestFeed==='error'?t('Requests are unavailable. You can still add someone by email.','មិនអាចទាញសំណើបានទេ។ អ្នកអាចបន្ថែមសមាជិកតាមអ៊ីមែល។','요청을 불러올 수 없습니다. 이메일로 팀원을 추가할 수 있습니다.'):''
+ const count=pending.length?bubble(pending.length):status?'':'<span class="member-total">0</span>'
+ box.innerHTML=`<section><h3>${shortcutIcon('pending')}${requestTitle()}${count}</h3>
+ ${status?`<p class="team-empty" role="status">${status}</p>`:''}${pending.map(requestRow).join('')}</section>
+ <section><h3>${shortcutIcon('fixed')}${t('Approved members','សមាជិកបានអនុម័ត','승인된 팀원')}<span class="member-total">${members.length}</span></h3>
  ${members.length?`<div class="panel team-members">${members.map(approvedRow).join('')}</div>`:`<p class="team-empty">${t('No approved members yet','មិនទាន់មានសមាជិកបានអនុម័តទេ','아직 승인된 팀원이 없습니다')}</p>`}</section>`
  for(const row of box.querySelectorAll('[data-key]')){
   const choice=selectedRoles.get(row.dataset.key)
@@ -1301,25 +1352,24 @@ function updateTeamLists(){
 }
 function accessPage(message=''){
  if(!isAdmin())return
- const f=show(teamTitle(),`<details class="team-manual"><summary>${icon('plus')}${t('Add by email','បន្ថែមតាមអ៊ីមែល','이메일로 추가')}${icon('down')}</summary>
+ show(teamTitle(),`<details class="team-manual"><summary>${shortcutIcon('invite')}${t('Add by email','បន្ថែមតាមអ៊ីមែល','이메일로 추가')}${icon('down')}</summary>
  <div class="stack">
  ${field(t('Google email','អ៊ីមែល Google','Google 계정 이메일'),input('email','','required type="email" maxlength="150" autocapitalize="none" autocomplete="off" placeholder="name@example.com"'))}
  <div class="grid2">${field(t('Role','តួនាទី','역할'),select('role',values(['staff','manager']),'staff'))}
  <button type="submit" class="btn primary">${t('Save access','រក្សាទុកសិទ្ធិ','권한 저장')}</button></div></div></details>
  <div class="team-notice" role="status">${esc(message)}</div>
- <div id="teamLists"></div>
- <p class="team-help">${t('Managers can add and update printers and export reports. Staff can report issues, add notes and attach photos.','ប្រធានអាចបន្ថែម និងកែព័ត៌មានម៉ាស៊ីនព្រីន និងនាំចេញរបាយការណ៍។ បុគ្គលិកអាចរាយការណ៍បញ្ហា បន្ថែមកំណត់ត្រា និងភ្ជាប់រូបថត។','매니저는 프린터를 추가하거나 수정하고 보고서를 내보낼 수 있습니다. 직원은 문제를 신고하고 메모와 사진을 추가할 수 있습니다.')}</p>`,null,async d=>{
+ <div id="teamLists"></div>`,null,async d=>{
   const email=d.email.toLowerCase().trim()
   if(!validEmail(email)||email===session.email.toLowerCase())return fail(t('Enter another valid Google email.','សូមបញ្ចូលអ៊ីមែល Google ផ្សេងទៀត។','다른 Google 계정의 올바른 이메일 주소를 입력하세요.'))
   await writeAccess(keyOf(email),d.role)
- })
+ },'user')
  updateTeamLists()
 }
 function memberPage(key){
  if(!isAdmin()||!teamRole(access[key]))return
  show(t('Edit access','កែសិទ្ធិ','접근 권한 수정'),`${identity(key,requests[key])}
  ${field(t('Role','តួនាទី','역할'),select('role',values(['staff','manager']),access[key]))}
- ${btn('remove:'+key,t('Remove access','ដកសិទ្ធិ','접근 권한 해제'),'x','btn danger')}`,saveText(),d=>writeAccess(key,d.role))
+ ${btn('remove:'+key,t('Remove access','ដកសិទ្ធិ','접근 권한 해제'),'x','btn danger')}`,saveText(),d=>writeAccess(key,d.role),'edit')
 }
 async function writeAccess(key,value,decision='manual'){
  if(!isAdmin()||!emailKey(key)||key===keyOf(session.email)||!(value===null||teamRole(value)))return
@@ -1890,9 +1940,9 @@ function makeWorkbook(r,pics,inCell){
  return zipReport(files)
 }
 
-function show(title,html,save,handler){
+function show(title,html,save,handler,art=''){
  if(!allowed())return
- modal.innerHTML=`<div class="between bar"><h2 id="dialogTitle">${esc(title)}</h2>${tool('close','x',t('Close','បិទ','닫기'))}</div><form><div class="stack pad">${html}<div class="error" role="alert" hidden></div></div>
+ modal.innerHTML=`<div class="between bar"><h2 id="dialogTitle"${art?' class="field-title"':''}>${art?shortcutIcon(art):''}${esc(title)}</h2>${tool('close','x',t('Close','បិទ','닫기'))}</div><form><div class="stack pad">${html}<div class="error" role="alert" hidden></div></div>
  ${save?`<div class="between foot">${btn('close',t('Cancel','បោះបង់','취소'))}<button type="submit" class="btn primary">${save}</button></div>`:''}</form>`
  fillModels(modal)
  const f=modal.querySelector('form')
@@ -2019,18 +2069,34 @@ function newReport(id){
  if(p)keys=keys.filter(k=>k==='back'?p.repair:k==='send'?!p.repair:k==='fixed'?p.state==='problem':true)
  show(t('New report','របាយការណ៍ថ្មី','새 보고서'),(p?`<strong>${esc(full(p))}</strong>`:'')+'<div class="panel">'+keys.map(k=>menuRow((k==='check'?'check:':'record:'+k+':')+(id||''),eventArt(k),L(k))).join('')+'</div>')
 }
+function fieldTitle(art,label){
+ return `<span class="field-title">${shortcutIcon(art)}${esc(label)}</span>`
+}
+function supplyColors(p){
+ const colors=palette[p.pal],current=colors.includes(p.low[0])?p.low[0]:colors[0]
+ return `<fieldset class="supply-colors">
+ <legend>${t('Color','ពណ៌','색상')} <span id="colorName">${L(current)}</span></legend>
+ <div>${colors.map(c=>`<label title="${esc(L(c))}">
+  <input type="radio" name="color" value="${c}" aria-label="${c} · ${esc(L(c))}" ${c===current?'checked':''}>
+  <span style="--ink-color:${inks[c]}">${c}</span></label>`).join('')}</div></fieldset>`
+}
 function addRecord(kind,id){
  if(!canManage()&&!['issue','note'].includes(kind))return
  const buy=kind==='buy',use=kind==='use',supply=buy||use,send=kind==='send',back=kind==='back',fixed=kind==='fixed'
  const items=list().filter(p=>back?p.repair:send?!p.repair:fixed?p.state==='problem':true)
  if(!items.length)return show(L(kind),noData())
- const f=show(L(kind),field(L('printers'),select('pid',items.map(p=>[p.id,full(p)]),id))+
+ const choices=items.map(p=>[p.id,full(p)])
+ const dateLabel=send?t('Date sent','ថ្ងៃបញ្ជូន','수리 의뢰일'):back?t('Date returned','ថ្ងៃទទួលវិញ','복귀일'):t('Date','កាលបរិច្ឆេទ','날짜')
+ const when=field(supply?fieldTitle('calendar',dateLabel):dateLabel,input('date',date(),`type="date" required max="${date()}"`))
+ const item=supply?field(fieldTitle('supplies',t('Supply','សម្ភារៈ','소모품')),select('item',values(['ink','toner','chip','box','boxChip','other']))):''
+ const shop=send||buy?field(send?t('Repair shop','ហាងជួសជុល','수리 업체'):t('Supplier','ហាងលក់','공급 업체'),input('shop','',send?'required maxlength="90"':'maxlength="90"')):''
+ const cost=buy||back||fixed?field(buy?t('Total cost (USD)','តម្លៃសរុប (USD)','총비용 (USD)'):t('Repair cost (USD)','ថ្លៃជួសជុល (USD)','수리비 (USD)'),input('cost','','type="number" inputmode="decimal" min="0" max="9999999" step="0.01" placeholder="0.00" '+(buy?'required':''))):''
+ const noteLabel=kind==='issue'?t('What went wrong?','តើមានបញ្ហាអ្វី?','어떤 문제가 발생했나요?'):back||fixed?t('Work completed','ការងារដែលបានធ្វើ','완료한 작업'):t('Notes','កំណត់ត្រា','메모')
+ const f=show(L(kind),(supply?printerPicker(choices,id):field(L('printers'),select('pid',choices,id)))+
  `<div class="note" id="context" hidden></div>`+
- field(send?t('Date sent','ថ្ងៃបញ្ជូន','수리 의뢰일'):back?t('Date returned','ថ្ងៃទទួលវិញ','복귀일'):t('Date','កាលបរិច្ឆេទ','날짜'),input('date',date(),`type="date" required max="${date()}"`))+
- (supply?field(t('Supply','សម្ភារៈ','소모품'),select('item',values(['ink','toner','chip','box','boxChip','other'])))+'<div class="stack" id="supply"></div>':'')+
- (send||buy?field(send?t('Repair shop','ហាងជួសជុល','수리 업체'):t('Supplier','ហាងលក់','공급 업체'),input('shop','',send?'required maxlength="90"':'maxlength="90"')):'')+
- (buy||back||fixed?field(buy?t('Total cost (USD)','តម្លៃសរុប (USD)','총비용 (USD)'):t('Repair cost (USD)','ថ្លៃជួសជុល (USD)','수리비 (USD)'),input('cost','','type="number" min="0" max="9999999" step="0.01" placeholder="0.00" '+(buy?'required':''))):'')+
- field(kind==='issue'?t('What went wrong?','តើមានបញ្ហាអ្វី?','어떤 문제가 발생했나요?'):back||fixed?t('Work completed','ការងារដែលបានធ្វើ','완료한 작업'):t('Notes','កំណត់ត្រា','메모'),`<textarea name="note" maxlength="700" ${supply?'':'required'}></textarea>`)+photoPicker(),saveText(),async data=>{
+ (supply?`<div class="grid2 supply-date">${when}${item}</div><div class="stack" id="supply"></div>`:when)+
+ (buy?pair(shop,cost):shop+cost)+
+ field(supply?fieldTitle('note',noteLabel):noteLabel,`<textarea name="note" maxlength="700" ${supply?'rows="2"':'required'}></textarea>`)+photoPicker(),saveText(),async data=>{
    const p=byId(data.pid)
    data.note=data.note.trim()
    if(!supply&&!data.note)return fail(t('Enter a description.','សូមបញ្ចូលព័ត៌មាន។','설명을 입력하세요.'))
@@ -2043,22 +2109,37 @@ function addRecord(kind,id){
    if(data.cost)data.cost=+data.cost
    if(data.qty)data.qty=+data.qty
    await writeLog(kind,data,{},photos)
- })
+ },supply?kind:'')
+ if(supply)f.classList.add('supply-form')
  const photos=attachPhotos(f)
  const el=n=>f.elements.namedItem(n)
  function setSupply(){
   const p=byId(el('pid').value),item=el('item').value,liquid=['ink','toner'].includes(item)
   const units=item==='ink'?['bottle','ml','cartridge']:item==='toner'?['cartridge','piece']:['piece','set']
-  $('#supply').innerHTML=(liquid?field(t('Color','ពណ៌','색상'),select('color',values(palette[p.pal]),p.low[0])):'')+pair(field(t('Quantity','ចំនួន','수량'),input('qty',1,'type="number" min="0.01" step="0.01" max="1000000" required')),field(t('Unit','ឯកតា','단위'),select('unit',values(units))))+(use&&liquid?field(t('New level (%) · optional','កម្រិតថ្មី (%) · ស្រេចចិត្ត','변경 후 잔량 (%) · 선택 사항'),input('level','','type="number" min="0" max="100"')):'')
+  const quantity=field(t('Quantity','ចំនួន','수량'),input('qty',1,'type="number" inputmode="decimal" min="0.01" step="0.01" max="1000000" required'))
+  const unit=field(t('Unit','ឯកតា','단위'),select('unit',values(units)))
+  const level=use&&liquid?`<label class="supply-level">${fieldTitle('use',t('New level (%) · optional','កម្រិតថ្មី (%) · ស្រេចចិត្ត','변경 후 잔량 (%) · 선택 사항'))}
+   ${input('level','','type="number" inputmode="numeric" min="0" max="100" placeholder="—"')}</label>`:''
+  f.classList.toggle('wide-supply',item==='box'||item==='boxChip')
+  $('#supply').innerHTML=(liquid?supplyColors(p):'')+pair(quantity,unit)+level
  }
  function change(){
   const p=byId(el('pid').value),e=p.repair||p.last
   $('#context').hidden=!e||!['problem','repair'].includes(p.state)||supply
   $('#context').textContent=e?[e.shop,e.note].filter(Boolean).join(' · '):''
   if(repairKinds.includes(kind))el('date').min=p.latest
-  if(supply){el('item').value=usesToner(p)?'toner':'ink';setSupply()}
+  if(supply){
+   showPrinter(f,p)
+   el('item').value=usesToner(p)?'toner':'ink'
+   setSupply()
+  }
  }
- el('pid').onchange=change;if(supply)el('item').onchange=setSupply;change()
+ el('pid').onchange=change
+ if(supply){
+  el('item').onchange=setSupply
+  $('#supply').onchange=e=>{if(e.target.name==='color')$('#colorName').textContent=L(e.target.value)}
+ }
+ change()
 }
 
 
@@ -2078,25 +2159,28 @@ function levelFields(p){
  <small>${t('Leave unknown levels blank. Low alert at 15%.','ទុកចន្លោះបើមិនដឹង។ ជូនដំណឹងពេលនៅសល់ 15%។','잔량을 모르면 비워 두세요. 15% 이하면 알림이 표시됩니다.')}</small>
  <div class="level-fields ${colors.length===6?'grid3':'grid2'}">${colors.map(level).join('')}</div></div>`
 }
+function printerPicker(items,id){
+ return `<div class="status-printer"><div class="selected-printer" aria-hidden="true"></div>
+  ${select('pid',items,id,'aria-label="'+L('printers')+'"')}</div>`
+}
+function showPrinter(f,p){
+ f.querySelector('.selected-printer').innerHTML=photo(p)+printerCopy(p)+icon('down')
+}
 function checkStatus(id){
  if(!canManage())return
- const picker=`<div class="status-printer"><div class="selected-printer" aria-hidden="true"></div>
-  ${select('pid',printerList(),id,'aria-label="'+L('printers')+'"')}</div>`
+ const picker=printerPicker(printerList(),id)
  const f=show(L('check'),picker+'<div class="stack" id="checking"></div>'+photoPicker(),saveText(),async d=>{
   const p=byId(d.pid)
   if(d.status==='problem'&&!d.note.trim())return fail(t('Describe the issue.','សូមបញ្ជាក់បញ្ហា។','문제를 설명해 주세요.'))
   if(p.repair)return fail(t('Mark the printer returned first.','សូមកត់ត្រាទទួលម៉ាស៊ីនវិញជាមុន។','먼저 프린터를 수리 후 복귀 상태로 변경하세요.'))
   const levels=Object.fromEntries(palette[p.pal].filter(k=>d[k]!=='').map(k=>[k,Number(d[k])]))
   await writeLog('check',{pid:d.pid,status:d.status,date:date(),note:d.note.trim(),levels},{},photos)
- })
+ },'check')
  f.classList.add('status-form')
- const title=$('#dialogTitle')
- title.classList.add('field-title')
- title.insertAdjacentHTML('afterbegin',shortcutIcon('check'))
  const photos=attachPhotos(f)
  function sync(){
   const p=byId(f.elements.pid.value)
-  f.querySelector('.selected-printer').innerHTML=photo(p)+printerCopy(p)+icon('down')
+  showPrinter(f,p)
   f.querySelector('.attach').hidden=!!p.repair
   f.querySelector('[type=submit]').hidden=!!p.repair
   $('#checking').innerHTML=p.repair?artButton('record:back:'+p.id,'back',L('back')):
@@ -2247,14 +2331,14 @@ function edit(id,onlyPhoto=false){
 }
 
 function manage(){
+ const row=(action,art,label,badge='')=>menuRow(action,art,label,'',badge+icon('next'),'listrow manage-row')
+ const recoveryCount=events(true).length
  return heading(L('manage'))+`<div class="stack"><div class="panel">
- ${canManage()?menuRow('addPrinter','add-printer',addPrinterText(),t('Add a printer for your team','បន្ថែមម៉ាស៊ីនព្រីនសម្រាប់ក្រុម','팀에서 사용할 프린터 등록')):''}
- ${menuRow('nav:printers','printers',L('printers'),canManage()?t('Edit details, photos and status','កែព័ត៌មាន រូបថត និងស្ថានភាព','상세 정보, 사진 및 상태 수정'):'')}
- ${menuRow('nav:reports','reports',L('reports'),t('History, Excel, CSV and print','ប្រវត្តិ Excel, CSV និងបោះពុម្ព','기록 조회, Excel·CSV 내보내기 및 인쇄'))}
- ${menuRow('nav:supplies','supplies',L('supplies'),t('Ink, toner, chips and maintenance boxes','ទឹកថ្នាំ ឈីប និងប្រអប់ទឹកថ្នាំសំណល់','잉크, 토너, 칩 및 유지보수 박스'))}
- ${menuRow('nav:repairs','repairs',L('repairs'),t('Issues, repair shops and costs','បញ្ហា ហាងជួសជុល និងតម្លៃ','문제, 수리 업체 및 비용'))}</div>
- ${isAdmin()?`<div class="panel">${teamButton(menuRow)}
- ${menuRow('recovery','recovery',t('Recovery','ស្ដារទិន្នន័យ','휴지통'),events(true).length+' · '+L('reports'))}</div>`:''}</div>`
+ ${canManage()?row('addPrinter','add-printer',addPrinterText()):''}
+ ${['printers','reports','supplies','repairs'].map(k=>row('nav:'+k,k,L(k))).join('')}</div>
+ ${isAdmin()?`<div class="panel">
+ ${row('access','user',teamTitle(),bubble(requestCount()))}
+ ${row('recovery','recovery',t('Recovery','ស្ដារទិន្នន័យ','휴지통'),`<span class="member-total" aria-label="${recordCount(recoveryCount)}">${recoveryCount}</span>`)}</div>`:''}</div>`
 }
 function menuRow(action,art,label,description='',trailing='',cls='listrow'){
  const text=`<span class="grow"><strong>${esc(label)}</strong>${description?`<small>${esc(description)}</small>`:''}</span>`
