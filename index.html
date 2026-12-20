@@ -686,7 +686,7 @@ html[lang=km] .printer-heading .link{font-size:13px}
 #app.app{padding-bottom:calc(82px + max(10px,env(safe-area-inset-bottom)))}
 #app.app:has(>nav[hidden]){padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 .bottom-nav{transition:opacity .2s,transform .24s ease-out}
-.bottom-nav.nav-away:not(:has(:focus-visible)){
+.bottom-nav.nav-away:not(:active):not(:has(:focus-visible)){
  transform:translate(-50%,calc(100% + 24px + env(safe-area-inset-bottom)));opacity:0;pointer-events:none
 }
 .bottom-tab:focus-visible{outline-offset:-2px}
@@ -2490,14 +2490,16 @@ function makeBottomNav(){
  const visibleText=()=>t('Show bottom navigation','បង្ហាញរបារម៉ឺនុយខាងក្រោម','하단 메뉴 표시')
  const key=()=>'navigation:'+session.uid
  const choices=()=>['home','printers','report','manage','account','reports','supplies','repairs'].filter(k=>k!=='manage'||canManage())
- const defaults=()=>({style:'classic',visible:true,labels:true,auto:false,tabs:['home','printers','report',canManage()?'manage':'reports','account']})
+ const switches=['visible','labels','auto','idle']
+ const defaults=()=>({style:'classic',visible:true,labels:true,auto:false,idle:false,tabs:['home','printers','report',canManage()?'manage':'reports','account']})
  function read(){
   const prefs=defaults()
   let saved
   try{saved=JSON.parse(store(key()))}catch{}
   if(!saved)return prefs
   if(saved.style==='modern')prefs.style='modern'
-  for(const k of ['visible','labels','auto'])if(typeof saved[k]==='boolean')prefs[k]=saved[k]
+  for(const k of switches)if(typeof saved[k]==='boolean')prefs[k]=saved[k]
+  if(prefs.auto)prefs.idle=false
   const {tabs}=saved
   if(!Array.isArray(tabs)||tabs.length!==5||new Set(tabs).size!==5)return prefs
   const available=choices()
@@ -2536,17 +2538,28 @@ function makeBottomNav(){
   const bar=$('nav')
   lastY=window.scrollY
   bar.hidden=!p.visible
-  bar.className='bottom-nav'+style(p)+(p.visible&&p.auto?' nav-auto':'')
+  const motion=p.auto?' nav-auto':p.idle?' nav-idle':''
+  bar.className='bottom-nav'+style(p)+(p.visible?motion:'')
   bar.setAttribute('aria-label',t('Navigation','ម៉ឺនុយ','탐색 메뉴'))
   bar.innerHTML=p.visible?tabs(p):''
  }
- function scroll(){
-  const bar=$('nav')
-  if(window.scrollY===lastY||!bar.classList.contains('nav-auto')||modal.open||$('#viewer').open||!allowed())return
-  lastY=window.scrollY
+ // Both modes use the same timer. They differ in which state hides the bar.
+ function setMotion(bar,hideAfter){
+  if(modal.open||$('#viewer').open||!allowed())return
   clearTimeout(timer)
-  bar.classList.add('nav-away')
-  timer=setTimeout(()=>bar.classList.remove('nav-away'),2000)
+  bar.classList.toggle('nav-away',!hideAfter)
+  timer=setTimeout(()=>bar.classList.toggle('nav-away',hideAfter),2000)
+ }
+ function scroll(){
+  if(window.scrollY===lastY)return
+  lastY=window.scrollY
+  const bar=$('nav')
+  if(bar.classList.contains('nav-idle'))setMotion(bar,true)
+  else if(bar.classList.contains('nav-auto'))setMotion(bar,false)
+ }
+ function tap(target){
+  const bar=$('nav.nav-idle')
+  if(bar&&!target.closest('dialog,nav,button,a,input,select,textarea,label,summary'))setMotion(bar,true)
  }
  function accountRow(){
   return `<div class="panel nav-quick">
@@ -2600,7 +2613,8 @@ function makeBottomNav(){
    <div class="nav-toggles">
     ${toggle('visible',visibleText())}
     ${toggle('labels',t('Show text labels','បង្ហាញឈ្មោះ','이름 표시'))}
-    ${toggle('auto',t('Auto-hide on scroll','លាក់ពេលរំកិល','스크롤할 때 숨기기'),t('Returns 2 seconds after you stop.','បង្ហាញវិញ ២ វិនាទីក្រោយឈប់រំកិល។','스크롤을 멈추면 2초 후 다시 표시됩니다.'))}
+    ${toggle('auto',t('Hide while scrolling','លាក់ពេលរំកិល','스크롤할 때 숨기기'),t('Returns 2 seconds after you stop.','បង្ហាញវិញ ២ វិនាទីក្រោយឈប់រំកិល។','스크롤을 멈추면 2초 후 다시 표시됩니다.'))}
+    ${toggle('idle',t('Hide after scrolling','លាក់ក្រោយឈប់រំកិល','스크롤을 멈추면 숨기기'),t('Hides after 2 seconds. Scroll or tap a blank area to bring it back.','លាក់ក្រោយ ២ វិនាទី។ រំកិល ឬចុចកន្លែងទំនេរដើម្បីបង្ហាញវិញ។','2초 후 숨겨집니다. 스크롤하거나 빈 곳을 누르면 다시 표시됩니다.'))}
    </div>
    <button type="button" class="btn nav-edit">${shortcutIcon('edit')}${editText}${icon('next')}</button>
   </div>
@@ -2631,7 +2645,7 @@ function makeBottomNav(){
   }
   function sync(){
    f.elements.namedItem('navStyle').value=draft.style
-   for(const k of ['visible','labels','auto'])f.elements.namedItem(k).checked=draft[k]
+   for(const k of switches)f.elements.namedItem(k).checked=draft[k]
    preview()
    if(!editor.hidden)slots()
   }
@@ -2652,7 +2666,14 @@ function makeBottomNav(){
     slots()
     f.elements.namedItem(el.name).focus({preventScroll:true})
    }else if(el.name==='navStyle')draft.style=el.value
-   else if(['visible','labels','auto'].includes(el.name))draft[el.name]=el.checked
+   else if(switches.includes(el.name)){
+    draft[el.name]=el.checked
+    if(el.checked&&(el.name==='idle'||el.name==='auto')){
+     const other=el.name==='idle'?'auto':'idle'
+     draft[other]=false
+     f.elements.namedItem(other).checked=false
+    }
+   }
    preview()
   }
   editor.onclick=e=>{
@@ -2668,7 +2689,7 @@ function makeBottomNav(){
   }
   sync()
  }
- return {accountRow,quick,open,renderBar,resetBar,scroll}
+ return {accountRow,quick,open,renderBar,resetBar,scroll,tap}
 }
 
 function account(){
@@ -3004,7 +3025,8 @@ function makeHomeCards(){
 document.addEventListener('click',e=>{
  if(homeCards.click(e))return
  const a=e.target.closest('[data-act]')?.dataset.act
- if(a&&(!busy||a==='logout'))act(a).catch(e=>fail(errorText(e)))
+ if(!a)return bottomNav.tap(e.target)
+ if(!busy||a==='logout')act(a).catch(e=>fail(errorText(e)))
 })
 page.onchange=e=>{
  const {name,value}=e.target
