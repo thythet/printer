@@ -548,6 +548,19 @@ html[data-theme-mode=dark] .change-photo span{background:var(--surface)}
 :is(.account-row,.manage-row)+:is(.account-row,.manage-row):before{content:'';position:absolute;top:0;left:calc(var(--inset) + 29px + var(--row-gap));right:var(--inset);height:1px;background:var(--outline)}
 :is(.account-row,.manage-row):focus-visible{outline-offset:-4px;border-radius:12px}
 .account-signout{min-height:48px;font-size:16px;border-radius:17px}
+#signOutDialog{
+ width:min(340px,calc(100% - 32px));margin:auto;padding:24px 20px 20px;
+ border-radius:24px;text-align:center;box-shadow:0 18px 56px #00172155
+}
+#signOutDialog::backdrop{background:rgba(0,23,33,.56);backdrop-filter:blur(5px)}
+.signout-symbol{
+ display:block;margin:0 auto 14px;padding:13px;width:58px;height:58px;border-radius:50%;
+ color:#d92845;background:color-mix(in srgb,currentColor 10%,var(--surface))
+}
+html[data-theme-mode=dark] .signout-symbol{color:#ff8092}
+#signOutTitle{font-size:21px}
+#signOutNote{font-size:15px;color:var(--secondary);margin:6px 0 22px;text-wrap:balance;line-height:1.5}
+#signOutDialog .btn{min-height:46px;font-size:16px}
 @media(max-width:355px){
  .account-profile{gap:12px;padding:16px 14px}
  .account-profile .ps-profile-avatar{flex-basis:50px;height:50px;font-size:19px}
@@ -1096,6 +1109,18 @@ html[data-theme-mode=dark] .nav-switch:checked:before{background:#123143}
 <section id="printout"></section>
 <dialog aria-labelledby="dialogTitle" id="dialog"></dialog>
 <dialog id="viewer"></dialog>
+<dialog id="signOutDialog" role="alertdialog" aria-labelledby="signOutTitle" aria-describedby="signOutNote">
+ <svg class="signout-symbol" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+  <rect x="3" y="3" width="15" height="26" rx="4" opacity=".18"/>
+  <path d="M15 4H7a3 3 0 0 0-3 3v18a3 3 0 0 0 3 3h8M12 16h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+ </svg>
+ <h2 id="signOutTitle"></h2>
+ <p id="signOutNote"></p>
+ <div class="grid2">
+  <button type="button" id="signOutNo" class="btn" autofocus></button>
+  <button type="button" id="signOutYes" class="btn red-action"></button>
+ </div>
+</dialog>
 <div id="toast" role="status"></div>
 <script>
 'use strict'
@@ -1315,6 +1340,7 @@ function disconnect(){
  generation++
  const stop=unsubs.splice(0);for(const fn of stop)fn()
  clearTimeout(restoreTimer);clearTimeout(toastTimer)
+ $('#signOutDialog').close()
  $('#viewer').close();$('#viewer').replaceChildren();modal.close();modal.replaceChildren()
  $('#toast').textContent='';$('#printout').replaceChildren()
  requests={};sending=false;requestFeed='loading'
@@ -1356,6 +1382,23 @@ async function googleSignIn(){
   const result=await F.signInWithPopup(auth,provider)
   if(gen===generation&&phase==='popup')connect(result.user)
  }catch(e){if(gen===generation)signedOut(()=>errorText(e))}
+}
+function confirmSignOut(){
+ const dialog=$('#signOutDialog')
+ if(!session||dialog.open)return
+ const gen=generation,uid=session.uid
+ $('#signOutTitle').textContent=t('Sign out?','ចាកចេញពីគណនី?','로그아웃할까요?')
+ $('#signOutNote').textContent=t('You’ll return to the sign-in screen.','អ្នកនឹងត្រឡប់ទៅទំព័រចូលគណនីវិញ។','로그인 화면으로 돌아갑니다.')
+ const no=$('#signOutNo'),yes=$('#signOutYes')
+ no.textContent=t('No','ទេ','아니요')
+ yes.textContent=t('Yes','បាទ/ចាស','예')
+ no.onclick=()=>dialog.close()
+ yes.onclick=()=>{
+  if(!dialog.open)return
+  dialog.close()
+  if(gen===generation&&session?.uid===uid&&(!auth.currentUser||auth.currentUser.uid===uid))logout()
+ }
+ dialog.showModal()
 }
 async function logout(){
  if(!F)return
@@ -2935,7 +2978,7 @@ async function act(action){
   }break
  case 'google':await googleSignIn();break
  case 'retry':await startAuth();break
- case 'logout':await logout();break
+ case 'logout':confirmSignOut();break
  case 'request':await sendRequest();break
  case 'approve':await approveRequest(x);break
  case 'reject':rejectRequest(x);break
