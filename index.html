@@ -166,7 +166,7 @@ html[data-theme-mode=dark] .shortcut-icon{color:#66e1e1}
 .smallcard small{font-size:12px}
 .smallcard img,.photo{display:block;object-fit:contain;background:#fff;border-radius:10px}
 .smallcard img{height:50px;width:100%;padding:6px;margin-bottom:5px}
-.smallcard:before,.badge:before{content:'';height:8px;width:8px;background:var(--tone);border-radius:50%;flex:none}
+.smallcard:before{content:'';height:8px;width:8px;background:var(--tone);border-radius:50%;flex:none}
 .smallcard:before{position:absolute;top:7px;right:7px;width:10px;height:10px;border:2px solid var(--surface)}
 .row,.between,.btn,.link,.badge,.listrow,.line,.choice,.navline{display:flex;align-items:center;gap:10px}
 .row{flex-wrap:wrap}
@@ -200,6 +200,31 @@ h1,h2,h3,strong,.pro-action b,.title{font-weight:800;line-height:1.4;overflow-wr
 .unknown{--tone:#829199}
 .info{--tone:var(--accent)}
 .badge{background:color-mix(in srgb,var(--tone) 11%,var(--surface));font-size:13px;border-radius:14px;padding:5px 8px;gap:5px;white-space:nowrap;line-height:1.3;color:var(--ink)}
+.badge .icon{width:15px;height:15px;stroke-width:2.3;color:var(--tone)}
+html[data-theme-mode=dark] .badge .icon{color:color-mix(in srgb,var(--tone) 72%,white)}
+.btn .shortcut-icon{width:20px;height:20px}
+.printer-list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.printer-list .listrow{
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;
+ border:1px solid var(--outline);border-radius:18px;background:var(--surface);color:var(--ink);
+ padding:12px 13px;min-height:78px
+}
+.printer-list .listrow:hover{background:var(--ps-control)}
+.printer-list .photo{width:66px;height:52px}
+.printer-list small{margin-top:3px;font-size:13px}
+.printer-list .badge{font-size:12px;padding:6px 9px;gap:4px}
+@media(max-width:375px){
+ .printer-list .listrow{gap:8px;padding:11px 10px;min-height:72px}
+ .printer-list .photo:not(.big-photo){width:54px;height:46px}
+ .printer-list .badge{padding:5px 7px}
+ .printer-list .grow strong{font-size:15px}
+}
+@media(max-width:344px){
+ .printer-list .listrow{grid-template-columns:60px minmax(0,1fr);row-gap:6px}
+ .printer-list .photo:not(.big-photo){grid-row:1/3;width:60px}
+ .printer-list .badge{grid-column:2;justify-self:start;padding:3px 7px}
+ .printer-list small{margin-top:0}
+}
 .photo{width:69px;height:54px;padding:3px}
 .big-photo{width:100%;height:136px;padding:8px;margin:auto}
 .note{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);background:var(--ps-tint);border-radius:13px;padding:12px 14px;font-size:15px}
@@ -248,6 +273,45 @@ html[data-theme-mode=dark] .error{color:#ff9ca7}
 .file input{position:absolute;inset:0;cursor:pointer;opacity:0}
 .attach{display:grid;gap:10px;scroll-margin-bottom:85px}
 .attach .file{min-height:46px;background:var(--ps-tint);color:var(--accent);border:1px dashed color-mix(in srgb,var(--accent) 45%,transparent);padding:8px 12px}
+.attach .file .shortcut-icon{width:22px;height:22px}
+#dialogTitle.field-title .shortcut-icon{width:26px;height:26px}
+.status-form .stack{gap:13px}
+.status-printer{position:relative}
+.selected-printer{display:flex;align-items:center;gap:11px;padding:9px 12px;border:1px solid var(--outline);border-radius:15px;background:var(--ps-surface-soft)}
+.selected-printer .photo{width:56px;height:44px;flex:none}
+.selected-printer small{display:block;font-size:13px;margin-top:2px}
+.selected-printer .icon{color:var(--secondary);width:18px;height:18px}
+.status-printer select,.status-options input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.status-printer:focus-within .selected-printer,.status-options input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.status-options{padding:0;border:none;margin:0;min-width:0}
+.status-options legend{font-size:14px;font-weight:700;padding:0;margin-bottom:6px}
+.status-options label{position:relative;align-content:stretch}
+.status-options span{display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 5px;min-height:44px;border-radius:12px;border:1px solid var(--outline);color:var(--secondary);text-align:center}
+.status-options .icon{height:19px;width:19px}
+.status-options input:checked+span{color:color-mix(in srgb,var(--tone) 60%,var(--ink));border-color:var(--tone);background:color-mix(in srgb,var(--tone) 10%,var(--surface));box-shadow:inset 0 0 0 .5px var(--tone)}
+.level-section{padding:13px;border-radius:16px;background:var(--ps-surface-soft);border:1px solid var(--outline)}
+.level-section small{display:block;font-size:13px;line-height:1.5;margin:3px 0 11px;text-wrap:pretty}
+html[lang=ko] .level-section small{word-break:keep-all}
+html[data-theme-mode=dark] .level-fields span:before{box-shadow:0 0 0 1px #ffffff65}
+.level-fields{gap:8px}
+.level-fields label{display:flex;align-items:center;gap:0;background:var(--surface);border:1px solid var(--outline);border-radius:11px;padding-left:9px;cursor:text}
+.level-fields label:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--ps-tint)}
+.level-fields span{display:flex;align-items:center;gap:5px;font-size:13px}
+.level-fields span:before{content:'';background:var(--ink-color);width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1px var(--outline)}
+.level-fields input{min-width:0;border:none;box-shadow:none;background:transparent;min-height:42px;text-align:right;padding:6px 9px 6px 2px;font-variant-numeric:tabular-nums;appearance:textfield}
+.level-fields input::-webkit-inner-spin-button,.level-fields input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.status-form textarea{min-height:66px}
+.status-form .field-title{font-size:15px}
+@media(max-width:360px){
+ .status-form .pad{padding:12px}
+ .status-form .stack{gap:11px}
+ .level-section{padding:10px}
+ .level-fields{gap:6px}
+ .level-fields label{padding-left:6px}
+ .level-fields span{gap:4px;font-size:12px}
+ .level-fields input{padding-right:5px}
+ .status-options .grid2{gap:7px}
+}
 .attach .file:focus-within{outline:2px solid var(--ps-primary)}
 .attach .file:has(:disabled){opacity:.6}
 .attach input{height:100%}
@@ -306,30 +370,54 @@ html[data-theme-mode=dark] .change-photo span{background:var(--surface)}
 .activity-log .year-heading {font-size:16px;letter-spacing:.02em;margin:3px 2px}
 .activity {gap:9px;padding:12px;line-height:1.35}
 .activity .photo:not(.big-photo) {flex:none;width:57px;height:46px;background:white;padding:2px;border-radius:8px}
-.activity .tile {height:32px;width:32px;border-radius:11px}
-.activity .tile svg {width:18px;height:18px}
+.activity>.shortcut-icon{height:24px;width:24px}
+.activity .nphotos .shortcut-icon{width:15px;height:15px}
 .activity .right {max-width:29%;font-variant-numeric:tabular-nums}
 .activity time {display:block;line-height:1.4}
 .activity .money {display:block;font-size:14px;margin-bottom:1px}
 .activity small {margin-top:2px}
 .activity .nphotos {display:flex;align-items:center;justify-content:end;gap:4px}
-.tools .link {flex-shrink:0;min-height:42px}
-.tools .exports {gap:8px}
-.tools .exports button {gap:6px;padding-inline:5px}
-.tools .exports .primary {background:#00697a;color:white}
-.tools .exports button:hover {filter:brightness(.94)}
-.tools .exports svg {width:17px;height:17px}
-.period-summary {display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 12px;font-variant-numeric:tabular-nums}
-.period-summary .amount {font-size:20px;grid-area:1/2/3;line-height:1.25}
-.period-summary .summary-filter {grid-column:1/-1;overflow-wrap:anywhere}
+.tools{gap:11px;padding:13px 16px 16px}
+.tools .link{min-height:34px;font-size:14px;padding:0 3px}
+.field-title{display:flex;align-items:center;gap:8px}
+.field-title .shortcut-icon{width:21px;height:21px}
+.filter-field{position:relative;min-width:0}
+.filter-field .shortcut-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:20px;height:20px;pointer-events:none}
+.filter-field select{padding-left:41px}
+.tools .grid2{grid-template-columns:2fr 3fr;gap:9px}
+.tools .exports{gap:8px;border-top:1px solid var(--outline);padding-top:13px;margin-top:2px}
+.tools .exports button{gap:6px;padding-inline:4px;border-radius:12px}
+.tools .exports button:hover{filter:brightness(.94)}
+.tools .exports .shortcut-icon{width:21px;height:21px}
+.period-summary{display:grid;grid-template-columns:auto minmax(0,1fr) fit-content(52%);align-items:center;gap:10px;font-variant-numeric:tabular-nums}
+.period-summary .shortcut-icon{height:30px;width:30px}
+.period-summary strong,.period-summary small{display:block;overflow-wrap:anywhere}
+.period-summary .amount{font-size:21px;line-height:1.35}
+.period-summary .cost{text-align:right}
+.period-summary .summary-filter{grid-column:1/-1;padding-top:9px;border-top:1px solid var(--outline)}
+.report-empty{display:grid;gap:9px;justify-items:center;padding:21px 12px}
+.report-empty .shortcut-icon{width:34px;height:34px}
+@media(max-height:810px){
+ .report-empty{display:flex;align-items:center;justify-content:center;gap:11px;padding:15px 12px;font-size:14px}
+ .report-empty .shortcut-icon{width:26px;height:26px;flex:none}
+}
+@media(max-width:360px){
+ .tools{padding:10px 12px 13px;gap:9px}
+ .tools .exports .shortcut-icon{width:18px;height:18px}
+ .tools .grid2{grid-template-columns:45fr 55fr}
+ .tools select{padding-right:22px;background-position:right 6px center}
+ .filter-field .shortcut-icon{left:9px}
+ .filter-field select{padding-left:35px}
+ .period-summary{gap:7px}
+ .period-summary .amount{font-size:18px}
+ .period-summary .shortcut-icon{width:25px;height:25px}
+}
 .excel-options .listrow {gap:12px}
 .excel-options .listrow small {line-height:1.45;margin-top:3px}
-.excel-options .tile {background:var(--ps-tint);color:var(--accent)}
 @media(max-width:390px){
  .activity {gap:7px;padding:12px 9px}
  .activity .photo:not(.big-photo) {width:46px;height:40px}
- .activity .tile {width:28px;height:30px}
- .activity .tile svg {width:16px;height:16px}
+ .activity>.shortcut-icon{width:22px;height:22px}
  .activity .grow strong {font-size:15px}
  .activity small {font-size:13px}
  .tools .exports {gap:6px}
@@ -339,7 +427,7 @@ html[data-theme-mode=dark] .change-photo span{background:var(--surface)}
  .activity {display:grid;grid-template-columns:42px 26px minmax(0,1fr);gap:5px 7px}
  .activity .photo:not(.big-photo){width:42px}
  .activity .right {grid-column:3;display:flex;align-items:center;flex-wrap:wrap;gap:6px;max-width:none;text-align:left}
- .tools .exports .icon {display:none}
+ .tools .exports button{font-size:13px;padding-inline:2px}
 }
 #printout{display:none}
 @media print{
@@ -691,6 +779,45 @@ html[lang=km] .printer-heading .link{font-size:13px}
    <path fill="url(#shortcut-ink)" d="M7 2.5h17a3 3 0 0 1 3 3v4L13.5 23l-1 6.5H7a3 3 0 0 1-3-3v-21a3 3 0 0 1 3-3Z"/>
    <path stroke="white" stroke-linecap="round" stroke-width="2.3" d="M9.5 9h12m-12 5H17m-7.5 5h4"/>
    <path fill="currentColor" d="m15.3 24.2 9.1-9.1 4 4-9.1 9.1-4.8.9Zm10.4-10.4 1.1-1.1a2.8 2.8 0 0 1 4 4l-1.1 1.1Z"/>
+  </symbol>
+  <symbol id="shortcut-new-report" viewBox="0 0 32 32">
+   <path fill="url(#shortcut-ink)" d="M7 2h11v7a3 3 0 0 0 3 3h7v15a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Z"/>
+   <path fill="currentColor" d="M19.5 2 28 10.5h-7A1.5 1.5 0 0 1 19.5 9Z"/>
+   <path d="M16 14v11m-5.5-5.5h11" fill="none" stroke="white" stroke-width="3.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="shortcut-filter" viewBox="0 0 32 32">
+   <path stroke="url(#shortcut-ink)" stroke-width="3.4" stroke-linecap="round" d="M3 7h26M3 16h26M3 25h26"/>
+   <g fill="currentColor"><circle cx="10" cy="7" r="4"/><circle cx="22" cy="16" r="4"/><circle cx="12" cy="25" r="4"/></g>
+  </symbol>
+  <symbol id="shortcut-calendar" viewBox="0 0 32 32">
+   <path fill="currentColor" d="M2 11V8a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v3Z"/>
+   <path fill="url(#shortcut-ink)" d="M2 13h28v13a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z"/>
+   <path stroke="url(#shortcut-ink)" stroke-width="4" stroke-linecap="round" d="M9 3v4m14-4v4"/>
+   <path stroke="white" stroke-width="3.6" stroke-linecap="round" d="M9 18.5h.1m6.9 0h.1m6.9 0h.1M9 24h.1m6.9 0h.1"/>
+  </symbol>
+  <symbol id="shortcut-sheet" viewBox="0 0 32 32">
+   <path fill="currentColor" d="M2 10V7a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v3Z"/>
+   <path fill="url(#shortcut-ink)" d="M2 12h9v7H2zm11 0h17v7H13zM2 21h9v8H6a4 4 0 0 1-4-4Zm11 0h17v4a4 4 0 0 1-4 4H13Z"/>
+  </symbol>
+  <symbol id="shortcut-download" viewBox="0 0 32 32">
+   <path fill="url(#shortcut-ink)" d="M2 19h5v6h18v-6h5v7a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z"/>
+   <path fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" d="M16 3v16m-7-7 7 7 7-7"/>
+  </symbol>
+  <symbol id="shortcut-gallery" viewBox="0 0 32 32">
+   <rect x="1.5" y="4" width="29" height="24" rx="4" fill="currentColor"/>
+   <circle cx="10" cy="11" r="3" fill="white"/>
+   <path fill="url(#shortcut-ink)" d="m1.5 23 8-7 4.5 4 7.8-9 8.7 10v3a4 4 0 0 1-4 4h-21a4 4 0 0 1-4-4Z"/>
+  </symbol>
+  <symbol id="shortcut-camera" viewBox="0 0 32 32">
+   <path fill="currentColor" d="M2 11V9a2 2 0 0 1 2-2h5l2-4h10l2 4h5a2 2 0 0 1 2 2v2Z"/>
+   <rect x="1" y="9" width="30" height="19" rx="4" fill="url(#shortcut-ink)"/>
+   <circle cx="16" cy="18" r="6" fill="currentColor" stroke="white" stroke-width="2.5"/>
+   <circle cx="26" cy="13" r="1.4" fill="white"/>
+  </symbol>
+  <symbol id="shortcut-empty" viewBox="0 0 32 32">
+   <path fill="url(#shortcut-ink)" d="M5 2h14l5 5v4a10.5 10.5 0 0 0-11 17H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Z"/>
+   <path stroke="white" stroke-width="2" stroke-linecap="round" d="M7 8h10M7 13h6"/>
+   <g stroke="currentColor" fill="none" stroke-width="3.6" stroke-linecap="round"><circle cx="21" cy="20.5" r="6.5"/><path d="m26 25.5 4 4"/></g>
   </symbol>
  </defs>
 </svg>
@@ -1353,7 +1480,7 @@ function list(){
 }
 const byId=id=>list().find(p=>p.id===id)
 const matches=(p,k)=>!k||p.state===k||(k==='problem'&&p.state==='low')
-const badge=p=>`<span class="badge ${p.state}">${p.state==='low'&&usesToner(p)?t('Low toner','ជិតអស់ម្សៅ','토너 부족'):p.state==='problem'?t('Issue open','មានបញ្ហា','미해결 문제'):L(p.state)}</span>`
+const badge=p=>`<span class="badge ${p.state}">${icon(names[p.state].icon)}${p.state==='low'&&usesToner(p)?t('Low toner','ជិតអស់ម្សៅ','토너 부족'):p.state==='problem'?t('Issue open','មានបញ្ហា','미해결 문제'):L(p.state)}</span>`
 const printerLabel=p=>p.name==='Fuji Xerox ApeosPort-V C3376'?'Fuji Xerox C3376':p.name
 const values=(keys)=>keys.map(k=>[k,L(k)])
 function setTheme(k){
@@ -1362,7 +1489,8 @@ function setTheme(k){
  $('meta[name=theme-color]').content=themes[theme][0][0]
 }
 function toast(msg){clearTimeout(toastTimer);$('#toast').textContent=msg;toastTimer=setTimeout(()=>$('#toast').textContent='',3500)}
-const noData=()=>`<div class="panel empty">${t('No records yet','មិនទាន់មានទិន្នន័យ','아직 기록이 없습니다')}</div>`
+const noRecords=()=>t('No records yet','មិនទាន់មានទិន្នន័យ','아직 기록이 없습니다')
+const noData=()=>`<div class="panel empty">${noRecords()}</div>`
 const heading=(s,a='')=>`<div class="between page-head"><h1>${esc(s)}</h1>${a}</div>`
 const area=(s,a='')=>`<div class="between headline"><h2>${s}</h2>${a}</div>`
 const profile=()=>session.displayName||session.email
@@ -1398,7 +1526,7 @@ function shell(){
 }
 const myTitle=()=>t('My printers','ម៉ាស៊ីនរបស់ខ្ញុំ','내 프린터')
 const reorderTitle=()=>t('Reorder home cards','ប្ដូរលំដាប់កាត','홈 카드 순서 변경')
-const shortcutIcon=k=>`<svg class="shortcut-icon" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="#shortcut-${k}"/></svg>`
+const shortcutIcon=k=>`<svg class="shortcut-icon" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="#shortcut-${esc(k)}"/></svg>`
 function home(){
  const ps=list(),items=events().slice(0,4)
  const count=k=>ps.filter(p=>matches(p,k)).length
@@ -1420,8 +1548,11 @@ function home(){
  <div class="home-area-carousel">${ps.map(p=>btn('detail:'+p.id,`<img alt="" src="${esc(p.photo||images[p.img])}"><b>${esc(p.img>=6?p.name:printerLabel(p).split(' ').at(-1))}</b><small>${esc(p.img===3||p.img>=6?variant(p):p.name.split(' ')[0])}</small>`,'','smallcard '+p.state)).join('')}</div>
  ${area(t('Recent activity','សកម្មភាពថ្មីៗ','최근 활동'),btn('nav:reports',t('View all','មើលទាំងអស់','전체 보기'),'','link'))}${rows(items)}`
 }
+const artButton=(action,art,text)=>btn(action,shortcutIcon(art)+esc(text))
+const reportButton=()=>artButton('report','new-report',L('report'))
+const printerCopy=p=>`<span class="grow"><strong>${esc(printerLabel(p))}</strong><small>${esc(variant(p))} · ${esc(connection(p.link))}</small></span>`
 function printerRow(p){
- return btn('detail:'+p.id,photo(p)+`<span class="grow"><strong>${esc(printerLabel(p))}</strong><small>${esc(variant(p))} · ${esc(connection(p.link))}</small></span>${badge(p)}`,'','listrow')
+ return btn('detail:'+p.id,photo(p)+printerCopy(p)+badge(p),'','listrow')
 }
 const addPrinterText=()=>t('Add printer','បន្ថែមម៉ាស៊ីនព្រីន','프린터 추가')
 const addPrinterButton=(compact=false)=>canManage()?btn('addPrinter',addPrinterText(),compact?'':'plus',compact?'pill red-action':'btn red-action'):''
@@ -1432,25 +1563,26 @@ function printers(){
  const pill=k=>btn('filter:'+k,k?L(k):t('All','ទាំងអស់','전체'),'','pill '+(k===filter?'on':''))
  // Keep the action beside the last visible filter when the row wraps.
  const last=keys.pop()
- return heading(L('printers'),btn('report',L('report'),'plus'))+
+ return heading(L('printers'),reportButton())+
  `<div class="stack"><div class="row">${keys.map(pill).join('')}
  <div class="row">${pill(last)}${addPrinterButton(true)}</div></div>
- <div class="panel">${ps.map(printerRow).join('')||noData()}</div></div>`
+ ${ps.length?`<div class="printer-list">${ps.map(printerRow).join('')}</div>`:noData()}</div>`
 }
 function describe(e){
  return [e.item&&[L(e.item),L(e.color),e.qty+' '+L(e.unit)].filter(Boolean).join(' · '),e.status&&L(e.status),e.shop,e.note,e.levels&&Object.entries(e.levels).map(([k,n])=>k+' '+n+'%').join(' · ')].filter(Boolean).join(' · ')
 }
+const eventArt=k=>k==='send'?'repairs':k==='edit'?'note':k
 function rows(items){
  if(!items.length)return noData()
  let last=''
  const separate=items[0].date.slice(0,4)!==items.at(-1).date.slice(0,4)
  const blocks=items.map(e=>{
-  const p=fleet.printers[e.pid],k=names[e.kind],yr=e.date.slice(0,4)
+  const p=fleet.printers[e.pid],yr=e.date.slice(0,4)
   const header=yr===last?'':(last?'</div>':'')+(separate?`<h3 class="year-heading">${esc(yr)}</h3>`:'')+'<div class="panel">'
   last=yr
-  return header+btn('event:'+e.id,`<img class="photo" loading="lazy" data-model="${esc(e.pid)}" alt="">${tile(k.icon,k.tone)}
+  return header+btn('event:'+e.id,`<img class="photo" loading="lazy" data-model="${esc(e.pid)}" alt="">${shortcutIcon(eventArt(e.kind))}
    <span class="grow"><strong>${esc(verb(e.kind))}</strong><small>${esc(printerLabel(p)+(p.img===3||p.img>=6?' · '+variant(p):''))}</small></span>
-   <span class="right">${e.cost!=null&&e.cost!==''?`<b class="money">${cash(e.cost)}</b>`:''}${e.photoCount?`<span class="nphotos">${icon('gallery')} ${esc(e.photoCount)}</span>`:''}<time datetime="${esc(e.date)}">${dt(e.date)}</time></span>`,'','listrow activity')
+   <span class="right">${e.cost!=null&&e.cost!==''?`<b class="money">${cash(e.cost)}</b>`:''}${e.photoCount?`<span class="nphotos">${shortcutIcon('gallery')} ${esc(e.photoCount)}</span>`:''}<time datetime="${esc(e.date)}">${dt(e.date)}</time></span>`,'','listrow activity')
  }).join('')
  return '<div class="activity-log">'+blocks+'</div></div>'
 }
@@ -1481,6 +1613,14 @@ const periodName=()=>lang==='ko'?year+'년'+(month?' '+monthName(month):''):mont
 const recordCount=n=>t(n+(n===1?' record':' records'),n+' កំណត់ត្រា',n+'건')
 const total=log=>log.reduce((s,e)=>s+Math.round(Number(e.cost||0)*100),0)/100
 const scope=()=>[printer?full(fleet.printers[printer]):t('All printers','ម៉ាស៊ីនទាំងអស់','모든 프린터'),category?verb(category):t('All types','ប្រភេទទាំងអស់','모든 유형')].join('  ·  ')
+const filterField=(art,label,name,options,value)=>`<div class="filter-field">
+ ${shortcutIcon(art)}${select(name,options,value,'aria-label="'+esc(label)+'"')}</div>`
+function reportEmpty(){
+ const filtered=printer||category||month
+ return `<div class="panel empty report-empty">${shortcutIcon('empty')}${filtered?
+  t('No matching records','គ្មានកំណត់ត្រាត្រូវនឹងតម្រង','조건에 맞는 기록이 없습니다'):
+  noRecords()}</div>`
+}
 function reports(){
  const log=selected(),sup=screen==='supplies',rep=screen==='repairs'
  const years=[...new Set([currentYear(),year,...events().map(e=>e.date.slice(0,4))])].sort().reverse()
@@ -1490,21 +1630,24 @@ function reports(){
  if(sup)for(let e of log.filter(e=>e.kind==='use')){
   let k=L(e.item)+' · '+L(e.unit);totals[k]=(totals[k]||0)+Number(e.qty)
  }
- return heading(L(screen),btn('report',L('report'),'plus'))+`<div class="stack">
- ${sup&&canManage()?pair(btn('record:buy',L('buy'),'box'),btn('record:use',L('use'),'drop')):''}
- <div class="panel pad stack tools">
- ${pair(field(t('Year','ឆ្នាំ','연도'),select('year',years.map(k=>[k,k]),year)),field(t('Month','ខែ','월'),select('month',[['',t('All months','គ្រប់ខែ','전체')],...months],month)))}
- ${select('printer',[['',t('All printers','ម៉ាស៊ីនទាំងអស់','모든 프린터')],...printerList()],printer,'aria-label="'+L('printers')+'"')}
- <div class="between">${select('category',[['',t('All types','ប្រភេទទាំងអស់','모든 유형')],...kindsFor().map(k=>[k,verb(k)])],category,'aria-label="'+t('Type','ប្រភេទ','유형')+'"') }
- ${btn('clear',t('Clear','សម្អាត','초기화'),'filter','link')}</div>
- ${canExport()?`<div class="grid3 exports">${btn('xlsx','Excel','sheet','btn primary')}${btn('csv','CSV','download')}${btn('print',t('Print','បោះពុម្ព','인쇄'),'printer')}</div>`:''}</div>
+ return heading(L(screen),reportButton())+`<div class="stack">
+ ${sup&&canManage()?pair(artButton('record:buy','buy',L('buy')),artButton('record:use','use',L('use'))):''}
+ <div class="panel stack tools">
+ <div class="between"><strong class="field-title">${shortcutIcon('filter')}${t('Filters','តម្រង','필터')}</strong>
+ ${btn('clear',t('Clear','សម្អាត','초기화'),'','link')}</div>
+ ${pair(filterField('calendar',t('Year','ឆ្នាំ','연도'),'year',years.map(k=>[k,k]),year),
+ select('month',[['',t('All months','គ្រប់ខែ','전체')],...months],month,'aria-label="'+t('Month','ខែ','월')+'"'))}
+ ${filterField('printers',L('printers'),'printer',[['',t('All printers','ម៉ាស៊ីនទាំងអស់','모든 프린터')],...printerList()],printer)}
+ ${filterField('appearance',t('Type','ប្រភេទ','유형'),'category',[['',t('All types','ប្រភេទទាំងអស់','모든 유형')],...kindsFor().map(k=>[k,verb(k)])],category)}
+ ${canExport()?`<div class="grid3 exports">${artButton('xlsx','sheet','Excel')}${artButton('csv','download','CSV')}${artButton('print','printers',t('Print','បោះពុម្ព','인쇄'))}</div>`:''}</div>
  ${open.length?`<h3>${t('Open now','បញ្ហាបច្ចុប្បន្ន','미해결 항목')}</h3><div class="panel">${open.map(printerRow).join('')}</div>`:''}
  <div class="panel pad stack"><div class="period-summary" aria-live="polite">
- <strong>${esc(periodName())}</strong><strong class="amount">${cash(total(log))}</strong>
- <small>${recordCount(log.length)} · ${t('Total cost','តម្លៃសរុប','총비용')}</small>
+ ${shortcutIcon(screen)}
+ <div><strong>${esc(periodName())}</strong><small>${recordCount(log.length)}</small></div>
+ <div class="cost"><small>${t('Total cost','តម្លៃសរុប','총비용')}</small><strong class="amount">${cash(total(log))}</strong></div>
  ${printer||category?`<small class="summary-filter">${esc(scope())}</small>`:''}</div>
  ${Object.entries(totals).map(([k,v])=>`<div class="between"><small>${esc(k)}</small><b>${+v.toFixed(2)}</b></div>`).join('')}</div>
- ${rows(log)}</div>`
+ ${log.length?rows(log):reportEmpty()}</div>`
 }
 function download(text,name,type){
  if(!canExport())return
@@ -1572,8 +1715,8 @@ function excelOptions(){
  if(!selected().length)return toast(t('No records to export.','គ្មានទិន្នន័យសម្រាប់នាំចេញ។','내보낼 기록이 없습니다.'))
  show(t('Excel report','របាយការណ៍ Excel','Excel 보고서'),`<div><strong>${esc(periodName())}</strong><br><small>${esc(scope())}</small></div>
  <div class="panel excel-options">
- ${choice('exportExcel:cell','sheet','Excel 365',t('Printer photos inside cells','រូបថតម៉ាស៊ីននៅក្នុងក្រឡា','셀 안에 프린터 사진 삽입'))}
- ${choice('exportExcel:classic','gallery',t('Compatible Excel','Excel ជំនាន់ចាស់','이전 버전용 Excel'),t('Pictures aligned with each row for older versions','រូបភាពតាមជួរនីមួយៗ សម្រាប់ Excel ជំនាន់ចាស់','이전 버전의 Excel에서 사진이 각 행에 맞춰 표시됩니다.'))}</div>
+ ${menuRow('exportExcel:cell','sheet','Excel 365',t('Printer photos inside cells','រូបថតម៉ាស៊ីននៅក្នុងក្រឡា','셀 안에 프린터 사진 삽입'))}
+ ${menuRow('exportExcel:classic','gallery',t('Compatible Excel','Excel ជំនាន់ចាស់','이전 버전용 Excel'),t('Pictures aligned with each row for older versions','រូបភាពតាមជួរនីមួយៗ សម្រាប់ Excel ជំនាន់ចាស់','이전 버전의 Excel에서 사진이 각 행에 맞춰 표시됩니다.'))}</div>
  <small>${t('Both versions include the report title, total and A4 print layout.','ទាំងពីរមានចំណងជើង តម្លៃសរុប និងប្លង់បោះពុម្ព A4។','두 버전 모두 보고서 제목과 합계가 포함되며 A4 용지에 맞게 인쇄됩니다.')}</small>`)
 }
 async function reportPhoto(p){
@@ -1819,8 +1962,8 @@ function thumbs(box,pics,remove){
 function photoPicker(){
  const add=t('Add photos','បន្ថែមរូបថត','사진 추가'),take=t('Take a photo','ថតរូប','사진 촬영')
  return `<div class="attach"><div class="between">
- <label class="btn file grow">${icon('gallery')}${add}<small aria-live="polite">0 / 3</small><input type="file" multiple accept="image/*" aria-label="${add}"></label>
- <label class="btn file" title="${take}">${icon('camera')}<input type="file" capture="environment" accept="image/*" aria-label="${take}"></label>
+ <label class="btn file grow">${shortcutIcon('gallery')}${add}<small aria-live="polite">0 / 3</small><input type="file" multiple accept="image/*" aria-label="${add}"></label>
+ <label class="btn file" title="${take}">${shortcutIcon('camera')}<input type="file" capture="environment" accept="image/*" aria-label="${take}"></label>
  </div><div class="thumbs"></div><small class="error" role="alert" hidden></small></div>`
 }
 function attachPhotos(f){
@@ -1872,7 +2015,7 @@ function newReport(id){
  const p=id&&byId(id)
  let keys=canManage()?['issue','check','buy','use','send','back','fixed','note']:['issue','note']
  if(p)keys=keys.filter(k=>k==='back'?p.repair:k==='send'?!p.repair:k==='fixed'?p.state==='problem':true)
- show(t('New report','របាយការណ៍ថ្មី','새 보고서'),(p?`<strong>${esc(full(p))}</strong>`:'')+'<div class="panel">'+keys.map(k=>menuRow((k==='check'?'check:':'record:'+k+':')+(id||''),k==='send'?'repairs':k,L(k))).join('')+'</div>')
+ show(t('New report','របាយការណ៍ថ្មី','새 보고서'),(p?`<strong>${esc(full(p))}</strong>`:'')+'<div class="panel">'+keys.map(k=>menuRow((k==='check'?'check:':'record:'+k+':')+(id||''),eventArt(k),L(k))).join('')+'</div>')
 }
 function addRecord(kind,id){
  if(!canManage()&&!['issue','note'].includes(kind))return
@@ -1917,23 +2060,46 @@ function addRecord(kind,id){
 }
 
 
+function statusOptions(p){
+ const current=p.state==='problem'?'problem':'ready'
+ const option=(value,label)=>`<label class="${value}"><input type="radio" name="status" value="${value}" ${current===value?'checked':''}>
+  <span>${icon(names[value].icon)}${label}</span></label>`
+ return `<fieldset class="status-options"><legend>${t('Status','ស្ថានភាព','상태')}</legend>
+  <div class="grid2">${option('ready',L('ready'))}${option('problem',t('Has a problem','មានបញ្ហា','문제 있음'))}</div></fieldset>`
+}
+function levelFields(p){
+ const colors=palette[p.pal]
+ const level=c=>field(`<span style="--ink-color:${inks[c]}">${c}</span>`,
+  input(c,p.levels[c]??'',`type="number" min="0" max="100" inputmode="numeric" placeholder="—" aria-label="${c} · ${esc(L(c))} (%)"`))
+ return `<div class="level-section">
+ <strong class="field-title">${shortcutIcon('use')}${L(usesToner(p)?'toner':'ink')} (%)</strong>
+ <small>${t('Leave unknown levels blank. Low alert at 15%.','ទុកចន្លោះបើមិនដឹង។ ជូនដំណឹងពេលនៅសល់ 15%។','잔량을 모르면 비워 두세요. 15% 이하면 알림이 표시됩니다.')}</small>
+ <div class="level-fields ${colors.length===6?'grid3':'grid2'}">${colors.map(level).join('')}</div></div>`
+}
 function checkStatus(id){
  if(!canManage())return
- const f=show(L('check'),field(L('printers'),select('pid',printerList(),id))+'<div class="stack" id="checking"></div>'+photoPicker(),saveText(),async d=>{
+ const picker=`<div class="status-printer"><div class="selected-printer" aria-hidden="true"></div>
+  ${select('pid',printerList(),id,'aria-label="'+L('printers')+'"')}</div>`
+ const f=show(L('check'),picker+'<div class="stack" id="checking"></div>'+photoPicker(),saveText(),async d=>{
   const p=byId(d.pid)
   if(d.status==='problem'&&!d.note.trim())return fail(t('Describe the issue.','សូមបញ្ជាក់បញ្ហា។','문제를 설명해 주세요.'))
   if(p.repair)return fail(t('Mark the printer returned first.','សូមកត់ត្រាទទួលម៉ាស៊ីនវិញជាមុន។','먼저 프린터를 수리 후 복귀 상태로 변경하세요.'))
   const levels=Object.fromEntries(palette[p.pal].filter(k=>d[k]!=='').map(k=>[k,Number(d[k])]))
   await writeLog('check',{pid:d.pid,status:d.status,date:date(),note:d.note.trim(),levels},{},photos)
  })
+ f.classList.add('status-form')
+ const title=$('#dialogTitle')
+ title.classList.add('field-title')
+ title.insertAdjacentHTML('afterbegin',shortcutIcon('check'))
  const photos=attachPhotos(f)
  function sync(){
   const p=byId(f.elements.pid.value)
+  f.querySelector('.selected-printer').innerHTML=photo(p)+printerCopy(p)+icon('down')
   f.querySelector('.attach').hidden=!!p.repair
   f.querySelector('[type=submit]').hidden=!!p.repair
-  $('#checking').innerHTML=p.repair?btn('record:back:'+p.id,L('back'),'wrench'):field(t('Status','ស្ថានភាព','상태'),select('status',[['ready',L('ready')],['problem',t('Has a problem','មានបញ្ហា','문제 있음')]],p.state))+
-   `<div><strong>${L(usesToner(p)?'toner':'ink')} (%)</strong><small style="display:block">${t('Leave unknown levels blank. Low alert at 15%.','ទុកចន្លោះបើមិនដឹង។ ជូនដំណឹងពេលនៅសល់ 15%។','잔량을 모르면 비워 두세요. 15% 이하면 알림이 표시됩니다.')}</small></div>
-   <div class="grid3">${palette[p.pal].map(c=>field(`<span><b style="color:${inks[c]}">●</b> ${c}</span>`,input(c,p.levels[c]??'','type="number" min="0" max="100" placeholder="—"'))).join('')}</div>`+field(t('Notes','កំណត់ត្រា','메모'),'<textarea name="note" maxlength="700"></textarea>')
+  $('#checking').innerHTML=p.repair?artButton('record:back:'+p.id,'back',L('back')):
+   statusOptions(p)+levelFields(p)+field(`<span class="field-title">${shortcutIcon('note')}${t('Notes','កំណត់ត្រា','메모')}</span>`,
+    '<textarea name="note" rows="2" maxlength="700"></textarea>')
  }
  f.elements.pid.onchange=sync;sync()
 }
