@@ -203,6 +203,8 @@ h1,h2,h3,strong,.pro-action b,.title{font-weight:800;line-height:1.4;overflow-wr
 .badge .icon{width:15px;height:15px;stroke-width:2.3;color:var(--tone)}
 html[data-theme-mode=dark] .badge .icon{color:color-mix(in srgb,var(--tone) 72%,white)}
 .btn .shortcut-icon{width:20px;height:20px}
+.btn.primary .shortcut-icon{--icon-body:white;--icon-mark:#006b7d;color:#9df3f2}
+html[data-theme-mode=dark] .btn.primary .shortcut-icon{--icon-body:#07374b;--icon-mark:white;color:#006275}
 .printer-list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .printer-list .listrow{
  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;
@@ -274,7 +276,7 @@ html[data-theme-mode=dark] .error{color:#ff9ca7}
 .attach{display:grid;gap:10px;scroll-margin-bottom:85px}
 .attach .file{min-height:46px;background:var(--ps-tint);color:var(--accent);border:1px dashed color-mix(in srgb,var(--accent) 45%,transparent);padding:8px 12px}
 .attach .file .shortcut-icon{width:22px;height:22px}
-#dialogTitle.field-title .shortcut-icon{width:26px;height:26px}
+#dialogTitle.field-title .shortcut-icon{width:26px;height:26px;flex:none}
 .status-form .stack{gap:13px}
 .status-printer{position:relative}
 .selected-printer{display:flex;align-items:center;gap:11px;padding:9px 12px;border:1px solid var(--outline);border-radius:15px;background:var(--ps-surface-soft)}
@@ -392,6 +394,14 @@ html[data-theme-mode=dark] .supply-colors label span:before{box-shadow:0 0 0 1px
 .new-printer-photo .btn{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
 .change-photo{position:relative;display:grid;gap:7px;justify-items:center;width:100%;border:1px solid var(--outline);background:white;overflow:hidden;border-radius:15px}
 .change-photo .big-photo{height:144px;padding:10px 8px 0}
+.printer-info small{overflow-wrap:anywhere}
+dialog .printer-info .badge .icon{width:19px;height:19px;padding:3px;border-radius:50%;background:var(--tone);color:white}
+.printer-actions .btn{padding-inline:7px;line-height:1.35}
+.printer-actions .btn:only-child{grid-column:1/-1}
+@media(max-width:370px){
+ .printer-actions{gap:8px}
+ .printer-actions .btn{font-size:14px;gap:5px;padding-inline:4px}
+}
 .change-photo span{padding:10px 12px;display:flex;align-items:center;gap:7px;justify-content:center;width:100%;background:var(--ps-tint);font-weight:bold;color:var(--accent);font-size:15px}
 html[data-theme-mode=dark] .change-photo span{background:var(--surface)}
 .attach input:disabled,.file:has(:disabled){cursor:wait}
@@ -802,9 +812,9 @@ html[lang=km] .printer-heading .link{font-size:13px}
    <circle cx="16" cy="24" r="1.8" fill="white"/>
   </symbol>
   <symbol id="shortcut-check" viewBox="0 0 32 32">
-   <path fill="url(#shortcut-ink)" d="M8 5h1v2a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V5h1a4 4 0 0 1 4 4v17a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/>
+   <path fill="var(--icon-body,url(#shortcut-ink))" d="M8 5h1v2a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V5h1a4 4 0 0 1 4 4v17a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/>
    <path fill="currentColor" d="M12 8a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 12 3.5h1a3 3 0 0 1 6 0h1A1.5 1.5 0 0 1 21.5 5v1.5A1.5 1.5 0 0 1 20 8Z"/>
-   <path fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m10.5 19 3.6 3.6 7.4-7.4"/>
+   <path fill="none" stroke="var(--icon-mark,white)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m10.5 19 3.6 3.6 7.4-7.4"/>
   </symbol>
   <symbol id="shortcut-buy" viewBox="0 0 32 32">
    <path d="M2.8 4.5H6l4 15.8a2 2 0 0 0 2 1.5h13.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -856,8 +866,8 @@ html[lang=km] .printer-heading .link{font-size:13px}
   </symbol>
   <symbol id="shortcut-gallery" viewBox="0 0 32 32">
    <rect x="1.5" y="4" width="29" height="24" rx="4" fill="currentColor"/>
-   <circle cx="10" cy="11" r="3" fill="white"/>
-   <path fill="url(#shortcut-ink)" d="m1.5 23 8-7 4.5 4 7.8-9 8.7 10v3a4 4 0 0 1-4 4h-21a4 4 0 0 1-4-4Z"/>
+   <circle cx="10" cy="11" r="3" fill="var(--icon-mark,white)"/>
+   <path fill="var(--icon-body,url(#shortcut-ink))" d="m1.5 23 8-7 4.5 4 7.8-9 8.7 10v3a4 4 0 0 1-4 4h-21a4 4 0 0 1-4-4Z"/>
   </symbol>
   <symbol id="shortcut-camera" viewBox="0 0 32 32">
    <path fill="currentColor" d="M2 11V9a2 2 0 0 1 2-2h5l2-4h10l2 4h5a2 2 0 0 1 2 2v2Z"/>
@@ -1599,7 +1609,7 @@ function home(){
  <div class="home-area-carousel">${ps.map(p=>btn('detail:'+p.id,`<img alt="" src="${esc(p.photo||images[p.img])}"><b>${esc(p.img>=6?p.name:printerLabel(p).split(' ').at(-1))}</b><small>${esc(p.img===3||p.img>=6?variant(p):p.name.split(' ')[0])}</small>`,'','smallcard '+p.state)).join('')}</div>
  ${area(t('Recent activity','សកម្មភាពថ្មីៗ','최근 활동'),btn('nav:reports',t('View all','មើលទាំងអស់','전체 보기'),'','link'))}${rows(items)}`
 }
-const artButton=(action,art,text)=>btn(action,shortcutIcon(art)+esc(text))
+const artButton=(action,art,text,cls='btn')=>btn(action,shortcutIcon(art)+esc(text),'',cls)
 const reportButton=()=>artButton('report','new-report',L('report'))
 const printerCopy=p=>`<span class="grow"><strong>${esc(printerLabel(p))}</strong><small>${esc(variant(p))} · ${esc(connection(p.link))}</small></span>`
 function printerRow(p){
@@ -1971,19 +1981,24 @@ function fail(message){
 const saveText=()=>t('Save','រក្សាទុក','저장')
 function printerPhoto(p){
  if(!canManage())return photo(p,true)+'<small>'+t('Ask your manager to change this profile photo. You can attach photos to a report.','សូមឱ្យប្រធានប្ដូររូបថតម៉ាស៊ីន។ អ្នកអាចភ្ជាប់រូបក្នុងរបាយការណ៍។','프로필 사진은 매니저에게 변경을 요청하세요. 보고서에는 직접 사진을 첨부할 수 있습니다.')+'</small>'
- return btn('photo:'+p.id,photo(p,true)+'<span>'+icon('camera')+(p.photo?t('Change photo','ប្ដូររូបថត','사진 변경'):t('Add printer photo','បន្ថែមរូបថតម៉ាស៊ីន','프린터 사진 추가'))+'</span>','','change-photo')
+ return btn('photo:'+p.id,photo(p,true)+'<span>'+shortcutIcon('camera')+(p.photo?t('Change photo','ប្ដូររូបថត','사진 변경'):t('Add printer photo','បន្ថែមរូបថតម៉ាស៊ីន','프린터 사진 추가'))+'</span>','','change-photo')
 }
 function detail(id){
  const p=byId(id);if(!p)return
  const meters=palette[p.pal].map(c=>`<div class="meter">${c}<span><i style="width:${p.levels[c]??0}%;background:${inks[c]}"></i></span>${p.levels[c]!=null?p.levels[c]+'%':'—'}</div>`).join('')
  const issue=p.repair||p.last
- show(p.name,`<div class="between"><small>${esc(variant(p))} · ${esc(connection(p.link))}</small>${badge(p)}</div>${printerPhoto(p)}
+ const next=p.repair?'back':p.state==='low'?'use':'send'
+ show(p.name,`<div class="between printer-info"><small>${esc(variant(p))} · ${esc(connection(p.link))}</small>${badge(p)}</div>${printerPhoto(p)}
  ${p.note?`<p class="note">${esc(p.note)}</p>`:''}
  ${issue&&['repair','problem'].includes(p.state)?`<p class="note"><strong>${esc(issue.shop||verb(issue.kind))} · ${dt(issue.date)}</strong>${esc(issue.note)}</p>`:''}
- <div class="between"><h3>${L(usesToner(p)?'toner':'ink')} (%)</h3><small>${t('Low at 15%','កម្រិតទាប 15%','잔량 15% 이하 시 알림')}</small></div><div class="meters">${meters}</div>
- ${canManage()?pair(btn('check:'+id,L('check'),'ready','btn primary'),btn('edit:'+id,t('Edit details','កែព័ត៌មាន','상세 정보 수정'),'edit')):''}
- <div class="row">${btn('report:'+id,L('report'),'plus','btn grow')}${canManage()?btn('record:'+(p.repair?'back':p.state==='low'?'use':'send')+':'+id,p.repair?L('back'):p.state==='low'?L('use'):L('send'),'','btn grow'):''}</div>
- <h3>${L('reports')} (${p.logs.length})</h3>${rows(p.logs)}`)
+ <div class="between"><h3 class="field-title">${shortcutIcon('use')}${L(usesToner(p)?'toner':'ink')} (%)</h3><small>${t('Low at 15%','កម្រិតទាប 15%','잔량 15% 이하 시 알림')}</small></div><div class="meters">${meters}</div>
+ <div class="grid2 printer-actions">
+ ${canManage()?artButton('check:'+id,'check',L('check'),'btn primary')+
+   artButton('edit:'+id,'edit',t('Edit details','កែព័ត៌មាន','상세 정보 수정')):''}
+ ${artButton('report:'+id,'new-report',L('report'))}
+ ${canManage()?artButton('record:'+next+':'+id,eventArt(next),L(next)):''}
+ </div>
+ <h3 class="field-title">${shortcutIcon('reports')}${L('reports')} (${p.logs.length})</h3>${rows(p.logs)}`,null,null,'printers')
 }
 // Only a count travels with the history. Fetch the photos when this report opens.
 const photoTitle=i=>t('Photo ','រូបថត ','사진 ')+(i+1)
@@ -2278,10 +2293,10 @@ function edit(id,onlyPhoto=false){
  ${onlyPhoto?'<strong>'+esc(full(p))+'</strong>':''}
  <button class="photo-view" type="button" aria-label="${t('View photo','មើលរូបថត','사진 보기')}"><img class="photo big-photo" id="preview" src="${esc(src||images[p.img])}" alt="${esc(p.name)}"></button>
  <div class="grid2">
- <label class="btn file primary">${icon('gallery')}${choose}<input type="file" accept="image/*" aria-label="${choose}"></label>
- <label class="btn file">${icon('camera')}${take}<input type="file" accept="image/*" capture="environment" aria-label="${take}"></label></div>
+ <label class="btn file primary">${shortcutIcon('gallery')}${choose}<input type="file" accept="image/*" aria-label="${choose}"></label>
+ <label class="btn file">${shortcutIcon('camera')}${take}<input type="file" accept="image/*" capture="environment" aria-label="${take}"></label></div>
  <div class="between"><small role="status"></small>${btn('original',t('Use default','រូបដើម','기본 사진 사용'),'','link')}</div>
- <small class="destination">${icon('shield')}${esc(storage)}</small></div>`+
+ <small class="destination">${shortcutIcon('fixed')}${esc(storage)}</small></div>`+
  (onlyPhoto?'':(creating?'':field(t('Model','ម៉ូដែល','모델명'),input('name',p.name,'maxlength="75" required'))+field(t('Type or ink variant','ប្រភេទម៉ាស៊ីន ឬទឹកថ្នាំ','프린터 종류 또는 잉크 유형'),input('variant',variant(p),'maxlength="50" required')))+
  (creating?'':connectionField)+
  field(t('Printer notes','កំណត់ត្រាម៉ាស៊ីន','프린터 메모'),`<textarea name="note" maxlength="700">${esc(p.note)}</textarea>`)),creating?addPrinterText():onlyPhoto?t('Save photo','រក្សាទុករូបថត','사진 저장'):saveText(),async d=>{
@@ -2298,7 +2313,7 @@ function edit(id,onlyPhoto=false){
    if(!Object.keys(patch).length)return modal.close()
    const note=onlyPhoto?(src?t('Printer photo updated','បានកែរូបថតម៉ាស៊ីន','프린터 사진을 변경했습니다'):t('Default photo restored','បានស្ដាររូបដើម','기본 사진으로 복원했습니다')):d.note.trim()||d.name.trim()
    await writeLog('edit',{pid:id,note,date:date()},patch)
- })
+ },creating?'add-printer':onlyPhoto?'camera':'edit')
  const zone=f.querySelector('.photo-tools'),files=zone.querySelectorAll('input'),save=f.querySelector('[type=submit]')
  const target=zone.querySelector('img'),status=zone.querySelector('[role=status]'),reset=zone.querySelector('[data-act=original]')
  const initial=t('JPG, PNG or WebP · Up to 32 MB','JPG, PNG ឬ WebP · ដល់ 32 MB','JPG, PNG 또는 WebP · 최대 32MB')
