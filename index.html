@@ -2661,17 +2661,18 @@ function makeNavigation(position){
   return items.filter(k=>k!=='manage'||canManage())
  }
  const switches=['visible','auto','idle',...(isTop?['logo','name']:['labels'])]
- const defaults=()=>({style:'classic',visible:true,auto:false,idle:false,...(isTop?
-  {logo:true,name:true,hiddenTabs:[],tabs:['home','alerts','reports','lang']}:
-  {labels:true,tabs:['home','printers','report',canManage()?'manage':'reports','account']})})
+ const defaults=()=>isTop
+  ? {style:'classic',visible:true,auto:false,idle:false,logo:true,name:true,hiddenTabs:[],tabs:['home','alerts','reports','lang']}
+  : {style:'modern',visible:true,auto:false,idle:true,labels:false,tabs:['home','printers','report','reports','account']}
  function read(){
   const prefs=defaults()
   let saved
   try{saved=JSON.parse(store(key()))}catch{}
   if(!saved)return prefs
-  if(saved.style==='modern')prefs.style='modern'
+  if(saved.style==='classic'||saved.style==='modern')prefs.style=saved.style
   for(const k of switches)if(typeof saved[k]==='boolean')prefs[k]=saved[k]
-  if(prefs.auto)prefs.idle=false
+  // Keep both scroll modes off for users who disabled auto-hide before idle mode existed.
+  if(prefs.auto||(saved.auto===false&&saved.idle===undefined))prefs.idle=false
   const {tabs}=saved
   if(!Array.isArray(tabs)||tabs.length!==prefs.tabs.length||new Set(tabs).size!==tabs.length)return prefs
   const available=choices()
