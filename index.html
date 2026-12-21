@@ -1193,6 +1193,77 @@ html[data-theme-mode=dark] .purchase-actions .primary .shortcut-icon{--pencil-bo
 .report-editor .selected-printer .grow{min-width:0;overflow-wrap:anywhere}
 .report-editor .pad{gap:13px}
 .report-editor textarea{min-height:68px}
+/* Compact C3376 entry and material dialog */
+.supply-choice{min-width:0}
+.fuji-form .supply-date{grid-template-columns:minmax(140px,.9fr) minmax(0,1.1fr);align-items:stretch}
+.fuji-form .supply-date>label{grid-template-rows:auto 1fr}
+.fuji-form .supply-date input{font-size:15px}
+.fuji-form .stack{gap:10px}
+.fuji-form .selected-printer{padding:7px 11px}
+.fuji-form .selected-printer .photo{height:40px;width:52px}
+.fuji-form .ink-header>label{margin:0}
+.fuji-form .ink-header select{min-height:40px}
+.fuji-form .ink-total{padding-block:8px}
+.fuji-form .ink-row{min-height:46px}
+.fuji-form .ink-row small,.part-picker small,.supply-codes{display:block;font-size:11.5px;line-height:1.4;color:var(--secondary);font-weight:500;letter-spacing:.02em}
+.fuji-form .ink-row label span{color:var(--ink);font-weight:500}
+.fuji-form .ink-row label b{font-size:13px}
+.fuji-form textarea{min-height:46px;resize:vertical}
+.fuji-form .ink-total small{display:none}
+.part-field{display:grid;grid-template-rows:auto 1fr;gap:5px;height:100%;font-size:14px;font-weight:700}
+.part-trigger{display:flex;align-items:center;gap:7px;background:var(--ps-surface-soft);border:1px solid var(--outline);border-radius:12px;padding:7px 10px;min-height:44px;text-align:left;font-size:14px;font-weight:600;line-height:1.36}
+.part-trigger span{flex:1;overflow-wrap:anywhere}
+.part-trigger .shortcut-icon{width:22px;height:22px;flex:none}
+.part-trigger .icon{width:16px;height:16px;flex:none;color:var(--accent)}
+.part-trigger:active,.part-picker [data-part]:active{background:var(--ps-tint)}
+.part-picker{width:min(394px,calc(100% - 24px));max-height:85dvh;border-radius:22px;padding:0 14px 14px}
+.part-picker::backdrop{background:#00293660;backdrop-filter:blur(3px)}
+.part-head{position:sticky;top:0;z-index:1;background:var(--surface);padding:13px 0 12px}
+.part-head h2{font-size:19px;letter-spacing:-.02em}
+.part-picker [role=tablist]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:14px;background:var(--ps-control);padding:4px;gap:3px;margin-top:12px}
+.part-picker [role=tab]{display:flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:4px 2px;font-size:13px;border-radius:11px;font-weight:600;color:var(--secondary);overflow-wrap:anywhere}
+.part-picker [role=tab] .shortcut-icon{width:19px;height:19px;flex:none}
+.part-picker [aria-selected=true]{background:var(--surface);color:color-mix(in srgb,var(--accent) 65%,var(--ink));box-shadow:0 1px 5px #00253320}
+.part-picker [role=tabpanel]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.part-picker [data-part]{position:relative;display:flex;align-items:center;gap:9px;min-height:66px;text-align:left;font-size:14px;font-weight:600;line-height:1.35;padding:10px 12px;border:1px solid var(--outline);border-radius:14px;overflow-wrap:anywhere}
+.part-picker [data-part] .shortcut-icon{width:27px;height:27px;flex:none}
+.part-picker small{margin-top:3px}
+.part-picker [aria-pressed=true]{border-color:var(--accent);background:var(--ps-tint);box-shadow:inset 0 0 0 .5px var(--accent);color:color-mix(in srgb,var(--accent) 62%,var(--ink))}
+.part-picker [aria-pressed=true] .icon{position:absolute;right:5px;top:5px;width:14px;height:14px;background:var(--accent);color:var(--surface);border-radius:50%;padding:2px;stroke-width:3}
+.part-count{display:flex;align-items:center;gap:8px;border:1px solid var(--outline);border-radius:14px;padding:10px 12px;font-size:14px}
+.part-count small{display:block;color:var(--secondary);font-size:12px;margin-top:2px}
+.part-count select{min-height:39px;font-size:14px;margin-top:4px;padding-block:5px}
+.part-count input{background:var(--surface);box-shadow:inset 0 0 0 1px var(--outline)}
+.supply-codes{font-size:12px;overflow-wrap:anywhere;flex-basis:100%}
+@media(max-width:370px){
+ .part-picker{padding-inline:10px}
+ .part-picker [role=tab]{gap:3px;font-size:12px}
+ .part-picker [role=tab] .shortcut-icon{width:16px;height:16px}
+ .part-picker [data-part]{padding:10px 9px;gap:6px;font-size:13px}
+ .part-picker [data-part] .shortcut-icon{width:22px;height:22px}
+ .fuji-form .supply-date{grid-template-columns:minmax(134px,.9fr) minmax(0,1.1fr)}
+ .part-trigger{gap:5px;padding-inline:6px;font-size:13px}
+ .part-count{padding:9px}
+}
+@media(max-width:355px){
+ .part-picker [role=tab],html[lang=km] .part-picker [role=tab]{flex-direction:column;gap:2px}
+ .fuji-form .ink-row label{gap:4px}
+ .fuji-form .ink-row label b{min-width:18px}
+ .fuji-form .ink-header{gap:5px;font-size:13px}
+ .fuji-form .ink-header select{font-size:13px}
+}
+.part-unit{display:inline-block;margin-left:6px;font-size:13px;color:var(--secondary)}
+.supply-extras{font-size:14px;background:var(--ps-surface-soft);border-radius:13px;border:1px solid var(--outline)}
+.supply-extras summary{min-height:44px;display:flex;align-items:center;gap:7px;font-weight:600;cursor:pointer;padding:8px 12px;list-style:none}
+.supply-extras summary::-webkit-details-marker{display:none}
+.supply-extras summary .shortcut-icon{width:20px;height:20px}
+.supply-extras summary .icon{margin-left:auto;width:17px;height:17px;color:var(--accent)}
+.supply-extras[open] summary .icon{transform:rotate(180deg)}
+.supply-extras[open]{background:var(--surface)}
+.supply-extras>div{padding:0 11px 11px}
+.supply-extras .attach .file{padding-inline:8px;font-size:14px;gap:6px}
+.fuji-form .supply-extras textarea{min-height:55px}
+@media(max-width:370px){.supply-extras .attach .file{font-size:13px}}
 .report-editor .attach[hidden]{display:none}
 </style>
 </head>
@@ -1386,6 +1457,80 @@ html[data-theme-mode=dark] .purchase-actions .primary .shortcut-icon{--pencil-bo
    <path d="M10 2v5m6-5v5m6-5v5M10 25v5m6-5v5m6-5v5M2 10h5m-5 6h5m-5 6h5m18-12h5m-5 6h5m-5 6h5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
    <rect x="5" y="5" width="22" height="22" rx="4" fill="url(#shortcut-ink)"/>
    <rect x="10.5" y="10.5" width="11" height="11" rx="2" fill="currentColor" stroke="white" stroke-width="1.8"/>
+  </symbol>
+  <symbol id="shortcut-drum" viewBox="0 0 32 32">
+   <path fill="url(#shortcut-ink)" d="M3 14h26v4H3zM5 8h21v16H5z"/>
+   <rect x="8" y="6" width="16" height="20" rx="3" fill="currentColor"/>
+   <path d="M11 11h10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="shortcut-waste" viewBox="0 0 32 32">
+   <path fill="currentColor" d="M4 7h4V4h7v3h6V3h6v4h2v4H3V7Z"/>
+   <path fill="url(#shortcut-ink)" d="M4 13h24l-1 13q0 2-3 2H8q-3 0-3-2Z"/>
+   <path fill="white" d="M16 15q-8 10 0 10t0-10"/>
+  </symbol>
+  <symbol id="shortcut-fuser" viewBox="0 0 32 32">
+   <path d="M9 12C4 8 13 7 9 3m7 9c-5-4 4-5 0-9m7 9c-5-4 4-5 0-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+   <rect x="2" y="15" width="28" height="13" rx="4" fill="url(#shortcut-ink)"/>
+   <path d="M8 21.5h16" stroke="white" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="shortcut-belt" viewBox="0 0 32 32">
+   <rect x="1" y="7" width="30" height="18" rx="9" fill="url(#shortcut-ink)"/>
+   <g fill="currentColor" stroke="white" stroke-width="2"><circle cx="10" cy="16" r="4"/><circle cx="22" cy="16" r="4"/></g>
+  </symbol>
+  <symbol id="shortcut-belt-cleaner" viewBox="0 0 32 32">
+   <path d="m5 18 12-12 7 7-12 12Z" fill="currentColor"/>
+   <path d="m2 24 5-5 4 4-5 5H2zM9 29l17-17 4 4-13 13z" fill="url(#shortcut-ink)"/>
+   <path d="m24 2 1.6 3.4L29 7l-3.4 1.6L24 12l-1.6-3.4L19 7l3.4-1.6Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="shortcut-developer" viewBox="0 0 32 32">
+   <rect x="6" y="4" width="20" height="9" rx="4.5" fill="currentColor"/>
+   <path d="M2 15h28l-3 10q-.5 2-3 2H8q-2.5 0-3-2Z" fill="url(#shortcut-ink)"/>
+   <path d="M11 21h10" stroke="white" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="shortcut-roller" viewBox="0 0 32 32">
+   <path d="M1 14h30v4H1z" fill="currentColor"/>
+   <g fill="url(#shortcut-ink)"><rect x="5" y="7" width="9" height="18" rx="3"/><rect x="18" y="7" width="9" height="18" rx="3"/></g>
+  </symbol>
+  <symbol id="shortcut-bypass" viewBox="0 0 32 32">
+   <path d="M2 20h16L28 7" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <rect x="3" y="22" width="26" height="5" rx="2" fill="url(#shortcut-ink)"/>
+   <circle cx="10" cy="11" r="6.5" fill="url(#shortcut-ink)"/><circle cx="10" cy="11" r="2" fill="white"/>
+  </symbol>
+  <symbol id="shortcut-adf" viewBox="0 0 32 32">
+   <path fill="currentColor" d="M5 3h22v10H5zM7 24h18v5H7z"/>
+   <rect x="1" y="11" width="30" height="12" rx="4" fill="url(#shortcut-ink)"/>
+   <path d="M9 17h3m8 0h3" stroke="white" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="shortcut-led-head" viewBox="0 0 32 32">
+   <path d="M5 5h22v13H5z" fill="currentColor"/>
+   <rect x="2" y="10" width="28" height="9" rx="3" fill="url(#shortcut-ink)"/>
+   <path d="M9 23l-2 4m9-4v4m7-4 2 4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="shortcut-led-cleaner" viewBox="0 0 32 32">
+   <path d="m14 19 12-12" stroke="url(#shortcut-ink)" stroke-width="6" stroke-linecap="round"/>
+   <rect width="17" height="10" rx="5" transform="rotate(-45 10 22)" x="1.5" y="17" fill="currentColor"/>
+   <path d="m8 2 2 4 4 2-4 2-2 4-2-4-4-2 4-2Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="shortcut-drive" viewBox="0 0 32 32">
+   <path fill="currentColor" d="M13 2h6l1 4 4 1 3 6 3 3v3l-4 2-1 4-6 1-1 4h-5l-1-4-5-2-1-4-4-1v-6l4-1 1-5 5-1Z"/>
+   <circle cx="16" cy="16" r="11" fill="url(#shortcut-ink)"/><circle cx="16" cy="16" r="5" fill="white"/>
+  </symbol>
+  <symbol id="shortcut-staple" viewBox="0 0 32 32">
+   <path d="M4 20V5h20v14" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+   <path d="M9 26V12h19v14" fill="none" stroke="url(#shortcut-ink)" stroke-width="5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="shortcut-booklet" viewBox="0 0 32 32">
+   <path d="M2 5q6-2 13 2v21q-7-4-13-2Z" fill="url(#shortcut-ink)"/>
+   <path d="M30 5q-6-2-13 2v21q7-4 13-2Z" fill="currentColor"/>
+   <path d="M12 13h8m-8 6h8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="shortcut-stamp" viewBox="0 0 32 32">
+   <path d="M11 16c2-3-1-6-1-9a6 6 0 0 1 12 0c0 3-3 6-1 9Z" fill="currentColor"/>
+   <path d="M4 22q0-5 5-5h14q5 0 5 5v2H4Zm2 4h20v3H6Z" fill="url(#shortcut-ink)"/>
+  </symbol>
+  <symbol id="shortcut-extras" viewBox="0 0 32 32">
+   <rect x="3" y="3" width="26" height="26" rx="7" fill="url(#shortcut-ink)"/>
+   <path d="M10 16h12m-6-6v12" stroke="white" stroke-width="3" stroke-linecap="round"/>
   </symbol>
   <symbol id="shortcut-cartridge" viewBox="0 0 32 32">
    <path fill="currentColor" d="M7 10V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v3Zm-1 13h20l-2 4a2 2 0 0 1-2 1H10a2 2 0 0 1-2-1Z"/>
@@ -2145,7 +2290,7 @@ async function importDevice({entries,changes}){
 }
 
 const eventOrder=(a,b)=>b.date.localeCompare(a.date)||b.at-a.at||b.id.localeCompare(a.id)
-const events=(deleted=false)=>Object.entries(fleet.events||{}).filter(([,e])=>!!e.deleted===deleted).map(([id,e])=>({...e,id})).sort(eventOrder)
+const events=(deleted=false)=>Object.entries(fleet.events||{}).filter(([,e])=>!!e.deleted===deleted).map(([id,e])=>({...unpackSupply(e),id})).sort(eventOrder)
 function list(){
  const all=events().reverse()
  return Object.entries(fleet.printers||{}).sort(([a],[b])=>a<b?-1:a>b?1:0).map(([id,p])=>{
@@ -2487,7 +2632,7 @@ function reports(){
  const open=rep&&year===currentYear()&&!month&&!category?list().filter(p=>p.latest?.startsWith(year+'-')&&(!printer||p.id===printer)&&['repair','problem'].includes(p.state)):[]
  const totals={}
  if(sup)for(let e of log.filter(e=>e.kind==='use')){
-  let k=L(e.item)+' · '+L(e.unit);totals[k]=(totals[k]||0)+Number(e.qty)
+  let k=supplyLabel(e)+' · '+L(e.unit);totals[k]=(totals[k]||0)+Number(e.qty)
  }
  return heading(L(screen),reportButton())+`<div class="stack">
  ${sup&&canManage()?pair(artButton('record:buy','buy',L('buy')),artButton('record:use','use',L('use'))):''}
@@ -2522,7 +2667,7 @@ function csv(){
  const headers=t('Date|Printer|Variant|Activity|Supply|Color|Qty|Unit|Cost (USD)|Shop|Notes|Levels (%)|Status|Reported by|Photos|Printer ID','កាលបរិច្ឆេទ|ម៉ាស៊ីនព្រីន|ប្រភេទ|សកម្មភាព|សម្ភារៈ|ពណ៌|ចំនួន|ឯកតា|តម្លៃ (USD)|ហាង|កំណត់ត្រា|កម្រិត (%)|ស្ថានភាព|អ្នករាយការណ៍|រូបថត|លេខសម្គាល់','날짜|프린터|종류|활동|소모품|색상|수량|단위|비용 (USD)|업체|메모|잔량 (%)|상태|작성자|사진 수|프린터 ID').split('|')
  const rows=data.map(e=>{
   const p=fleet.printers[e.pid]
-  return [e.date,p.name,variant(p),verb(e.kind),L(e.item),e.colorQty?colorBreakdown(e.colorQty):L(e.color),e.qty,L(e.unit),
+  return [e.date,p.name,variant(p),verb(e.kind),[supplyLabel(e),supplyCodes(e)].filter(Boolean).join(' · '),e.colorQty?colorBreakdown(e.colorQty):L(e.color),e.qty,L(e.unit),
    e.cost==null||e.cost===''?'':Number(e.cost).toFixed(2),e.shop,e.note,levelsText(e),statusText(e),e.author,e.photoCount||'',e.pid]
  })
  // Keep the CSV rectangular for import. Omit optional columns with no values.
@@ -2926,7 +3071,7 @@ function issueSnapshot(e,p){
  </div>`
 }
 function supplySnapshot(e,p){
- const art=e.item==='ink'?'use':e.item==='toner'?'cartridge':['chip','boxChip'].includes(e.item)?'chip':'supplies'
+ const art=supplyArt(e),codes=supplyCodes(e)
  const color=e.color&&Object.hasOwn(inks,e.color)?`<span class="purchase-color"><i aria-hidden="true" style="background:${inks[e.color]}"></i>${esc(L(e.color))}</span>`:''
  const quantity=quantityText(e.qty,e.unit)
  const colors=colorList(e.colorQty)
@@ -2937,10 +3082,11 @@ function supplySnapshot(e,p){
   ${reportPrinter(e,p)}
   <section class="purchase-line">
    <div class="purchase-item">${shortcutIcon(art)}
-    <div class="grow"><h3>${esc(L(e.item)||t('Supply','សម្ភារៈ','소모품'))}</h3>
+    <div class="grow"><h3>${esc(supplyLabel(e)||supplyTitle())}</h3>
      <small>${esc(quantity)}${color}</small></div>
    </div>
    ${priced?`<div class="purchase-total"><small>${t('Total cost','តម្លៃសរុប','총비용')}</small><strong>${cash(e.cost)}</strong></div>`:''}
+   ${codes?`<div class="supply-codes">${esc(codes)}</div>`:""}
    ${breakdown?`<div class="color-counts">${breakdown}</div>`:''}
   </section>
   ${readings?`<div class="note"><h3 class="field-title">${shortcutIcon('use')}${t('New levels','កម្រិតថ្មី','변경 후 잔량')}</h3><p>${esc(readings)}</p></div>`:''}
@@ -3003,22 +3149,23 @@ async function saveReportEdit(id,original,changes,photos,initialPhotos){
  }
 }
 function editReport(id){
- const e=fleet.events?.[id]
- if(!mayEditReport(e))return
+ const original=fleet.events?.[id]
+ if(!mayEditReport(original))return
+ const e=unpackSupply(original)
  const p=fleet.printers[e.pid],gen=generation
  const {kind}=e,check=kind==='check',supply=supplyKinds.includes(kind),buy=kind==='buy'
  const hasShop=buy||kind==='send'||kind==='back',hasCost=buy||kind==='back'||kind==='fixed'
  const required=['issue','note','fixed','send','back'].includes(kind)
- const dateField=reportDateField(e.date)
+ const dateField=supply&&c3376(p)?field(fieldTitle('calendar',t('Date','កាលបរិច្ឆេទ','날짜')),input('date',e.date,`type="date" required max="${date()}"`)):reportDateField(e.date)
  const text=kind==='issue'?t('What went wrong?','តើមានបញ្ហាអ្វី?','어떤 문제가 발생했나요?'):t('Notes','កំណត់ត្រា','메모')
  const shop=hasShop?field(fieldTitle('shop',buy?t('Supplier','ហាងលក់','공급 업체'):t('Repair shop','ហាងជួសជុល','수리 업체')),input('shop',e.shop||'','maxlength="90"'+(kind==='send'?' required':''))):''
  const cost=hasCost?field(fieldTitle('reports',buy?t('Total cost (USD)','តម្លៃសរុប (USD)','총비용 (USD)'):t('Repair cost (USD)','ថ្លៃជួសជុល (USD)','수리비 (USD)')),input('cost',e.cost??'','type="number" inputmode="decimal" min="0" max="9999999" step="0.01" placeholder="0.00"'+(buy?' required':''))):''
  const channels=check?[...new Set([...palette[p.pal],...Object.keys(e.levels||{}).filter(k=>Object.hasOwn(inks,k))])]:[]
  const readings=check?statusOptions({state:e.status})+levelFields({...p,levels:e.levels||{}},channels):''
- const material=supply?field(fieldTitle('supplies',t('Supply','សម្ភារៈ','소모품')),select('item',values(supplyItems),e.item))+'<div class="stack" id="edit-supply"></div>':''
+ const material=supply?supplySection(dateField,true):dateField+readings
  let initial=[],pictures
  const f=show(editReportTitle(),`<div class="selected-printer">${photo(p)}<div class="grow"><strong>${esc(p.name)}</strong><small>${esc(variant(p))} · ${verb(kind)}</small></div></div>
-  ${dateField}${readings}${material}${buy?pair(shop,cost):shop+cost}
+  ${material}${buy?pair(shop,cost):shop+cost}
   ${field(fieldTitle('note',text),`<textarea name="note" maxlength="700" rows="2" ${required?'required':''}>${esc(e.note)}</textarea>`)}
   ${photoPicker()}`,saveText(),async d=>{
    if(gen!==generation||!pictures||!mayEditReport(fleet.events?.[id]))throw Error('changed')
@@ -3041,20 +3188,11 @@ function editReport(id){
     Object.assign(changes,values)
     for(const key of ['color','colorQty','levels'])if(e[key]!=null&&values[key]==null)changes[key]=null
    }
-   await saveReportEdit(id,e,changes,pictures,initial)
+   await saveReportEdit(id,original,changes,pictures,initial)
   },'edit')
- bindReportDate(f)
+ if(f.querySelector('.picked-date'))bindReportDate(f)
  f.classList.add('report-editor',supply?'supply-form':check?'status-form':'repair-form')
- if(supply){
-  const fields=f.querySelector('#edit-supply')
-  function updateSupply(){
-   const item=f.elements.namedItem('item').value
-   fields.innerHTML=supplyInputs(p,item,!buy,item===e.item?e:{})
-   bindSupplyColors(fields)
-  }
-  f.elements.namedItem('item').onchange=updateSupply
-  updateSupply()
- }
+ if(supply)setupSupply(f,p,!buy,e)
  const box=f.querySelector('.attach'),save=f.querySelector('[type=submit]')
  if(!e.photoCount){pictures=attachPhotos(f);return}
  // A failed download must not silently replace the existing set of photos.
@@ -3078,7 +3216,7 @@ function editReport(id){
 }
 
 function eventView(id){
- const e=fleet.events[id];if(!e||(e.deleted&&!isAdmin()))return
+ const e=unpackSupply(fleet.events[id]);if(!e||(e.deleted&&!isAdmin()))return
  const p=fleet.printers[e.pid],check=e.kind==='check',issue=e.kind==='issue',supply=supplyKinds.includes(e.kind)
  const body=supply?supplySnapshot(e,p):issue?issueSnapshot(e,p):check?statusSnapshot(e,p):`<strong>${esc(full(p))}</strong><small>${dt(e.date)} · ${esc(e.author)}</small><div class="note">${esc(describe(e)||verb(e.kind))}</div>`
  const openPrinter=check||issue||supply?artButton('detail:'+e.pid,'printers',t('View printer','មើលម៉ាស៊ីនព្រីន','프린터 보기')):btn('detail:'+e.pid,L('printers'),'printer')
@@ -3106,6 +3244,212 @@ function newReport(id){
 function fieldTitle(art,label){
  return `<span class="field-title">${shortcutIcon(art)}${esc(label)}</span>`
 }
+// C3376 supplies. Only display a code when the exact consumable is known.
+const c3376=p=>/C[ -]?3376(?!\d)/i.test(p?.name||'')
+const tonerCodes={C:'CT201371',M:'CT201372',Y:'CT201373',K:'CT201370'}
+// The printer name alone does not identify its optional finisher.
+const finisherOptions={
+ staples:[['CWAA0856','XE · 50'],['CWAA0855','XH · 65']],
+ booklet:[['CWAA0728','B1']]
+}
+const fujiGroups=[
+ ['supplies','Supplies','សម្ភារៈ','소모품'],
+ ['repairs','Parts','គ្រឿងបន្លាស់','부품'],
+ ['extras','Extras','គ្រឿងបន្ថែម','기타']
+]
+const fujiParts={
+ toner:[0,'cartridge','Toner','ម្សៅទឹកថ្នាំ','토너'],
+ drum:[0,'drum','Imaging drum','ស្គរផ្តិតរូបភាព','이미징 드럼','CT350851'],
+ waste:[0,'waste','Waste toner box','ប្រអប់ម្សៅសំណល់','폐토너통','CWAA0751'],
+ drumChip:[0,'chip','Drum chip','ឈីបស្គរ','드럼 칩'],
+ fuser:[1,'fuser','Fuser unit','ឈុតកម្ដៅ','정착기'],
+ belt:[1,'belt','Transfer belt','ខ្សែក្រវាត់ផ្ទេររូបភាព','전사 벨트'],
+ beltCleaner:[1,'belt-cleaner','Transfer belt cleaner','ឧបករណ៍សម្អាតខ្សែក្រវាត់','전사 벨트 클리너'],
+ developer:[1,'developer','Developer unit','ឈុតបង្កើតរូបភាព','현상기'],
+ pickup:[1,'roller','Paper pickup roller','រ៉ូឡូចាប់ក្រដាស','용지 픽업 롤러'],
+ bypass:[1,'bypass','Bypass roller','រ៉ូឡូថាសដៃ','수동 급지 롤러'],
+ adf:[1,'adf','ADF roller kit','ឈុតរ៉ូឡូ ADF','자동 원고 급지 롤러 세트'],
+ head:[1,'led-head','LED printhead','ក្បាលព្រីន LED','LED 프린트 헤드'],
+ headCleaner:[1,'led-cleaner','LED head cleaner','ឧបករណ៍សម្អាតក្បាល LED','LED 헤드 클리너'],
+ drive:[1,'drive','Drum drive assembly','ឈុតបង្វិលស្គរ','드럼 구동 장치'],
+ staples:[2,'staple','Staple cartridge','ប្រអប់គ្រាប់កិប','스테이플 카트리지'],
+ booklet:[2,'booklet','Booklet staples','គ្រាប់កិបសៀវភៅ','중철용 스테이플'],
+ stamp:[2,'stamp','Stamp replacement kit','ឈុតប្ដូរត្រា','스탬프 교체 키트','F451'],
+ custom:[2,'extras','Other','ផ្សេងៗ','기타']
+}
+const fujiKeys=Object.keys(fujiParts)
+const partLabel=k=>t(...fujiParts[k].slice(2,5))
+const partCode=k=>fujiParts[k]?.[5]||''
+const supplyLabel=e=>e.part==='custom'?e.custom:e.part?partLabel(e.part):L(e.item)
+const supplyArt=e=>e.part?fujiParts[e.part][1]:e.item==='ink'?'use':e.item==='toner'?'cartridge':['chip','boxChip'].includes(e.item)?'chip':'supplies'
+function supplyCodes(e){
+ if(e.part)return e.finisher||partCode(e.part)
+ if(e.item!=='toner'||e.unit!=='cartridge'||!c3376(fleet.printers[e.pid]))return ''
+ const colors=e.color?[e.color]:colorList(e.colorQty)
+ return colors.filter(c=>Object.hasOwn(tonerCodes,c)).map(c=>colorCode(c)+' '+tonerCodes[c]).join(' · ')
+}
+// Existing clients and database rules accept "other" with a description.
+// Reserve a readable first line for the part. Never write UI-only fields to Firebase.
+const partHeader=(key,custom,finisher)=>'[C3376/'+key+'] '+(key==='custom'?custom:fujiParts[key][2])+(finisher?' · '+finisher:'')
+function unpackSupply(e){
+ if(e?.item!=='other'||!supplyKinds.includes(e.kind))return e
+ const match=/^\[C3376\/([a-zA-Z]+)\] ([^\r\n]+)(?:\n|$)/.exec(e.note)
+ if(!match||!fujiKeys.includes(match[1])||match[1]==='toner')return e
+ const part=match[1],custom=part==='custom'?match[2]:''
+ const finisher=finisherOptions[part]?.find(([ref])=>match[2].endsWith(' · '+ref))?.[0]
+ if(partHeader(part,custom,finisher)!==match[0].trimEnd())return e
+ return {...e,part,custom,finisher,note:e.note.slice(match[0].length)}
+}
+function readPart(f,d){
+ const custom=f.querySelector('[data-custom-part]')?.value.trim()
+ if(d.item==='custom'&&!custom){
+  fail(t('Enter the material name.','សូមបញ្ចូលឈ្មោះសម្ភារៈ។','품목명을 입력하세요.'))
+  return null
+ }
+ const finisher=f.querySelector('[data-finisher]')?.value
+ const note=[partHeader(d.item,custom,finisher),d.note.trim()].filter(Boolean).join('\n')
+ if(note.length>700){
+  fail(t('Shorten the notes by '+(note.length-700)+' characters.','សូមកាត់កំណត់ត្រាចេញ '+(note.length-700)+' តួអក្សរ។','메모를 '+(note.length-700)+'자 줄여 주세요.'))
+  return null
+ }
+ return {item:'other',qty:Number(d.qty),unit:d.unit,note}
+}
+const supplyTitle=()=>t('Supply','សម្ភារៈ','소모품')
+function choosePart(trigger,current,selectPart){
+ const dialog=document.createElement('dialog')
+ dialog.className='part-picker'
+ dialog.setAttribute('aria-labelledby','part-title')
+ const title=t('Select supply','ជ្រើសរើសសម្ភារៈ','품목 선택')
+ const close=t('Close','បិទ','닫기')
+ const tab=([art,...names],i)=>`<button type="button" role="tab" id="group-${i}" aria-controls="parts-${i}">${shortcutIcon(art)}${t(...names)}</button>`
+ const option=k=>`<button type="button" data-part="${k}" aria-pressed="${current===k}">
+  ${shortcutIcon(fujiParts[k][1])}<span>${partLabel(k)}${partCode(k)?`<small>${partCode(k)}</small>`:''}</span>
+  ${current===k?icon('check'):''}</button>`
+ const panel=(_,i)=>`<div id="parts-${i}" role="tabpanel" aria-labelledby="group-${i}" hidden>
+  ${fujiKeys.filter(k=>fujiParts[k][0]===i).map(option).join('')}</div>`
+ dialog.innerHTML=`<div class="part-head"><div class="between"><h2 id="part-title">${title}</h2>
+  <button type="button" class="square" aria-label="${close}">${icon('x')}</button></div>
+  <div role="tablist" aria-label="${title}">${fujiGroups.map(tab).join('')}</div></div>
+  ${fujiGroups.map(panel).join('')}`
+ trigger.closest('form').append(dialog)
+ const tabs=Array.from(dialog.querySelectorAll('[role=tab]'))
+ function activate(n){
+  tabs.forEach((tab,i)=>{
+   tab.setAttribute('aria-selected',String(i===n))
+   tab.tabIndex=i===n?0:-1
+   dialog.querySelector('#parts-'+i).hidden=i!==n
+  })
+  dialog.scrollTop=0
+  tabs[n].focus({preventScroll:true})
+ }
+ tabs.forEach((tab,i)=>{
+  tab.onclick=()=>activate(i)
+  tab.onkeydown=ev=>{
+   const next={ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2}[ev.key]
+   if(next!=null){ev.preventDefault();activate(next)}
+  }
+ })
+ dialog.onclick=ev=>{
+  const choice=ev.target.closest('[data-part]')
+  if(choice){
+   dialog.close()
+   if(choice.dataset.part!==current)selectPart(choice.dataset.part)
+  }else if(ev.target.closest('.square')||ev.target===dialog)dialog.close()
+ }
+ dialog.onclose=()=>dialog.remove()
+ dialog.showModal()
+ activate(fujiParts[current]?.[0]??0)
+}
+function partInputs(item,prior){
+ const custom=item==='custom',qty=prior.qty??1
+ const name=custom?field(fieldTitle('edit',t('Material name','ឈ្មោះសម្ភារៈ','품목명')),
+  `<input data-custom-part required maxlength="80" dir="auto" value="${esc(prior.custom)}">`):''
+ const unit=item==='adf'||item==='stamp'?'set':['staples','booklet'].includes(item)?'cartridge':'piece'
+ const unitView=custom?select('unit',values(['piece','set','cartridge','bottle','ml']),prior.unit,`aria-label="${t('Unit','ឯកតា','단위')}"`):
+  `<input type="hidden" name="unit" value="${unit}"><span class="part-unit">${L(unit)}</span>`
+ const variants=finisherOptions[item]
+ const type=t('Cartridge type','ប្រភេទប្រអប់គ្រាប់កិប','카트리지 종류')
+ const variant=variants?field(fieldTitle(fujiParts[item][1],type),
+  `<select data-finisher><option value="">${t('Unspecified','មិនបញ្ជាក់','미지정')}</option>
+   ${variants.map(([ref,label])=>`<option value="${ref}" ${prior.finisher===ref?'selected':''}>${label}${item==='staples'?t(' sheets',' សន្លឹក','매'):''} · ${ref}</option>`).join('')}</select>`):''
+ const slot={drum:'R1–R4',waste:'R5',fuser:'R8'}[item]
+ const detail=[partCode(item),slot].filter(Boolean).join(' · ')
+ const incr=t('Increase quantity','បន្ថែមចំនួន','수량 늘리기'),decr=t('Decrease quantity','បន្ថយចំនួន','수량 줄이기')
+ return `${name}${variant}<div class="part-count">
+  <div class="grow"><strong>${qtyLabel()}</strong>${unitView}
+   ${detail?`<small>${detail}</small>`:''}
+  </div>
+  <div class="ink-step">
+   <button type="button" data-delta="-1" aria-label="${decr}">−</button>
+   <input type="number" name="qty" aria-label="${qtyLabel()}" min="${custom?'0.01':'1'}" step="${custom?'0.01':'1'}" max="1000000" inputmode="${custom?'decimal':'numeric'}" value="${esc(qty)}" required>
+   <button type="button" data-delta="1" aria-label="${incr}">+</button>
+  </div></div>`
+}
+function bindPartCount(fields){
+ const row=fields.querySelector('.part-count')
+ if(!row)return
+ const qty=row.querySelector('[name=qty]'),buttons=row.querySelectorAll('[data-delta]')
+ function sync(){
+  buttons[0].disabled=!(qty.valueAsNumber>Number(qty.min))
+  buttons[1].disabled=qty.valueAsNumber>=Number(qty.max)
+ }
+ qty.onfocus=()=>qty.select()
+ qty.oninput=sync
+ buttons.forEach(btn=>btn.onclick=()=>{
+  if(busy)return
+  const current=qty.valueAsNumber||0,delta=Number(btn.dataset.delta)
+  qty.value=Math.min(Number(qty.max),Math.max(Number(qty.min),Math.round((current+delta)*100)/100))
+  sync()
+ })
+ sync()
+}
+function groupSupplyExtras(f,compact,prior){
+ const group=f.querySelector('.supply-extras')
+ if(group&&!compact)group.replaceWith(...group.lastElementChild.children)
+ if(group||!compact)return
+ const note=f.elements.namedItem('note'),label=note.closest('label'),box=f.querySelector('.attach')
+ const details=document.createElement('details')
+ details.className='supply-extras'
+ details.innerHTML=`<summary>${shortcutIcon('note')}${t('Notes & photos','កំណត់ត្រា និងរូបថត','메모 및 사진')}${icon('down')}</summary><div class="stack"></div>`
+ details.open=!!(note.value||prior.photoCount||box.querySelector('.thumbs img'))
+ label.before(details)
+ details.lastElementChild.append(label,box)
+}
+// Shared by Purchase, Usage and Edit. Changing printers drops the previous selection.
+function setupSupply(f,p,use,prior={}){
+ const slot=f.querySelector('.supply-choice'),fields=f.querySelector('.supply-fields')
+ const fuji=c3376(p)||!!prior.part
+ f.classList.toggle('fuji-form',fuji)
+ groupSupplyExtras(f,fuji,prior)
+ const initial=prior.part||prior.item||(fuji||usesToner(p)?'toner':'ink')
+ const title=fieldTitle('supplies',supplyTitle())
+ function pick(item){
+  const record=item===initial?prior:{}
+  const part=fuji&&fujiKeys.includes(item)
+  f.classList.toggle('wide-supply',!fuji&&(!!prior.kind||['box','boxChip'].includes(item)))
+  if(fuji){
+   const name=part?partLabel(item):L(item)
+   slot.innerHTML=`<div class="part-field">${title}
+    <input type="hidden" name="item" value="${esc(item)}">
+    <button type="button" class="part-trigger" aria-haspopup="dialog" aria-label="${esc(supplyTitle()+' · '+name)}">
+     ${shortcutIcon(part?fujiParts[item][1]:supplyArt({item}))}<span>${esc(name)}</span>${icon('down')}
+    </button></div>`
+   slot.querySelector('button').onclick=ev=>choosePart(ev.currentTarget,item,key=>{
+    pick(key)
+    slot.querySelector('button').focus({preventScroll:true})
+   })
+  }
+  fields.innerHTML=part&&item!=='toner'?partInputs(item,record):supplyInputs(p,item,use,record)
+  bindSupplyColors(fields)
+  bindPartCount(fields)
+ }
+ if(!fuji){
+  slot.innerHTML=field(title,select('item',values(supplyItems),initial))
+  const control=slot.querySelector('select')
+  control.onchange=()=>pick(control.value)
+ }
+ pick(initial)
+}
 const supplyItems=['ink','toner','chip','box','boxChip','other']
 const byColor=item=>item==='ink'||item==='toner'
 // Keep the printer's K key in storage to match existing readings.
@@ -3119,8 +3463,8 @@ function quantityText(qty,unit){
 }
 function supplyText(e){
  if(!e.item)return ''
- const summary=[L(e.item),L(e.color),quantityText(e.qty,e.unit)].filter(Boolean).join(' · ')
- return [summary,colorBreakdown(e.colorQty)].filter(Boolean).join('\n')
+ const summary=[supplyLabel(e),L(e.color),quantityText(e.qty,e.unit)].filter(Boolean).join(' · ')
+ return [summary,colorBreakdown(e.colorQty),supplyCodes(e)].filter(Boolean).join('\n')
 }
 function supplyUnits(item){
  if(item==='ink')return ['bottle','ml','cartridge']
@@ -3133,7 +3477,9 @@ function supplyInputs(p,item,use,prior={}){
  const units=supplyUnits(item)
  // Retain the unit on older reports, including supplies recorded in sets.
  if(prior.unit&&!units.includes(prior.unit))units.push(prior.unit)
- const unit=field(t('Unit','ឯកតា','단위'),select('unit',values(units),prior.unit))
+ const fujiToner=c3376(p)&&item==='toner'
+ const unitLabel=t('Unit','ឯកតា','단위')
+ const unit=field(fujiToner?'':unitLabel,select('unit',values(units),prior.unit,`aria-label="${unitLabel}"`))
  if(!byColor(item)){
   const quantity=field(qtyLabel(),input('qty',prior.qty??1,'type="number" inputmode="decimal" min="0.01" step="0.01" max="1000000" required'))
   return pair(quantity,unit)
@@ -3143,7 +3489,7 @@ function supplyInputs(p,item,use,prior={}){
   const name=esc(L(c)),code=colorCode(c),amount=counts[c]??0
   const button=delta=>`<button type="button" data-delta="${delta}" aria-label="${delta>0?t('Increase','បន្ថែម','늘리기'):t('Decrease','បន្ថយ','줄이기')} ${name}">${delta>0?'+':'−'}</button>`
   return `<div class="ink-row" data-channel="${c}" style="--dot:${inks[c]}">
-   <label for="qty-${c}"><i></i><b>${code}</b><span>${name}</span></label>
+   <label for="qty-${c}"><i></i><b>${code}</b><span>${name}${fujiToner&&tonerCodes[c]?`<small>${tonerCodes[c]}</small>`:''}</span></label>
    <div class="ink-step">${button(-1)}
     <input id="qty-${c}" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" value="${esc(amount)}" placeholder="0" aria-label="${name} · ${qtyLabel()}">
    ${button(1)}</div>
@@ -3182,6 +3528,7 @@ function bindSupplyColors(fields){
  const readings=entry.querySelector('.used-levels')
  function update(){
   const {counts,qty}=supplyCounts(entry)
+  entry.querySelectorAll('.ink-row small').forEach(code=>code.hidden=unit.value!=='cartridge')
   for(const row of entry.querySelectorAll('.ink-row')){
    const c=row.dataset.channel,active=!!counts[c]
    row.classList.toggle('counted',active)
@@ -3208,6 +3555,7 @@ function bindSupplyColors(fields){
  update()
 }
 function readSupply(f,d,use){
+ if(d.item!=='toner'&&fujiKeys.includes(d.item))return readPart(f,d)
  const result={item:d.item,unit:d.unit,qty:Number(d.qty)}
  if(!byColor(d.item))return result
  const {counts,levels,qty}=supplyCounts(f),colors=colorList(counts)
@@ -3224,6 +3572,10 @@ function readSupply(f,d,use){
  return result
 }
 
+function supplySection(when,edit=false){
+ return `<div class="grid2 supply-date">${when}<div class="supply-choice"></div></div>
+ <div class="stack supply-fields" id="${edit?'edit-supply':'supply'}"></div>`
+}
 function addRecord(kind,id){
  if(!canManage()&&!['issue','note'].includes(kind))return
  const buy=kind==='buy',use=kind==='use',supply=buy||use,send=kind==='send',back=kind==='back',fixed=kind==='fixed'
@@ -3235,13 +3587,12 @@ function addRecord(kind,id){
  const choices=items.map(p=>[p.id,full(p)])
  const dateLabel=send?t('Date sent','ថ្ងៃបញ្ជូន','수리 의뢰일'):back?t('Date returned','ថ្ងៃទទួលវិញ','복귀일'):t('Date','កាលបរិច្ឆេទ','날짜')
  const when=kind==='issue'?reportDateField(date()):field(label('calendar',dateLabel),input('date',date(),`type="date" required max="${date()}"`))
- const item=supply?field(fieldTitle('supplies',t('Supply','សម្ភារៈ','소모품')),select('item',values(supplyItems))):''
- const shop=send||buy?field(send?fieldTitle('shop',t('Repair shop','ហាងជួសជុល','수리 업체')):t('Supplier','ហាងលក់','공급 업체'),input('shop','',send?'required maxlength="90"':'maxlength="90"')):''
- const cost=buy||back||fixed?field(buy?t('Total cost (USD)','តម្លៃសរុប (USD)','총비용 (USD)'):t('Repair cost (USD)','ថ្លៃជួសជុល (USD)','수리비 (USD)'),input('cost','','type="number" inputmode="decimal" min="0" max="9999999" step="0.01" placeholder="0.00" '+(buy?'required':''))):''
+ const shop=send||buy?field(fieldTitle('shop',send?t('Repair shop','ហាងជួសជុល','수리 업체'):t('Supplier','ហាងលក់','공급 업체')),input('shop','',send?'required maxlength="90"':'maxlength="90"')):''
+ const cost=buy||back||fixed?field(buy?fieldTitle('reports',t('Total cost (USD)','តម្លៃសរុប (USD)','총비용 (USD)')):t('Repair cost (USD)','ថ្លៃជួសជុល (USD)','수리비 (USD)'),input('cost','','type="number" inputmode="decimal" min="0" max="9999999" step="0.01" placeholder="0.00" '+(buy?'required':''))):''
  const noteLabel=kind==='issue'?t('What went wrong?','តើមានបញ្ហាអ្វី?','어떤 문제가 발생했나요?'):back||fixed?t('Work completed','ការងារដែលបានធ្វើ','완료한 작업'):t('Notes','កំណត់ត្រា','메모')
  const f=show(L(kind),(supply?printerPicker(choices,id):field(label('printers',L('printers')),select('pid',choices,id)))+
  `<div class="note" id="context" hidden></div>`+
- (supply?`<div class="grid2 supply-date">${when}${item}</div><div class="stack" id="supply"></div>`:when)+
+ (supply?supplySection(when):when)+
  (buy?pair(shop,cost):shop+cost)+
  field(label('note',noteLabel),`<textarea name="note" maxlength="700" ${supply?'rows="2"':'required'}></textarea>`)+photoPicker(),saveText(),async data=>{
    const p=byId(data.pid)
@@ -3265,12 +3616,6 @@ function addRecord(kind,id){
  if(send)f.classList.add('repair-form')
  const photos=attachPhotos(f)
  const el=n=>f.elements.namedItem(n)
- function setSupply(){
-  const p=byId(el('pid').value),item=el('item').value
-  f.classList.toggle('wide-supply',item==='box'||item==='boxChip')
-  $('#supply').innerHTML=supplyInputs(p,item,use)
-  bindSupplyColors($('#supply'))
- }
  function change(){
   const p=byId(el('pid').value),e=p.repair||p.last
   $('#context').hidden=!e||!['problem','repair'].includes(p.state)||supply
@@ -3278,12 +3623,10 @@ function addRecord(kind,id){
   if(ordered)el('date').min=p.latest
   if(supply){
    showPrinter(f,p)
-   el('item').value=usesToner(p)?'toner':'ink'
-   setSupply()
+   setupSupply(f,p,use)
   }
  }
  el('pid').onchange=change
- if(supply)el('item').onchange=setSupply
  change()
 }
 
