@@ -1138,23 +1138,30 @@ html[lang=ko] .stat-label{word-break:keep-all}
 .issue-copy{padding:13px 15px;border-radius:15px;background:color-mix(in srgb,#f7ad20 11%,var(--surface))}
 .issue-copy h3{color:color-mix(in srgb,var(--ink) 58%,var(--warn))}
 .issue-copy p{margin-top:6px;font-weight:700;white-space:pre-wrap;line-height:1.55}
+.resolved-report .issue-copy{background:color-mix(in srgb,var(--ps-primary) 8%,var(--surface));padding:12px 14px}
+.resolved-report .issue-copy h3,.resolved-report .repair-cost dd{color:color-mix(in srgb,var(--accent) 68%,var(--ink))}
+.resolved-report .issue-copy p{margin-top:5px;font-weight:500;font-size:15px}
+.resolved-report .issue-facts .repair-cost dd{font-weight:700;font-variant-numeric:tabular-nums}
+.resolved-report .report-actions{margin-top:0;padding-top:12px}
+.resolved-report .report-actions .btn{overflow-wrap:anywhere}
+.resolved-report .report-actions+.btn{font-size:14px}
 .issue-facts{display:grid;gap:12px;margin:4px 2px;font-size:13px}
 .issue-facts div{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .issue-facts dt{display:flex;gap:7px;align-items:center;flex:none;max-width:45%;color:var(--secondary)}
 .issue-facts dd{margin:0;text-align:right;min-width:0}
 .issue-facts svg{width:18px;height:18px;flex:none}
 .issue-report .btn:not(.danger,.primary){color:var(--accent)}
-:is(.issue-report,.purchase-report) .danger .shortcut-icon{color:#ee6278;--symbol-base:#bd3050}
-html[data-theme-mode=dark] :is(.issue-report,.purchase-report) .danger .shortcut-icon{color:#ee6278;--symbol-base:#ffa4af}
-:is(.issue-report,.purchase-report) .primary .shortcut-icon{--symbol-base:currentColor}
+:is(.issue-report,.report-detail) .danger .shortcut-icon{color:#ee6278;--symbol-base:#bd3050}
+html[data-theme-mode=dark] :is(.issue-report,.report-detail) .danger .shortcut-icon{color:#ee6278;--symbol-base:#ffa4af}
+:is(.issue-report,.report-detail) .primary .shortcut-icon{--symbol-base:currentColor}
 .issue-report .pad{gap:11px}
 .issue-report .snapshot{gap:15px}
 @media(max-width:355px){.issue-report .snapshot-printer{gap:10px}.issue-photo .photo{height:64px}.issue-facts dt{gap:4px}}
-.purchase-report .pad{gap:12px}
-.purchase-report .snapshot{gap:16px}
-.purchase-report .issue-photo{width:24%;max-width:90px}
-.purchase-report .issue-photo .photo{height:66px;padding:5px}
-.purchase-report .snapshot-printer small{display:block;margin-top:3px}
+.report-detail .pad{gap:12px}
+.report-detail .snapshot{gap:16px}
+.report-detail .issue-photo{width:24%;max-width:90px}
+.report-detail .issue-photo .photo{height:66px;padding:5px}
+.report-detail .snapshot-printer small{display:block;margin-top:3px}
 .purchase-line{
  display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;
  background:var(--ps-tint);padding:14px;border-radius:16px;font-variant-numeric:tabular-nums
@@ -1168,24 +1175,24 @@ html[data-theme-mode=dark] .purchase-color i{outline:1px solid #ffffff66}
 .purchase-total{margin-inline-start:auto;text-align:right;min-width:0}
 .purchase-total small{display:block;font-size:12px;font-weight:600}
 .purchase-total strong{font-size:22px;letter-spacing:-.025em;color:color-mix(in srgb,var(--accent) 73%,var(--ink))}
-.purchase-report .issue-facts{margin:0 2px;gap:11px;font-size:14px}
-.purchase-report .issue-facts dd{overflow-wrap:anywhere;font-weight:500}
-.purchase-report .report-audit time{font-size:13px;font-weight:400}
-.purchase-report .note{white-space:normal;background:var(--ps-surface-soft)}
-.purchase-report .note p{white-space:pre-wrap}
-.purchase-actions{display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid var(--outline);padding-top:14px;margin-top:3px}
-.purchase-actions .btn{flex:1 1 130px;min-width:0;padding-inline:8px;gap:7px;font-size:14px}
-html:not([data-theme-mode=dark]) .purchase-actions .primary{background:var(--ps-primary-fill,color-mix(in srgb,var(--accent) 85%,black))}
-.purchase-actions .primary .shortcut-icon{--pencil-body:white;--pencil-point:var(--accent)}
-html[data-theme-mode=dark] .purchase-actions .primary .shortcut-icon{--pencil-body:#082e3d;--pencil-point:white}
+.report-detail .issue-facts{margin:0 2px;gap:11px;font-size:14px}
+.report-detail .issue-facts dd{overflow-wrap:anywhere;font-weight:500}
+.report-detail .report-audit time{font-size:13px;font-weight:400}
+.report-detail .note{white-space:normal;background:var(--ps-surface-soft)}
+.report-detail .note p{white-space:pre-wrap}
+.report-actions{display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid var(--outline);padding-top:14px;margin-top:3px}
+.report-actions .btn{flex:1 1 130px;min-width:0;padding-inline:8px;gap:7px;font-size:14px}
+html:not([data-theme-mode=dark]) .report-actions .primary{background:var(--ps-primary-fill,color-mix(in srgb,var(--accent) 85%,black))}
+.report-actions .primary .shortcut-icon{--pencil-body:white;--pencil-point:var(--accent)}
+html[data-theme-mode=dark] .report-actions .primary .shortcut-icon{--pencil-body:#082e3d;--pencil-point:white}
 @media(max-width:355px){
- .purchase-report .pad{padding-inline:13px}
- .purchase-report .snapshot{gap:13px}
- .purchase-report .issue-facts{font-size:13px}
+ .report-detail .pad{padding-inline:13px}
+ .report-detail .snapshot{gap:13px}
+ .report-detail .issue-facts{font-size:13px}
  .purchase-item{gap:8px;flex-basis:104px}
  .purchase-line{padding:12px;column-gap:9px}
  .purchase-total strong{font-size:20px}
- .purchase-actions .btn{padding-inline:5px;font-size:13px;gap:5px}
+ .report-actions .btn{padding-inline:5px;font-size:13px;gap:5px}
 }
 .report-audit dd{overflow-wrap:anywhere}
 .report-audit time{display:block;margin-top:2px;color:var(--secondary)}
@@ -3057,16 +3064,20 @@ function reportPrinter(e,p){
   </div>`
 }
 function reportFacts(e){
+ const priced=e.kind==='fixed'&&e.cost!=null&&e.cost!==''&&Number.isFinite(Number(e.cost))
  return `<dl class="issue-facts">
    <div><dt>${shortcutIcon('calendar')}${t('Date','កាលបរិច្ឆេទ','날짜')}</dt><dd><time datetime="${esc(e.date)}">${dt(e.date)}</time></dd></div>
    ${e.kind==='buy'&&e.shop?`<div><dt>${shortcutIcon('shop')}${t('Supplier','ហាងលក់','공급 업체')}</dt><dd><bdi>${esc(e.shop)}</bdi></dd></div>`:''}
    ${e.author?`<div><dt>${shortcutIcon('account')}${t('Reported by','អ្នករាយការណ៍','보고자')}</dt><dd><bdi>${esc(e.author)}</bdi></dd></div>`:''}
+   ${priced?`<div class="repair-cost"><dt>${shortcutIcon('receipt')}${t('Repair cost','ថ្លៃជួសជុល','수리비')}</dt><dd>${cash(e.cost)}</dd></div>`:''}
   </dl>`
 }
 function issueSnapshot(e,p){
+ const resolved=e.kind==='fixed'
+ const label=resolved?t('Work completed','ការងារដែលបានធ្វើ','조치 내용'):t('Issue details','ព័ត៌មានលម្អិតអំពីបញ្ហា','문제 내용')
  return `<div class="snapshot">
   ${reportPrinter(e,p)}
-  <div class="issue-copy"><h3 class="field-title">${shortcutIcon('note')}${t('Issue details','ព័ត៌មានលម្អិតអំពីបញ្ហា','문제 내용')}</h3><p dir="auto">${esc(describe(e)||verb(e.kind))}</p></div>
+  <div class="issue-copy"><h3 class="field-title">${shortcutIcon(resolved?'repairs':'note')}${label}</h3><p dir="auto">${esc(describe(e)||verb(e.kind))}</p></div>
   ${reportFacts(e)}
  </div>`
 }
@@ -3217,19 +3228,22 @@ function editReport(id){
 
 function eventView(id){
  const e=unpackSupply(fleet.events[id]);if(!e||(e.deleted&&!isAdmin()))return
- const p=fleet.printers[e.pid],check=e.kind==='check',issue=e.kind==='issue',supply=supplyKinds.includes(e.kind)
- const body=supply?supplySnapshot(e,p):issue?issueSnapshot(e,p):check?statusSnapshot(e,p):`<strong>${esc(full(p))}</strong><small>${dt(e.date)} · ${esc(e.author)}</small><div class="note">${esc(describe(e)||verb(e.kind))}</div>`
- const openPrinter=check||issue||supply?artButton('detail:'+e.pid,'printers',t('View printer','មើលម៉ាស៊ីនព្រីន','프린터 보기')):btn('detail:'+e.pid,L('printers'),'printer')
- const edit=mayEditReport(e)?artButton('editReport:'+id,'edit',editReportTitle(),supply?'btn primary':'btn'):''
- const actions=supply?`<div class="purchase-actions">${openPrinter}${edit}</div>`:edit+openPrinter
+ const p=fleet.printers[e.pid],check=e.kind==='check',issue=e.kind==='issue',resolved=e.kind==='fixed'
+ const supply=supplyKinds.includes(e.kind),paired=supply||resolved,withPhoto=issue||paired
+ const art=supply?(e.kind==='buy'?'receipt':'use'):withPhoto||check?e.kind:''
+ const body=supply?supplySnapshot(e,p):issue||resolved?issueSnapshot(e,p):check?statusSnapshot(e,p):`<strong>${esc(full(p))}</strong><small>${dt(e.date)} · ${esc(e.author)}</small><div class="note">${esc(describe(e)||verb(e.kind))}</div>`
+ const openPrinter=check||withPhoto?artButton('detail:'+e.pid,'printers',t('View printer','មើលម៉ាស៊ីនព្រីន','프린터 보기')):btn('detail:'+e.pid,L('printers'),'printer')
+ const edit=mayEditReport(e)?artButton('editReport:'+id,'edit',editReportTitle(),paired?'btn primary':'btn'):''
+ const actions=paired?`<div class="report-actions${supply?' purchase-actions':''}">${openPrinter}${edit}</div>`:edit+openPrinter
  const action=e.deleted?t('Restore report','ស្ដាររបាយការណ៍','보고서 복원'):t('Move to recovery','ផ្លាស់ទៅកន្លែងស្ដារ','휴지통으로 이동')
  const actionClass=e.deleted?'btn primary':'btn danger'
- const f=show(verb(e.kind),`${body}${reportAudit(e)}${!supply&&e.cost?`<h2>${cash(e.cost)}</h2>`:''}
+ const f=show(verb(e.kind),`${body}${reportAudit(e)}${!paired&&e.cost?`<h2>${cash(e.cost)}</h2>`:''}
  ${e.photoCount?`<div id="reportPhotos" aria-live="polite">${t('Loading photos…','កំពុងផ្ទុករូបថត…','사진 불러오는 중…')}</div>`:''}
  ${actions}
- ${isAdmin()?(issue||supply?artButton('archive:'+id,'recovery',action,actionClass):btn('archive:'+id,action,'history',actionClass)):''}`,null,null,supply?(e.kind==='buy'?'receipt':'use'):issue?'issue':check?'check':'')
- if((issue||supply)&&f){
-  f.classList.add(supply?'purchase-report':'issue-report')
+ ${isAdmin()?(withPhoto?artButton('archive:'+id,'recovery',action,actionClass):btn('archive:'+id,action,'history',actionClass)):''}`,null,null,art)
+ if(withPhoto&&f){
+  f.classList.add(supply?'purchase-report':resolved?'resolved-report':'issue-report')
+  if(paired)f.classList.add('report-detail')
   const button=f.querySelector('.issue-photo')
   button.onclick=()=>viewPhotos([button.querySelector('img').src],0)
  }
