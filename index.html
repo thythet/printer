@@ -554,6 +554,60 @@ html[data-theme-mode=dark] .change-photo span{background:var(--surface)}
  #printout .print-note{display:block;margin-top:1mm;color:#325660}
  #printout .print-end {padding-top:2.5mm;text-align:right;font-size:9pt;color:#325660;break-before:avoid}
 }
+.history-heading{gap:8px;margin-bottom:-4px}
+.history-heading .field-title{flex-wrap:wrap;gap:6px}
+.history-heading .btn{flex:none;min-height:36px;padding:6px 13px;border-radius:12px;font-size:14px;gap:6px}
+.history-heading .btn .shortcut-icon{width:18px;height:18px}
+.history-heading [aria-busy]::before{content:"";width:13px;height:13px;border:2px solid;border-right-color:transparent;border-radius:50%;animation:history-spin .75s linear infinite}
+@keyframes history-spin{to{transform:rotate(1turn)}}
+.history-error{color:#b62643;font-size:14px}
+html[data-theme-mode=dark] .history-error{color:#ffabb6}
+
+/* Only the individual printer document uses this portrait page and footer. */
+#printerHistory{display:none}
+@media print{
+ @page printerHistory{
+  size:A4 portrait;margin:12mm 13mm 16mm;
+  @bottom-left{content:"Printer Info";color:#42636b;font:9pt Arial,sans-serif}
+  @bottom-right{content:counter(page) "  /  " counter(pages);color:#42636b;font:9pt Arial,sans-serif}
+ }
+ html.printing-history,html.printing-history body{page:printerHistory;min-height:0}
+ .printing-history #app,.printing-history #printout,.printing-history dialog::backdrop{display:none!important}
+ body.can-export #printerHistory{
+  display:block;page:printerHistory;color:#173a43;background:white;
+  font:10pt/1.40 Arial,Krasar,sans-serif;font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;print-color-adjust:exact;-webkit-print-color-adjust:exact;
+  --good:#087759;--warn:#9b5800;--bad:#b72c48;--ink:#163b45;--surface:white
+ }
+ html[lang=km] #printerHistory,html[lang=ko] #printerHistory{font-family:inherit}
+ #printerHistory .shortcut-icon{color:#09aebb;width:5mm;height:5mm;flex:none;--symbol-base:#006979}
+ #printerHistory .history-label{border-top:1mm solid #046778;padding:2.5mm 0;color:#086374;font-weight:700}
+ #printerHistory time,.history-author{color:#4a676e;font-weight:400;font-size:9.5pt}
+ .history-profile{display:flex;align-items:center;gap:5mm;break-inside:avoid}
+ .history-profile img{display:block;width:33mm;height:23mm;object-fit:contain}
+ .history-profile h1{font-size:18pt;color:#093f4d;margin-bottom:1mm}
+ .history-profile .badge{display:inline-flex;margin-top:1.5mm;font-size:9pt;font-weight:700}
+ #printerHistory .badge .icon{color:var(--tone)}
+ .history-total{text-align:right;flex:none;color:#42636b}
+ .history-total b{display:block;color:#07596b;font-size:18pt;line-height:1.3}
+ .history-levels{padding:2.5mm 4mm;margin:3mm 0;break-inside:avoid;border:1px solid #d4e5e7;border-radius:3mm;gap:5mm}
+ .history-levels .meter{font-size:9.5pt;max-width:32mm;text-align:left}
+ .history-levels .meter span{background:#e5eef0;height:1.3mm;margin:1mm 0 0}
+ .history-levels .meter b{float:right}
+ .history-year{margin-top:3mm;border-bottom:.5mm solid #218493;color:#065c6a;background:#e6f5f6;padding:1.5mm 3mm;break-after:avoid;break-inside:avoid}
+ .history-year h2{font-size:12pt}
+ .history-year span{flex:1;font-size:9.5pt}
+ .history-entry{padding:2.5mm 2mm;border-bottom:.25mm solid #c7dadd;break-inside:avoid;page-break-inside:avoid}
+ .history-entry h3{font-size:11pt;color:#084857}
+ .history-entry .between{break-after:avoid}
+ .history-entry time{margin-right:auto}
+ .history-entry .price{font-size:11pt}
+ .history-details,.history-author,.history-images{margin:.75mm 0 0 7.6mm}
+ .history-details,.history-memo{white-space:pre-line;orphans:2;widows:2}
+ .history-images{display:flex;gap:3mm;margin-top:1.8mm;break-inside:avoid;break-before:avoid}
+ .history-images img{width:calc((100% - 6mm)/3);height:31mm;object-fit:contain;border:.25mm solid #d4e3e6;border-radius:2mm}
+}
+
 
 /* Sign-in screen */
 #gate{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:max(22px,env(safe-area-inset-top)) clamp(16px,5vw,36px) max(32px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 44% 6%,#076277 0,transparent 63%),linear-gradient(158deg,#004e60,#002f3e);color:#fff}
@@ -1853,6 +1907,7 @@ function disconnect(){
  clearTimeout(restoreTimer);clearTimeout(toastTimer)
  $('#signOutDialog').close()
  $('#viewer').close();$('#viewer').replaceChildren();modal.close();modal.replaceChildren()
+ clearPrinterHistory()
  $('#toast').textContent='';$('#printout').replaceChildren()
  requests={};sending=false;requestFeed='loading'
  session=null;role='';online=false;fleet={};access={};problem='';legacy=null;checkingDevice=false;busy=false
@@ -1956,6 +2011,7 @@ async function connect(u){
   function subscribe(next){
    if(!['admin','manager','staff'].includes(next))return stop('denied')
    if(subscribed&&role!==next){
+    clearPrinterHistory()
     $('#viewer').close();$('#viewer').replaceChildren();modal.close();modal.replaceChildren()
     $('#printout').replaceChildren()
     if(next==='staff'&&screen==='manage')screen='home'
@@ -2697,6 +2753,123 @@ function reportData({forPrint=false}={}){
    return {pid:e.pid,p,note:forPrint?e.note?.trim():'',cells:['',e.date,model,verb(e.kind),info||'—',e.author,e.cost===''||e.cost==null?null:Number(e.cost)]}
   })}
 }
+// Printer details always use one device's complete log, independent of the Reports filters.
+function historyEntry(e){
+ const shop=e.kind==='buy'?t('Supplier','ហាងលក់','공급 업체'):t('Repair shop','ហាងជួសជុល','수리점')
+ const readings=[statusText(e),levelsText(e)].filter(Boolean).join(' · ')
+ const details=[supplyText(e),readings,e.shop&&shop+' · '+e.shop,e.note].filter(Boolean)
+ const cost=e.cost==null||e.cost===''?'':cash(e.cost)
+ return `<article class="history-entry">
+  <div class="between">${shortcutIcon(eventArt(e.kind))}<h3>${esc(verb(e.kind))}</h3><time>${dt(e.date)}</time><b class="price">${cost}</b></div>
+  ${details.length?`<p class="history-details" dir="auto">${esc(details.join('\n'))}</p>`:''}
+  ${e.author?`<div class="history-author">${t('Reported by','អ្នករាយការណ៍','작성자')} · <bdi>${esc(e.author)}</bdi></div>`:''}
+  ${e.photoCount?'<div class="history-images"></div>':''}
+ </article>`
+}
+function historyDocument(p){
+ const doc=document.createElement('section')
+ doc.id='printerHistory'
+ const years=new Map()
+ for(const e of p.logs){
+  const y=e.date.slice(0,4)
+  if(!years.has(y))years.set(y,[])
+  years.get(y).push(e)
+ }
+ const meters=palette[p.pal].map(c=>{
+  const n=p.levels[c]
+  return `<div class="meter">${c}<b>${n==null?'—':esc(n)+'%'}</b><span><i style="width:${Number(n)||0}%;background:${inks[c]}"></i></span></div>`
+ }).join('')
+ doc.innerHTML=`<div class="between history-label">${shortcutIcon('printers')}<span class="grow">Printer Info &nbsp; / &nbsp; ${t('Printer history','ប្រវត្តិម៉ាស៊ីនព្រីន','프린터 이력')}</span><time>${dt(date())}</time></div>
+  <div class="history-profile"><img alt="${esc(p.name)}">
+   <div class="grow"><h1>${esc(p.name)}</h1><div>${esc(variant(p))} · ${esc(connection(p.link))}</div>${badge(p)}</div>
+   <div class="history-total">${t('Total cost','តម្លៃសរុប','총비용')} (USD)<b>${cash(total(p.logs))}</b>${recordCount(p.logs.length)}</div>
+  </div>
+  <div class="row history-levels"><b>${L(usesToner(p)?'toner':'ink')}</b>${meters}</div>
+  ${p.note?`<p class="history-memo">${esc(p.note)}</p>`:''}
+  ${[...years].map(([y,items])=>`<div class="between history-year"><h2>${esc(y)}</h2><span>${recordCount(items.length)}</span><b>${cash(total(items))}</b></div>
+    ${items.map(historyEntry).join('')}`).join('')||`<p>${noRecords()}</p>`}`
+ return doc
+}
+async function loadHistoryPhotos(doc,p,active,progress){
+ const profile=doc.querySelector('.history-profile img')
+ profile.src=p.photo||images[p.img]
+ await bounded(profile.decode())
+ const groups=doc.querySelectorAll('.history-images')
+ const jobs=p.logs.filter(e=>e.photoCount)
+ const count=jobs.reduce((n,e)=>n+e.photoCount,0)
+ let next=0,loaded=0
+ if(!active())return
+ if(count)progress(0,count)
+ // Fetch only the requested printer's attachments. Keep concurrent decodes bounded on phones.
+ async function worker(){
+  while(active()&&next<jobs.length){
+   const i=next++,e=jobs[i]
+   const photos=await reportImages(e.id,e.photoCount)
+   for(const src of photos){
+    if(!active())return
+    const img=new Image()
+    img.alt=photoTitle(groups[i].childElementCount)
+    img.src=src
+    await bounded(img.decode())
+    if(!active())return
+    groups[i].append(img)
+    progress(++loaded,count)
+   }
+  }
+ }
+ await Promise.all(Array.from({length:Math.min(3,jobs.length)},worker))
+}
+function clearPrinterHistory(){
+ const doc=$('#printerHistory')
+ if(!doc)return
+ document.documentElement.classList.remove('printing-history')
+ document.title=doc.dataset.originalTitle
+ doc.remove()
+}
+window.addEventListener('afterprint',clearPrinterHistory)
+modal.addEventListener('close',clearPrinterHistory)
+async function printHistory(id){
+ const button=modal.querySelector('.history-heading button')
+ if(!canExport()||!modal.open||!button||button.disabled||button.dataset.act!=='printHistory:'+id)return
+ const p=byId(id)
+ if(!p)return
+ const gen=generation,source=fleet,label=button.innerHTML,error=modal.querySelector('.history-error')
+ let running=true
+ const active=()=>running&&button.isConnected&&modal.open&&gen===generation&&canExport()
+ error.hidden=true
+ button.disabled=true
+ button.setAttribute('aria-busy','true')
+ button.textContent=t('Loading…','កំពុងផ្ទុក…','준비 중…')
+ try{
+  const doc=historyDocument(p)
+  await loadHistoryPhotos(doc,p,active,(n,count)=>button.textContent=n+' / '+count)
+  if(!active())return
+  if(source!==fleet&&JSON.stringify(p)!==JSON.stringify(byId(id))){
+   error.textContent=t('History changed. Tap Print again.','ប្រវត្តិបានផ្លាស់ប្ដូរ។ សូមចុចបោះពុម្ពម្ដងទៀត។','이력이 변경되었습니다. 다시 인쇄해 주세요.')
+   error.hidden=false
+   return
+  }
+  clearPrinterHistory()
+  const same=Object.values(fleet.printers).filter(x=>x.name===p.name)
+  const suffix=same.length===1?'':same.filter(x=>x.variant===p.variant).length>1?'-'+p.id:'-'+p.variant
+  doc.dataset.originalTitle=document.title
+  document.title=(p.name+suffix).replace(/[\\/:*?"<>|\s]+/g,'-')+'-History'
+  document.body.append(doc)
+  document.documentElement.classList.add('printing-history')
+  window.print()
+ }catch{
+  if(!active())return
+  clearPrinterHistory()
+  error.textContent=t('Could not prepare the full history. Check your connection and tap Print to retry.','មិនអាចរៀបចំប្រវត្តិទាំងមូលបានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយចុចបោះពុម្ពម្ដងទៀត។','전체 이력을 준비할 수 없습니다. 연결을 확인하고 인쇄를 다시 눌러 주세요.')
+  error.hidden=false
+ }finally{
+  running=false
+  button.removeAttribute('aria-busy')
+  button.disabled=false
+  button.innerHTML=label
+ }
+}
+
 function preparePrint(){
  if(!canExport()||!['reports','supplies','repairs'].includes(screen))return
  const r=reportData({forPrint:true}),root=$('#printout')
@@ -2705,7 +2878,7 @@ function preparePrint(){
  <tbody>${r.lines.map(({pid,note,cells:c})=>`<tr><td><img data-model="${esc(pid)}" alt=""></td><td>${dt(c[1])}</td><td><b>${esc(c[2])}</b></td><td>${esc(c[3])}</td><td>${esc(c[4])}</td><td>${esc(c[5])}${note?`<span class="print-note">${esc(note)}</span>`:''}</td><td>${c[6]==null?'':cash(c[6])}</td></tr>`).join('')}</tbody></table><div class="print-end">${esc(r.summary)} &nbsp; <b>${cash(r.total)}</b></div>`
  fillModels(root)
 }
-window.addEventListener('beforeprint',()=>{if(!$('#printout').hasChildNodes())preparePrint()})
+window.addEventListener('beforeprint',()=>{if(!$('#printerHistory')&&!$('#printout').hasChildNodes())preparePrint()})
 window.addEventListener('afterprint',()=>$('#printout').replaceChildren())
 async function printReport(){
  if(!canExport())return
@@ -2901,6 +3074,7 @@ function makeWorkbook(r,pics,inCell){
 }
 
 function show(title,html,save,handler,art=''){
+ clearPrinterHistory()
  if(!allowed())return
  modal.innerHTML=`<div class="between bar"><h2 id="dialogTitle"${art?' class="field-title"':''}>${art?shortcutIcon(art):''}${esc(title)}</h2>${tool('close','x',t('Close','បិទ','닫기'))}</div><form><div class="stack pad">${html}<div class="error" role="alert" hidden></div></div>
  ${save?`<div class="between foot">${btn('close',t('Cancel','បោះបង់','취소'))}<button type="submit" class="btn primary">${save}</button></div>`:''}</form>`
@@ -2948,7 +3122,11 @@ function detail(id){
  ${artButton('report:'+id,'new-report',L('report'))}
  ${canManage()?artButton('record:'+next+':'+id,eventArt(next),L(next)):''}
  </div>
- <h3 class="field-title">${shortcutIcon('reports')}${L('reports')} (${p.logs.length})</h3>${rows(p.logs)}`,null,null,'printers')
+ <div class="between history-heading">
+  <h3 class="field-title">${shortcutIcon('reports')}${L('reports')} (${p.logs.length})</h3>
+  ${canExport()?artButton('printHistory:'+id,'printers',t('Print','បោះពុម្ព','인쇄')):''}
+ </div>
+ <p class="history-error" role="alert" hidden></p>${rows(p.logs)}`,null,null,'printers')
 }
 // Only a count travels with the history. Fetch the photos when this report opens.
 const photoTitle=i=>t('Photo ','រូបថត ','사진 ')+(i+1)
@@ -4164,7 +4342,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEven
 async function act(action){
  const [a,x,y]=action.split(':')
  if(!allowed()&&!['lang','google','retry','logout','request'].includes(a))return
- if(['addPrinter','check','edit','photo','print','xlsx','exportExcel','csv'].includes(a)&&!canManage())return
+ if(['addPrinter','check','edit','photo','print','printHistory','xlsx','exportExcel','csv'].includes(a)&&!canManage())return
  if(['access','member','remove','seed','import','archive','recovery','approve','reject'].includes(a)&&!isAdmin())return
  if(a==='nav'&&x==='manage'&&!canManage())return
  if(allowed()&&!list().length&&['alerts','report','record','detail','check','edit'].includes(a))return go('home')
@@ -4202,6 +4380,7 @@ async function act(action){
 
  case 'theme':if(x){store('theme',x);setTheme(x);render()}appearance();break
  case 'print':await printReport();break
+ case 'printHistory':await printHistory(x);break
  case 'xlsx':excelOptions();break
  case 'exportExcel':await excelReport(x==='cell');break
  case 'csv':csv();break
