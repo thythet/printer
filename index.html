@@ -1129,6 +1129,13 @@ html[data-theme-mode=dark] .issue-report .danger .shortcut-icon{color:#ee6278;--
 .issue-report .pad{gap:11px}
 .issue-report .snapshot{gap:15px}
 @media(max-width:355px){.issue-report .snapshot-printer{gap:10px}.issue-photo .photo{height:64px}.issue-facts dt{gap:4px}}
+.report-audit dd{overflow-wrap:anywhere}
+.report-audit time{display:block;margin-top:2px;color:var(--secondary)}
+.picked-date{font-size:13px;font-weight:500;color:var(--secondary)}
+.report-editor .selected-printer .grow{min-width:0;overflow-wrap:anywhere}
+.report-editor .pad{gap:13px}
+.report-editor textarea{min-height:68px}
+.report-editor .attach[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -1582,7 +1589,7 @@ function errorText(e){
  if(/unauthorized-domain|operation-not-allowed|invalid-api-key|configuration-not-found/i.test(m))return t('Google sign-in is unavailable on this site. Contact your admin.','មិនអាចចូលជាមួយ Google បានទេ។ សូមទាក់ទងអ្នកគ្រប់គ្រង។','이 사이트에서는 Google 로그인을 사용할 수 없습니다. 관리자에게 문의하세요.')
  if(/popup-blocked/.test(m))return t('Allow pop-ups for this site, then try again.','សូមអនុញ្ញាតផ្ទាំងលោតឡើង រួចសាកម្តងទៀត។','이 사이트의 팝업을 허용한 후 다시 시도하세요.')
  if(/popup-closed|cancelled-popup/.test(m))return t('Sign-in canceled. You can try again.','បានបោះបង់ការចូល។ អ្នកអាចសាកម្តងទៀត។','로그인이 취소되었습니다. 다시 시도하세요.')
- if(/conflict/.test(m))return t('This record changed. Reopen it before saving.','ទិន្នន័យបានផ្លាស់ប្ដូរ។ សូមបើកម្ដងទៀត។','기록이 변경되었습니다. 다시 열어 확인한 후 저장하세요.')
+ if(/conflict|\bchanged\b/.test(m))return t('This record changed. Reopen it before saving.','ទិន្នន័យបានផ្លាស់ប្ដូរ។ សូមបើកម្ដងទៀត។','기록이 변경되었습니다. 다시 열어 확인한 후 저장하세요.')
  if(/photo-missing/.test(m))return t('One or more original photos are missing. The affected reports remain on this device.','ខ្វះរូបថតដើម។ របាយការណ៍ទាំងនោះនៅលើឧបករណ៍នេះ។','일부 원본 사진을 찾을 수 없습니다. 해당 보고서는 이 기기에 남아 있습니다.')
  if(/storage|quota/i.test(m))return t('Allow site storage and try again.','សូមអនុញ្ញាតការរក្សាទុក ហើយសាកម្ដងទៀត។','이 사이트의 데이터 저장을 허용한 후 다시 시도하세요.')
  return t('Could not connect. Check your internet connection and try again.','មិនអាចភ្ជាប់បានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយសាកម្ដងទៀត។','연결할 수 없습니다. 인터넷 연결을 확인한 후 다시 시도하세요.')
@@ -1767,7 +1774,12 @@ function canWrite(){
 }
 async function commit(patch,msg,attachment){
  canWrite()
- if(!canManage()&&Object.entries(patch).some(([path,entry])=>!/^events\/[^/]+$/.test(path)||!['issue','note'].includes(entry?.kind)))throw Error('permission_denied')
+ if(!canManage()&&Object.entries(patch).some(([path,entry])=>{
+  const match=/^events\/([^/]+)$/.exec(path)
+  if(!match)return true
+  const current=fleet.events?.[match[1]]
+  return current?!mayEditReport(current)||current.kind!==entry?.kind:!['issue','note'].includes(entry?.kind)
+ }))throw Error('permission_denied')
  if(!isAdmin()&&Object.keys(patch).some(k=>k.endsWith('/deleted')))throw Error('permission_denied')
  const gen=generation
  const paths=Object.fromEntries(Object.entries(patch).map(([k,v])=>['fleet/'+k,v]))
@@ -2052,7 +2064,8 @@ async function importDevice({entries,changes}){
  modal.close();render();toast(t('Device import complete','បាននាំចូលទិន្នន័យរួចរាល់','기기 기록을 가져왔습니다'))
 }
 
-const events=(deleted=false)=>Object.entries(fleet.events||{}).filter(([,e])=>!!e.deleted===deleted).map(([id,e])=>({...e,id})).sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at||b.id.localeCompare(a.id))
+const eventOrder=(a,b)=>b.date.localeCompare(a.date)||b.at-a.at||b.id.localeCompare(a.id)
+const events=(deleted=false)=>Object.entries(fleet.events||{}).filter(([,e])=>!!e.deleted===deleted).map(([id,e])=>({...e,id})).sort(eventOrder)
 function list(){
  const all=events().reverse()
  return Object.entries(fleet.printers||{}).sort(([a],[b])=>a<b?-1:a>b?1:0).map(([id,p])=>{
@@ -2738,8 +2751,8 @@ function photoPicker(){
  <label class="btn file" title="${take}">${shortcutIcon('camera')}<input type="file" capture="environment" accept="image/*" aria-label="${take}"></label>
  </div><div class="thumbs"></div><small class="error" role="alert" hidden></small></div>`
 }
-function attachPhotos(f){
- const box=f.querySelector('.attach'),inputs=box.querySelectorAll('input'),pics=[]
+function attachPhotos(f,initial=[]){
+ const box=f.querySelector('.attach'),inputs=box.querySelectorAll('input'),pics=initial.slice()
  const count=box.querySelector('small'),error=box.querySelector('.error'),save=f.querySelector('[type=submit]')
  function draw(){
   count.textContent=pics.length+' / 3';inputs.forEach(x=>x.disabled=pics.length===3)
@@ -2762,14 +2775,19 @@ function attachPhotos(f){
  }
  for(const input of inputs)input.onchange=()=>{const files=Array.from(input.files);input.value='';addFiles(files)}
  acceptDroppedPhotos(f,box,addFiles)
+ if(initial.length)draw()
+ return pics
+}
+async function reportImages(id,count){
+ const pics=(await bounded(F.get(F.ref(db,root+'/reportPhotos/'+id)))).val()
+ if(!Array.isArray(pics)||pics.length!==count||!pics.every(s=>typeof s==='string'&&s.length<=240000&&(/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(s))))throw Error()
  return pics
 }
 async function loadPhotos(id,count){
  const box=$('#reportPhotos'),gen=generation
  try{
-  const pics=(await bounded(F.get(F.ref(db,root+'/reportPhotos/'+id)))).val()
+  const pics=await reportImages(id,count)
   if(!box.isConnected||!modal.open||gen!==generation)return
-  if(!Array.isArray(pics)||pics.length!==count||!pics.every(s=>typeof s==='string'&&s.length<=240000&&(/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(s))))throw Error()
   box.className='thumbs';thumbs(box,pics)
  }catch{
   if(box.isConnected&&modal.open&&gen===generation)box.innerHTML=`<small>${t('Photos unavailable.','មិនអាចបង្ហាញរូបបានទេ។','사진을 불러올 수 없습니다.')}</small> `+btn('event:'+id,t('Retry','សាកម្ដងទៀត','다시 시도'))
@@ -2820,6 +2838,133 @@ function issueSnapshot(e,p){
   </dl>
  </div>`
 }
+const editReportTitle=()=>t('Edit report','កែរបាយការណ៍','보고서 수정')
+function mayEditReport(e){
+ return !!e&&allowed()&&(isAdmin()||(!e.deleted&&!!session.uid&&e.uid===session.uid))
+}
+function reportAudit(e){
+ if(!e.editedBy||!e.editedAt)return ''
+ const when=new Date(e.editedAt)
+ if(!Number.isFinite(when.getTime()))return ''
+ const local=when.toLocaleString(t('en-GB','km-KH','ko-KR'),{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})
+ return `<dl class="issue-facts report-audit"><div><dt>${shortcutIcon('edit')}${t('Last edited by','កែចុងក្រោយដោយ','최종 수정자')}</dt>
+  <dd><bdi>${esc(e.editedBy)}</bdi><time datetime="${esc(when.toISOString())}">${esc(local)}</time></dd></div></dl>`
+}
+// Native date inputs follow device settings. Spell out the selected month alongside the label.
+function reportDateField(value){
+ const title=`<span class="between">${fieldTitle('calendar',t('Date','កាលបរិច្ឆេទ','날짜'))}<small class="picked-date" aria-live="polite">${dt(value)}</small></span>`
+ return field(title,input('date',value,`type="date" required max="${date()}"`))
+}
+function bindReportDate(f){
+ const el=f.elements.namedItem('date'),summary=f.querySelector('.picked-date')
+ el.oninput=()=>{summary.textContent=el.value?dt(el.value):''}
+}
+function reportDateValid(s){
+ const d=new Date(s+'T00:00:00Z')
+ return /^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===s&&s<=date()
+}
+const dateError=()=>t('Choose today or an earlier date.','សូមជ្រើសរើសថ្ងៃនេះ ឬថ្ងៃមុន។','오늘 또는 이전 날짜를 선택하세요.')
+// Preserve the order of repair trips. Issues can be inserted anywhere in the history.
+function repairDateFits(id,e,day){
+ if(!['send','back'].includes(e.kind)||day===e.date||e.deleted)return true
+ const trips=events().filter(x=>x.pid===e.pid&&['send','back'].includes(x.kind))
+ const pos=trips.findIndex(x=>x.id===id),next={...e,id,date:day}
+ return pos>=0&&(!pos||eventOrder(trips[pos-1],next)<0)&&(!trips[pos+1]||eventOrder(next,trips[pos+1])<0)
+}
+async function saveReportEdit(id,original,changes,photos,initialPhotos){
+ canWrite()
+ const current=fleet.events?.[id]
+ if(!mayEditReport(current)||current.uid!==original.uid||current.at!==original.at||
+   current.editVersion!==original.editVersion||!!current.deleted!==!!original.deleted)throw Error('changed')
+ const record={...original,...changes,editVersion:(original.editVersion||0)+1,
+  editedAt:F.serverTimestamp(),editedBy:session.email,editedUid:session.uid}
+ if(photos.length)record.photoCount=photos.length
+ else delete record.photoCount
+ const changed=initialPhotos.length!==photos.length||photos.some((photo,i)=>photo!==initialPhotos[i])
+ const attachment=changed?{id,images:photos.length?[...photos]:null}:null
+ try{
+  await commit({['events/'+id]:record},t('Report updated','បានកែរបាយការណ៍','보고서가 수정되었습니다'),attachment)
+ }catch(error){
+  if(/permission.denied/i.test((error.code||'')+' '+error.message)){
+   if(fleet.events?.[id]?.editVersion!==original.editVersion)throw Error('changed')
+   return fail(t('Edit not saved. Reopen the report or ask the admin to check editing permissions.','មិនបានរក្សាទុកការកែទេ។ បើករបាយការណ៍ម្ដងទៀត ឬសួរអ្នកគ្រប់គ្រងអំពីសិទ្ធិកែប្រែ។','수정 내용을 저장하지 못했습니다. 보고서를 다시 열거나 관리자에게 수정 권한을 확인하세요.'))
+  }
+  throw error
+ }
+}
+function editReport(id){
+ const e=fleet.events?.[id]
+ if(!mayEditReport(e))return
+ const p=fleet.printers[e.pid],gen=generation
+ const {kind}=e,check=kind==='check',supply=supplyKinds.includes(kind),buy=kind==='buy'
+ const hasShop=buy||kind==='send'||kind==='back',hasCost=buy||kind==='back'||kind==='fixed'
+ const required=['issue','note','fixed','send','back'].includes(kind)
+ const dateField=reportDateField(e.date)
+ const text=kind==='issue'?t('What went wrong?','តើមានបញ្ហាអ្វី?','어떤 문제가 발생했나요?'):t('Notes','កំណត់ត្រា','메모')
+ const shop=hasShop?field(fieldTitle('shop',buy?t('Supplier','ហាងលក់','공급 업체'):t('Repair shop','ហាងជួសជុល','수리 업체')),input('shop',e.shop||'','maxlength="90"'+(kind==='send'?' required':''))):''
+ const cost=hasCost?field(fieldTitle('reports',buy?t('Total cost (USD)','តម្លៃសរុប (USD)','총비용 (USD)'):t('Repair cost (USD)','ថ្លៃជួសជុល (USD)','수리비 (USD)')),input('cost',e.cost??'','type="number" inputmode="decimal" min="0" max="9999999" step="0.01" placeholder="0.00"'+(buy?' required':''))):''
+ const channels=check?[...new Set([...palette[p.pal],...Object.keys(e.levels||{}).filter(k=>Object.hasOwn(inks,k))])]:[]
+ const readings=check?statusOptions({state:e.status})+levelFields({...p,levels:e.levels||{}},channels):''
+ const material=supply?field(fieldTitle('supplies',t('Supply','សម្ភារៈ','소모품')),select('item',values(supplyItems),e.item))+'<div class="stack" id="edit-supply"></div>':''
+ let initial=[],pictures
+ const f=show(editReportTitle(),`<div class="selected-printer">${photo(p)}<div class="grow"><strong>${esc(p.name)}</strong><small>${esc(variant(p))} · ${verb(kind)}</small></div></div>
+  ${dateField}${readings}${material}${shop}${cost}
+  ${field(fieldTitle('note',text),`<textarea name="note" maxlength="700" rows="2" ${required?'required':''}>${esc(e.note)}</textarea>`)}
+  ${photoPicker()}`,saveText(),async d=>{
+   if(gen!==generation||!pictures||!mayEditReport(fleet.events?.[id]))throw Error('changed')
+   if(!reportDateValid(d.date))return fail(dateError())
+   if(!repairDateFits(id,e,d.date))return fail(t('Keep repair and return dates in order.','សូមរក្សាលំដាប់ថ្ងៃបញ្ជូន និងទទួលម៉ាស៊ីនវិញ។','수리 의뢰일과 복귀일 순서를 확인하세요.'))
+   const changes={date:d.date,note:d.note.trim()}
+   if((required||d.status==='problem')&&!changes.note)return fail(t('Enter a description.','សូមបញ្ចូលព័ត៌មាន។','설명을 입력하세요.'))
+   if(hasShop){
+    changes.shop=d.shop.trim()
+    if(kind==='send'&&!changes.shop)return fail(t('Enter the repair shop.','សូមបញ្ចូលឈ្មោះហាង។','수리 업체를 입력하세요.'))
+   }
+   if(hasCost)changes.cost=d.cost===''?null:Number(d.cost)
+   if(check){
+    changes.status=d.status
+    changes.levels=Object.fromEntries(channels.filter(k=>d[k]!=='').map(k=>[k,Number(d[k])]))
+   }
+   if(supply){
+    Object.assign(changes,{item:d.item,qty:Number(d.qty),unit:d.unit,color:d.color||null})
+    if(!buy)changes.levels=d.color&&d.level!=null&&d.level!==''?{[d.color]:Number(d.level)}:null
+   }
+   await saveReportEdit(id,e,changes,pictures,initial)
+  },'edit')
+ bindReportDate(f)
+ f.classList.add('report-editor',supply?'supply-form':check?'status-form':'repair-form')
+ if(supply){
+  const fields=f.querySelector('#edit-supply')
+  function updateSupply(){
+   const item=f.elements.namedItem('item').value
+   fields.innerHTML=supplyInputs(p,item,!buy,item===e.item?e:{qty:f.elements.namedItem('qty')?.value||1})
+   bindSupplyColors(fields)
+  }
+  f.elements.namedItem('item').onchange=updateSupply
+  updateSupply()
+ }
+ const box=f.querySelector('.attach'),save=f.querySelector('[type=submit]')
+ if(!e.photoCount){pictures=attachPhotos(f);return}
+ // A failed download must not silently replace the existing set of photos.
+ save.disabled=true;box.hidden=true
+ const status=document.createElement('small')
+ status.setAttribute('role','status');box.before(status)
+ async function load(){
+  status.textContent=t('Loading photos…','កំពុងផ្ទុករូបថត…','사진 불러오는 중…')
+  try{
+   initial=await reportImages(id,e.photoCount)
+   if(gen!==generation||!modal.open||!f.isConnected)return
+   pictures=attachPhotos(f,initial)
+   box.hidden=false;save.disabled=false;status.remove()
+  }catch{
+   if(gen!==generation||!f.isConnected)return
+   status.innerHTML=esc(t('Photos unavailable.','មិនអាចបង្ហាញរូបបានទេ។','사진을 불러올 수 없습니다.'))+` <button type="button" class="link">${t('Retry','សាកម្ដងទៀត','다시 시도')}</button>`
+   status.querySelector('button').onclick=load
+  }
+ }
+ load()
+}
+
 function eventView(id){
  const e=fleet.events[id];if(!e||(e.deleted&&!isAdmin()))return
  const p=fleet.printers[e.pid],check=e.kind==='check',issue=e.kind==='issue'
@@ -2827,8 +2972,9 @@ function eventView(id){
  const openPrinter=check||issue?artButton('detail:'+e.pid,'printers',t('View printer','មើលម៉ាស៊ីនព្រីន','프린터 보기')):btn('detail:'+e.pid,L('printers'),'printer')
  const action=e.deleted?t('Restore report','ស្ដាររបាយការណ៍','보고서 복원'):t('Move to recovery','ផ្លាស់ទៅកន្លែងស្ដារ','휴지통으로 이동')
  const actionClass=e.deleted?'btn primary':'btn danger'
- const f=show(verb(e.kind),`${body}${e.cost?`<h2>${cash(e.cost)}</h2>`:''}
- ${e.photoCount?`<div id="reportPhotos" aria-live="polite">${t('Loading photos…','កំពុងផ្ទុករូបថត…','사진 불러오는 중…')}</div>`:''}${openPrinter}
+ const f=show(verb(e.kind),`${body}${reportAudit(e)}${e.cost?`<h2>${cash(e.cost)}</h2>`:''}
+ ${e.photoCount?`<div id="reportPhotos" aria-live="polite">${t('Loading photos…','កំពុងផ្ទុករូបថត…','사진 불러오는 중…')}</div>`:''}
+ ${mayEditReport(e)?artButton('editReport:'+id,'edit',editReportTitle()):''}${openPrinter}
  ${isAdmin()?(issue?artButton('archive:'+id,'recovery',action,actionClass):btn('archive:'+id,action,'history',actionClass)):''}`,null,null,issue?'issue':check?'check':'')
  if(issue&&f){
   f.classList.add('issue-report')
@@ -2846,25 +2992,39 @@ function newReport(id){
 function fieldTitle(art,label){
  return `<span class="field-title">${shortcutIcon(art)}${esc(label)}</span>`
 }
-function supplyColors(p){
- const colors=palette[p.pal],current=colors.includes(p.low[0])?p.low[0]:colors[0]
+function supplyColors(p,selected){
+ const colors=palette[p.pal],current=colors.includes(selected)?selected:colors.includes(p.low?.[0])?p.low[0]:colors[0]
  return `<fieldset class="supply-colors">
  <legend>${t('Color','ពណ៌','색상')} <span id="colorName">${L(current)}</span></legend>
  <div>${colors.map(c=>`<label title="${esc(L(c))}">
   <input type="radio" name="color" value="${c}" aria-label="${c} · ${esc(L(c))}" ${c===current?'checked':''}>
   <span style="--ink-color:${inks[c]}">${c}</span></label>`).join('')}</div></fieldset>`
 }
+const supplyItems=['ink','toner','chip','box','boxChip','other']
+function supplyInputs(p,item,use,prior={}){
+ const liquid=['ink','toner'].includes(item)
+ const units=item==='ink'?['bottle','ml','cartridge']:item==='toner'?['cartridge','piece']:['piece','set']
+ const quantity=field(t('Quantity','ចំនួន','수량'),input('qty',prior.qty??1,'type="number" inputmode="decimal" min="0.01" step="0.01" max="1000000" required'))
+ const unit=field(t('Unit','ឯកតា','단위'),select('unit',values(units),prior.unit))
+ const level=use&&liquid?`<label class="supply-level">${fieldTitle('use',t('New level (%) · optional','កម្រិតថ្មី (%) · ស្រេចចិត្ត','변경 후 잔량 (%) · 선택 사항'))}
+  ${input('level',prior.levels?.[prior.color]??'','type="number" inputmode="numeric" min="0" max="100" placeholder="—"')}</label>`:''
+ return (liquid?supplyColors(p,prior.color):'')+pair(quantity,unit)+level
+}
+function bindSupplyColors(fields){
+ fields.onchange=e=>{if(e.target.name==='color')fields.querySelector('#colorName').textContent=L(e.target.value)}
+}
 function addRecord(kind,id){
  if(!canManage()&&!['issue','note'].includes(kind))return
  const buy=kind==='buy',use=kind==='use',supply=buy||use,send=kind==='send',back=kind==='back',fixed=kind==='fixed'
+ const ordered=send||back||fixed
  const items=list().filter(p=>back?p.repair:send?!p.repair:fixed?p.state==='problem':true)
  const art=send||supply?eventArt(kind):''
  const label=(icon,text)=>art?fieldTitle(icon,text):text
  if(!items.length)return show(L(kind),noData(),null,null,art)
  const choices=items.map(p=>[p.id,full(p)])
  const dateLabel=send?t('Date sent','ថ្ងៃបញ្ជូន','수리 의뢰일'):back?t('Date returned','ថ្ងៃទទួលវិញ','복귀일'):t('Date','កាលបរិច្ឆេទ','날짜')
- const when=field(label('calendar',dateLabel),input('date',date(),`type="date" required max="${date()}"`))
- const item=supply?field(fieldTitle('supplies',t('Supply','សម្ភារៈ','소모품')),select('item',values(['ink','toner','chip','box','boxChip','other']))):''
+ const when=kind==='issue'?reportDateField(date()):field(label('calendar',dateLabel),input('date',date(),`type="date" required max="${date()}"`))
+ const item=supply?field(fieldTitle('supplies',t('Supply','សម្ភារៈ','소모품')),select('item',values(supplyItems))):''
  const shop=send||buy?field(send?fieldTitle('shop',t('Repair shop','ហាងជួសជុល','수리 업체')):t('Supplier','ហាងលក់','공급 업체'),input('shop','',send?'required maxlength="90"':'maxlength="90"')):''
  const cost=buy||back||fixed?field(buy?t('Total cost (USD)','តម្លៃសរុប (USD)','총비용 (USD)'):t('Repair cost (USD)','ថ្លៃជួសជុល (USD)','수리비 (USD)'),input('cost','','type="number" inputmode="decimal" min="0" max="9999999" step="0.01" placeholder="0.00" '+(buy?'required':''))):''
  const noteLabel=kind==='issue'?t('What went wrong?','តើមានបញ្ហាអ្វី?','어떤 문제가 발생했나요?'):back||fixed?t('Work completed','ការងារដែលបានធ្វើ','완료한 작업'):t('Notes','កំណត់ត្រា','메모')
@@ -2877,7 +3037,8 @@ function addRecord(kind,id){
    data.note=data.note.trim()
    if(!supply&&!data.note)return fail(t('Enter a description.','សូមបញ្ចូលព័ត៌មាន។','설명을 입력하세요.'))
    if(send&&!data.shop.trim())return fail(t('Enter the repair shop.','សូមបញ្ចូលឈ្មោះហាង។','수리 업체를 입력하세요.'))
-   if(repairKinds.includes(kind)&&data.date<p.latest)return fail(t('Choose a date on or after '+p.latest,'សូមជ្រើសថ្ងៃចាប់ពី '+p.latest,dt(p.latest)+' 또는 그 이후 날짜를 선택하세요.'))
+   if(!reportDateValid(data.date))return fail(dateError())
+   if(ordered&&data.date<p.latest)return fail(t('Choose a date on or after '+p.latest,'សូមជ្រើសថ្ងៃចាប់ពី '+p.latest,dt(p.latest)+' 또는 그 이후 날짜를 선택하세요.'))
    if((back&&!p.repair)||(send&&p.repair)||(fixed&&p.state!=='problem'))return fail(t('Status changed. Reopen this report.','ស្ថានភាពបានផ្លាស់ប្ដូរ។ សូមបើកម្ដងទៀត។','상태가 변경되었습니다. 보고서를 다시 여세요.'))
    if(back)data.shop=p.repair.shop
    if(data.level){data.levels={[data.color]:Number(data.level)}}
@@ -2887,24 +3048,20 @@ function addRecord(kind,id){
    await writeLog(kind,data,{},photos)
  },art)
  if(supply)f.classList.add('supply-form')
+ if(kind==='issue')bindReportDate(f)
  if(send)f.classList.add('repair-form')
  const photos=attachPhotos(f)
  const el=n=>f.elements.namedItem(n)
  function setSupply(){
-  const p=byId(el('pid').value),item=el('item').value,liquid=['ink','toner'].includes(item)
-  const units=item==='ink'?['bottle','ml','cartridge']:item==='toner'?['cartridge','piece']:['piece','set']
-  const quantity=field(t('Quantity','ចំនួន','수량'),input('qty',1,'type="number" inputmode="decimal" min="0.01" step="0.01" max="1000000" required'))
-  const unit=field(t('Unit','ឯកតា','단위'),select('unit',values(units)))
-  const level=use&&liquid?`<label class="supply-level">${fieldTitle('use',t('New level (%) · optional','កម្រិតថ្មី (%) · ស្រេចចិត្ត','변경 후 잔량 (%) · 선택 사항'))}
-   ${input('level','','type="number" inputmode="numeric" min="0" max="100" placeholder="—"')}</label>`:''
+  const p=byId(el('pid').value),item=el('item').value
   f.classList.toggle('wide-supply',item==='box'||item==='boxChip')
-  $('#supply').innerHTML=(liquid?supplyColors(p):'')+pair(quantity,unit)+level
+  $('#supply').innerHTML=supplyInputs(p,item,use)
  }
  function change(){
   const p=byId(el('pid').value),e=p.repair||p.last
   $('#context').hidden=!e||!['problem','repair'].includes(p.state)||supply
   $('#context').textContent=e?[e.shop,e.note].filter(Boolean).join(' · '):''
-  if(repairKinds.includes(kind))el('date').min=p.latest
+  if(ordered)el('date').min=p.latest
   if(supply){
    showPrinter(f,p)
    el('item').value=usesToner(p)?'toner':'ink'
@@ -2914,7 +3071,7 @@ function addRecord(kind,id){
  el('pid').onchange=change
  if(supply){
   el('item').onchange=setSupply
-  $('#supply').onchange=e=>{if(e.target.name==='color')$('#colorName').textContent=L(e.target.value)}
+  bindSupplyColors($('#supply'))
  }
  change()
 }
@@ -2927,8 +3084,7 @@ function statusOptions(p){
  return `<fieldset class="status-options"><legend>${t('Status','ស្ថានភាព','상태')}</legend>
   <div class="grid2">${option('ready',L('ready'))}${option('problem',t('Has a problem','មានបញ្ហា','문제 있음'))}</div></fieldset>`
 }
-function levelFields(p){
- const colors=palette[p.pal]
+function levelFields(p,colors=palette[p.pal]){
  const level=c=>field(`<span style="--ink-color:${inks[c]}">${c}</span>`,
   input(c,p.levels[c]??'',`type="number" min="0" max="100" inputmode="numeric" placeholder="—" aria-label="${c} · ${esc(L(c))} (%)"`))
  return `<div class="level-section">
@@ -3464,6 +3620,7 @@ async function act(action){
  case 'clear':go(screen);break
  case 'detail':detail(x);break
  case 'event':eventView(x);break
+ case 'editReport':editReport(x);break
  case 'alerts':{
   const ps=list().filter(p=>['problem','low','repair'].includes(p.state))
   show(t('Printer alerts','ការជូនដំណឹង','프린터 알림'),ps.length?'<div class="panel">'+ps.map(printerRow).join('')+'</div>':noData());break
