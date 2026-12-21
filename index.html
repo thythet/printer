@@ -340,27 +340,48 @@ html[data-theme-mode=dark] .level-fields span:before{box-shadow:0 0 0 1px #fffff
 .supply-form input[type=date]{min-width:0;padding-inline:8px}
 .supply-form input[type=number]{min-width:0}
 .supply-form legend{font-size:14px;font-weight:700;padding:0;margin-bottom:6px}
-.supply-colors{min-width:0;margin:0;border:0;padding:0}
-.supply-colors legend span{color:var(--secondary);font-weight:400;margin-left:6px}
-.supply-colors>div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
-.supply-colors label{position:relative;cursor:pointer}
-.supply-colors input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.supply-colors label span{display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px;min-height:44px;background:var(--ps-surface-soft);border-radius:12px;border:1px solid var(--outline)}
-.supply-colors label span:before{content:'';width:12px;height:12px;border-radius:50%;background:var(--ink-color);box-shadow:0 0 0 1px var(--outline)}
-html[data-theme-mode=dark] .supply-colors label span:before{box-shadow:0 0 0 1px #ffffff63}
-.supply-colors input:checked+span{background:var(--ps-tint);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.supply-colors input:focus-visible+span{outline:2px solid var(--ps-accent);outline-offset:2px}
-.supply-level{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.supply-level input{width:84px;text-align:center;flex:none}
+.ink-entry{display:grid;gap:9px;min-width:0;font-variant-numeric:tabular-nums}
+.ink-header,.ink-header label,.ink-row,.ink-row label,.ink-step,.used-levels span,.color-counts span{display:flex;align-items:center}
+.ink-header,.ink-row{justify-content:space-between;gap:8px}
+.ink-header{flex-wrap:wrap;font-size:14px;font-weight:700}
+.ink-header label{gap:7px;margin-left:auto;font-size:13px;color:var(--secondary)}
+.ink-header select{width:auto;min-height:38px;padding-block:5px;font-size:14px;font-weight:600}
+.ink-lines{border:1px solid var(--outline);border-radius:15px;overflow:hidden}
+.ink-row{min-height:45px;padding:2px 9px 2px 13px}
+.ink-row+.ink-row,.ink-total{border-top:1px solid var(--outline)}
+.ink-row label{flex:1;cursor:pointer;gap:8px;overflow-wrap:anywhere}
+.ink-row i,.used-levels i,.color-counts i{width:11px;height:11px;border-radius:50%;flex:none;background:var(--dot);box-shadow:0 0 0 1px var(--outline)}
+html[data-theme-mode=dark] :is(.ink-row,.used-levels,.color-counts) i{outline:1px solid #ffffff66}
+.ink-row label b{min-width:22px;font-size:14px}
+.ink-row label span{font-size:13px;font-weight:400;color:var(--secondary)}
+.ink-step{flex:none;background:var(--ps-surface-soft);border-radius:12px}
+.ink-step input{width:55px;min-height:38px;padding:4px 1px;text-align:center;font-weight:600;appearance:textfield;-moz-appearance:textfield;border-color:transparent;background:transparent}
+.ink-step input::-webkit-inner-spin-button,.ink-step input::-webkit-outer-spin-button{appearance:none;margin:0}
+.ink-step button{display:grid;place-items:center;width:40px;height:40px;font:600 21px/1 sans-serif;border-radius:11px;color:var(--accent);touch-action:manipulation}
+.ink-step button:disabled{color:var(--secondary);opacity:.48}
+.ink-step button:active:not(:disabled){background:var(--ps-control)}
+.ink-row.counted .ink-step{background:var(--ps-tint)}
+.ink-row.counted .ink-step input{color:color-mix(in srgb,var(--accent) 74%,var(--ink));background:var(--surface);box-shadow:inset 0 0 0 1px var(--outline)}
+.ink-row .ink-step input:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.ink-total{padding:10px 13px;background:var(--ps-tint);font-size:14px;font-weight:600}
+.ink-total strong{color:color-mix(in srgb,var(--accent) 72%,var(--ink));text-align:right}
+.ink-total small{display:block;margin-top:2px;font-weight:400;font-size:13px}
+.ink-total small:empty{display:none}
+.used-levels{margin:0;padding:0;border:0;min-width:0}
+.used-levels span{gap:6px;font-size:13px}
+.used-levels input{text-align:center}
+.color-counts{display:flex;flex-wrap:wrap;gap:7px;flex-basis:100%;border-top:1px solid var(--outline);padding-top:10px;font-variant-numeric:tabular-nums}
+.color-counts span{gap:6px;font-size:13px;font-weight:600;padding:4px 9px;background:var(--surface);border-radius:8px}
 @media(max-width:370px){
  .supply-form .stack{gap:9px}
  .supply-form .grid2{gap:7px}
  .supply-form select{padding-left:8px;padding-right:23px;background-position:right 6px center}
  .supply-form .supply-date{grid-template-columns:minmax(137px,1fr) minmax(0,1fr)}
- .supply-colors>div{gap:4px}
- .supply-colors label span{gap:3px;font-size:12px;border-radius:10px}
- .supply-colors label span:before{width:10px;height:10px}
- .supply-level input{width:69px}
+ .ink-row{padding-inline:9px 5px;gap:4px}
+ .ink-row label{gap:5px}
+ .ink-row label span{font-size:12px}
+ .ink-step input{width:49px}
+ .ink-header label{gap:4px}
 }
 .status-form .field-title{font-size:15px}
 @media(max-width:360px){
@@ -1638,6 +1659,7 @@ function bounded(p,ms=14500){
  return Promise.race([p,new Promise((_,reject)=>handle=setTimeout(()=>reject(Error('timeout')),ms))]).finally(()=>clearTimeout(handle))
 }
 function errorText(e){
+ if(e?.message==='color-save')return t('Multi-color report not saved. Check your access and ask the admin to enable multi-color reports.','មិនបានរក្សាទុករបាយការណ៍ច្រើនពណ៌ទេ។ សូមពិនិត្យសិទ្ធិ និងស្នើអ្នកគ្រប់គ្រងឱ្យបើកការរាយការណ៍ច្រើនពណ៌។','여러 색상 보고서를 저장하지 못했습니다. 권한을 확인하고 관리자에게 여러 색상 보고서 사용을 요청하세요.')
  const m=(e?.code||'')+' '+(e?.message||'')
  if(/permission.denied|not.authorized/i.test(m))return t('You don’t have permission to do that. Contact your admin.','អ្នកគ្មានសិទ្ធិធ្វើសកម្មភាពនេះទេ។ សូមទាក់ទងអ្នកគ្រប់គ្រង។','이 작업을 수행할 권한이 없습니다. 관리자에게 문의하세요.')
  if(/unauthorized-domain|operation-not-allowed|invalid-api-key|configuration-not-found/i.test(m))return t('Google sign-in is unavailable on this site. Contact your admin.','មិនអាចចូលជាមួយ Google បានទេ។ សូមទាក់ទងអ្នកគ្រប់គ្រង។','이 사이트에서는 Google 로그인을 사용할 수 없습니다. 관리자에게 문의하세요.')
@@ -1838,7 +1860,11 @@ async function commit(patch,msg,attachment){
  const gen=generation
  const paths=Object.fromEntries(Object.entries(patch).map(([k,v])=>['fleet/'+k,v]))
  if(attachment)paths['reportPhotos/'+attachment.id]=attachment.images
- await F.update(F.ref(db,root),paths)
+ try{await F.update(F.ref(db,root),paths)}
+ catch(error){
+  if(/permission.denied/i.test((error.code||'')+' '+error.message)&&Object.values(patch).some(e=>e?.colorQty))throw Error('color-save')
+  throw error
+ }
  if(gen!==generation)return
  modal.close();render();toast(msg||t('Saved','បានរក្សាទុក','저장되었습니다'))
 }
@@ -2402,7 +2428,7 @@ function printers(){
  ${ps.length?`<div class="printer-list">${ps.map(printerRow).join('')}</div>`:noData()}</div>`
 }
 function describe(e){
- return [e.item&&[L(e.item),L(e.color),e.qty+' '+L(e.unit)].filter(Boolean).join(' · '),e.status&&L(e.status),e.shop,e.note,e.levels&&Object.entries(e.levels).map(([k,n])=>k+' '+n+'%').join(' · ')].filter(Boolean).join(' · ')
+ return [supplyText(e),e.status&&L(e.status),e.shop,e.note,e.levels&&Object.entries(e.levels).map(([k,n])=>k+' '+n+'%').join(' · ')].filter(Boolean).join(' · ')
 }
 const eventArt=k=>k==='send'?'repairs':k==='edit'?'note':k
 function rows(items){
@@ -2486,7 +2512,7 @@ function download(text,name,type){
  if(!canExport())return
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
-const levelsText=e=>Object.entries(e.levels||{}).map(([k,v])=>k+' '+v+'%').join(' · ')
+const levelsText=e=>Object.entries(e.levels||{}).map(([k,v])=>(e.kind==='use'?colorCode(k):k)+' '+v+'%').join(' · ')
 const statusText=e=>e.status==='problem'?t('Has a problem','មានបញ្ហា','문제 있음'):L(e.status)
 const reportFile=()=>['Printer-Info',screen,period(),printer,category].filter(Boolean).join('-')
 function csv(){
@@ -2496,7 +2522,7 @@ function csv(){
  const headers=t('Date|Printer|Variant|Activity|Supply|Color|Qty|Unit|Cost (USD)|Shop|Notes|Levels (%)|Status|Reported by|Photos|Printer ID','កាលបរិច្ឆេទ|ម៉ាស៊ីនព្រីន|ប្រភេទ|សកម្មភាព|សម្ភារៈ|ពណ៌|ចំនួន|ឯកតា|តម្លៃ (USD)|ហាង|កំណត់ត្រា|កម្រិត (%)|ស្ថានភាព|អ្នករាយការណ៍|រូបថត|លេខសម្គាល់','날짜|프린터|종류|활동|소모품|색상|수량|단위|비용 (USD)|업체|메모|잔량 (%)|상태|작성자|사진 수|프린터 ID').split('|')
  const rows=data.map(e=>{
   const p=fleet.printers[e.pid]
-  return [e.date,p.name,variant(p),verb(e.kind),L(e.item),L(e.color),e.qty,L(e.unit),
+  return [e.date,p.name,variant(p),verb(e.kind),L(e.item),e.colorQty?colorBreakdown(e.colorQty):L(e.color),e.qty,L(e.unit),
    e.cost==null||e.cost===''?'':Number(e.cost).toFixed(2),e.shop,e.note,levelsText(e),statusText(e),e.author,e.photoCount||'',e.pid]
  })
  // Keep the CSV rectangular for import. Omit optional columns with no values.
@@ -2513,7 +2539,7 @@ function reportData({forPrint=false}={}){
   heads:t('Photo|Date|Printer|Activity|Details|Reported by|Cost (USD)','រូបថត|កាលបរិច្ឆេទ|ម៉ាស៊ីនព្រីន|សកម្មភាព|ព័ត៌មានលម្អិត|អ្នករាយការណ៍|តម្លៃ (USD)','사진|날짜|프린터|활동|상세 내용|작성자|비용 (USD)').split('|'),
   lines:items.map(e=>{
    const p=fleet.printers[e.pid]
-   const supply=e.item&&[L(e.item),L(e.color),e.qty+' '+L(e.unit)].filter(Boolean).join(' · ')
+   const supply=supplyText(e)
    const model=forPrint?p.name:p.name+'\n'+variant(p)
    const info=[supply,statusText(e),e.shop,!forPrint&&e.note,levelsText(e),e.photoCount&&t(e.photoCount+(e.photoCount===1?' photo':' photos'),'រូបថត '+e.photoCount,'사진 '+e.photoCount+'장')].filter(Boolean).join('\n')
    return {pid:e.pid,p,note:forPrint?e.note?.trim():'',cells:['',e.date,model,verb(e.kind),info||'—',e.author,e.cost===''||e.cost==null?null:Number(e.cost)]}
@@ -2899,12 +2925,13 @@ function issueSnapshot(e,p){
   ${reportFacts(e)}
  </div>`
 }
-function purchaseSnapshot(e,p){
+function supplySnapshot(e,p){
  const art=e.item==='ink'?'use':e.item==='toner'?'cartridge':['chip','boxChip'].includes(e.item)?'chip':'supplies'
  const color=e.color&&Object.hasOwn(inks,e.color)?`<span class="purchase-color"><i aria-hidden="true" style="background:${inks[e.color]}"></i>${esc(L(e.color))}</span>`:''
- const units=lang==='en'&&e.qty!=null&&Number(e.qty)!==1?{piece:'Pieces',bottle:'Bottles',set:'Sets',cartridge:'Cartridges'}:{}
- const unit=Object.hasOwn(units,e.unit)?units[e.unit]:L(e.unit)
- const quantity=[e.qty,unit].filter(x=>x!=null&&x!=='').join(' ')
+ const quantity=quantityText(e.qty,e.unit)
+ const colors=colorList(e.colorQty)
+ const breakdown=colors.map(c=>`<span style="--dot:${inks[c]}" title="${esc(L(c))}"><i></i>${colorCode(c)} × ${esc(e.colorQty[c])}</span>`).join('')
+ const readings=e.kind==='use'?levelsText(e):''
  const priced=e.cost!=null&&e.cost!==''&&Number.isFinite(Number(e.cost))
  return `<div class="snapshot">
   ${reportPrinter(e,p)}
@@ -2914,7 +2941,9 @@ function purchaseSnapshot(e,p){
      <small>${esc(quantity)}${color}</small></div>
    </div>
    ${priced?`<div class="purchase-total"><small>${t('Total cost','តម្លៃសរុប','총비용')}</small><strong>${cash(e.cost)}</strong></div>`:''}
+   ${breakdown?`<div class="color-counts">${breakdown}</div>`:''}
   </section>
+  ${readings?`<div class="note"><h3 class="field-title">${shortcutIcon('use')}${t('New levels','កម្រិតថ្មី','변경 후 잔량')}</h3><p>${esc(readings)}</p></div>`:''}
   ${reportFacts(e)}
   ${e.note?`<div class="note"><h3 class="field-title">${shortcutIcon('note')}${t('Notes','កំណត់ត្រា','메모')}</h3><p dir="auto">${esc(e.note)}</p></div>`:''}
  </div>`
@@ -2989,7 +3018,7 @@ function editReport(id){
  const material=supply?field(fieldTitle('supplies',t('Supply','សម្ភារៈ','소모품')),select('item',values(supplyItems),e.item))+'<div class="stack" id="edit-supply"></div>':''
  let initial=[],pictures
  const f=show(editReportTitle(),`<div class="selected-printer">${photo(p)}<div class="grow"><strong>${esc(p.name)}</strong><small>${esc(variant(p))} · ${verb(kind)}</small></div></div>
-  ${dateField}${readings}${material}${shop}${cost}
+  ${dateField}${readings}${material}${buy?pair(shop,cost):shop+cost}
   ${field(fieldTitle('note',text),`<textarea name="note" maxlength="700" rows="2" ${required?'required':''}>${esc(e.note)}</textarea>`)}
   ${photoPicker()}`,saveText(),async d=>{
    if(gen!==generation||!pictures||!mayEditReport(fleet.events?.[id]))throw Error('changed')
@@ -3007,8 +3036,10 @@ function editReport(id){
     changes.levels=Object.fromEntries(channels.filter(k=>d[k]!=='').map(k=>[k,Number(d[k])]))
    }
    if(supply){
-    Object.assign(changes,{item:d.item,qty:Number(d.qty),unit:d.unit,color:d.color||null})
-    if(!buy)changes.levels=d.color&&d.level!=null&&d.level!==''?{[d.color]:Number(d.level)}:null
+    const values=readSupply(f,d,!buy)
+    if(!values)return
+    Object.assign(changes,values)
+    for(const key of ['color','colorQty','levels'])if(e[key]!=null&&values[key]==null)changes[key]=null
    }
    await saveReportEdit(id,e,changes,pictures,initial)
   },'edit')
@@ -3018,7 +3049,7 @@ function editReport(id){
   const fields=f.querySelector('#edit-supply')
   function updateSupply(){
    const item=f.elements.namedItem('item').value
-   fields.innerHTML=supplyInputs(p,item,!buy,item===e.item?e:{qty:f.elements.namedItem('qty')?.value||1})
+   fields.innerHTML=supplyInputs(p,item,!buy,item===e.item?e:{})
    bindSupplyColors(fields)
   }
   f.elements.namedItem('item').onchange=updateSupply
@@ -3048,19 +3079,19 @@ function editReport(id){
 
 function eventView(id){
  const e=fleet.events[id];if(!e||(e.deleted&&!isAdmin()))return
- const p=fleet.printers[e.pid],check=e.kind==='check',issue=e.kind==='issue',purchase=e.kind==='buy'
- const body=purchase?purchaseSnapshot(e,p):issue?issueSnapshot(e,p):check?statusSnapshot(e,p):`<strong>${esc(full(p))}</strong><small>${dt(e.date)} · ${esc(e.author)}</small><div class="note">${esc(describe(e)||verb(e.kind))}</div>`
- const openPrinter=check||issue||purchase?artButton('detail:'+e.pid,'printers',t('View printer','មើលម៉ាស៊ីនព្រីន','프린터 보기')):btn('detail:'+e.pid,L('printers'),'printer')
- const edit=mayEditReport(e)?artButton('editReport:'+id,'edit',editReportTitle(),purchase?'btn primary':'btn'):''
- const actions=purchase?`<div class="purchase-actions">${openPrinter}${edit}</div>`:edit+openPrinter
+ const p=fleet.printers[e.pid],check=e.kind==='check',issue=e.kind==='issue',supply=supplyKinds.includes(e.kind)
+ const body=supply?supplySnapshot(e,p):issue?issueSnapshot(e,p):check?statusSnapshot(e,p):`<strong>${esc(full(p))}</strong><small>${dt(e.date)} · ${esc(e.author)}</small><div class="note">${esc(describe(e)||verb(e.kind))}</div>`
+ const openPrinter=check||issue||supply?artButton('detail:'+e.pid,'printers',t('View printer','មើលម៉ាស៊ីនព្រីន','프린터 보기')):btn('detail:'+e.pid,L('printers'),'printer')
+ const edit=mayEditReport(e)?artButton('editReport:'+id,'edit',editReportTitle(),supply?'btn primary':'btn'):''
+ const actions=supply?`<div class="purchase-actions">${openPrinter}${edit}</div>`:edit+openPrinter
  const action=e.deleted?t('Restore report','ស្ដាររបាយការណ៍','보고서 복원'):t('Move to recovery','ផ្លាស់ទៅកន្លែងស្ដារ','휴지통으로 이동')
  const actionClass=e.deleted?'btn primary':'btn danger'
- const f=show(verb(e.kind),`${body}${reportAudit(e)}${!purchase&&e.cost?`<h2>${cash(e.cost)}</h2>`:''}
+ const f=show(verb(e.kind),`${body}${reportAudit(e)}${!supply&&e.cost?`<h2>${cash(e.cost)}</h2>`:''}
  ${e.photoCount?`<div id="reportPhotos" aria-live="polite">${t('Loading photos…','កំពុងផ្ទុករូបថត…','사진 불러오는 중…')}</div>`:''}
  ${actions}
- ${isAdmin()?(issue||purchase?artButton('archive:'+id,'recovery',action,actionClass):btn('archive:'+id,action,'history',actionClass)):''}`,null,null,purchase?'receipt':issue?'issue':check?'check':'')
- if((issue||purchase)&&f){
-  f.classList.add(purchase?'purchase-report':'issue-report')
+ ${isAdmin()?(issue||supply?artButton('archive:'+id,'recovery',action,actionClass):btn('archive:'+id,action,'history',actionClass)):''}`,null,null,supply?(e.kind==='buy'?'receipt':'use'):issue?'issue':check?'check':'')
+ if((issue||supply)&&f){
+  f.classList.add(supply?'purchase-report':'issue-report')
   const button=f.querySelector('.issue-photo')
   button.onclick=()=>viewPhotos([button.querySelector('img').src],0)
  }
@@ -3075,27 +3106,124 @@ function newReport(id){
 function fieldTitle(art,label){
  return `<span class="field-title">${shortcutIcon(art)}${esc(label)}</span>`
 }
-function supplyColors(p,selected){
- const colors=palette[p.pal],current=colors.includes(selected)?selected:colors.includes(p.low?.[0])?p.low[0]:colors[0]
- return `<fieldset class="supply-colors">
- <legend>${t('Color','ពណ៌','색상')} <span id="colorName">${L(current)}</span></legend>
- <div>${colors.map(c=>`<label title="${esc(L(c))}">
-  <input type="radio" name="color" value="${c}" aria-label="${c} · ${esc(L(c))}" ${c===current?'checked':''}>
-  <span style="--ink-color:${inks[c]}">${c}</span></label>`).join('')}</div></fieldset>`
-}
 const supplyItems=['ink','toner','chip','box','boxChip','other']
+const byColor=item=>item==='ink'||item==='toner'
+// Keep the printer's K key in storage to match existing readings.
+const colorCode=c=>c==='K'?'BK':c
+const colorList=quantities=>Object.keys(inks).filter(c=>quantities?.[c]>0)
+const colorBreakdown=quantities=>colorList(quantities).map(c=>colorCode(c)+' × '+quantities[c]).join(' · ')
+function quantityText(qty,unit){
+ const plurals={piece:'Pieces',bottle:'Bottles',set:'Sets',cartridge:'Cartridges'}
+ const label=lang==='en'&&qty!=null&&Number(qty)!==1&&Object.hasOwn(plurals,unit)?plurals[unit]:L(unit)
+ return [qty,label].filter(x=>x!=null&&x!=='').join(' ')
+}
+function supplyText(e){
+ if(!e.item)return ''
+ const summary=[L(e.item),L(e.color),quantityText(e.qty,e.unit)].filter(Boolean).join(' · ')
+ return [summary,colorBreakdown(e.colorQty)].filter(Boolean).join('\n')
+}
+function supplyUnits(item){
+ if(item==='ink')return ['bottle','ml','cartridge']
+ if(item==='toner')return ['cartridge','bottle']
+ return item==='other'?['piece','set']:['piece']
+}
+const qtyLabel=()=>t('Quantity','ចំនួន','수량')
+const levelLabel=()=>t('New levels (%) · optional','កម្រិតថ្មី (%) · ស្រេចចិត្ត','변경 후 잔량 (%) · 선택 사항')
 function supplyInputs(p,item,use,prior={}){
- const liquid=['ink','toner'].includes(item)
- const units=item==='ink'?['bottle','ml','cartridge']:item==='toner'?['cartridge','piece']:['piece','set']
- const quantity=field(t('Quantity','ចំនួន','수량'),input('qty',prior.qty??1,'type="number" inputmode="decimal" min="0.01" step="0.01" max="1000000" required'))
+ const units=supplyUnits(item)
+ // Retain the unit on older reports, including supplies recorded in sets.
+ if(prior.unit&&!units.includes(prior.unit))units.push(prior.unit)
  const unit=field(t('Unit','ឯកតា','단위'),select('unit',values(units),prior.unit))
- const level=use&&liquid?`<label class="supply-level">${fieldTitle('use',t('New level (%) · optional','កម្រិតថ្មី (%) · ស្រេចចិត្ត','변경 후 잔량 (%) · 선택 사항'))}
-  ${input('level',prior.levels?.[prior.color]??'','type="number" inputmode="numeric" min="0" max="100" placeholder="—"')}</label>`:''
- return (liquid?supplyColors(p,prior.color):'')+pair(quantity,unit)+level
+ if(!byColor(item)){
+  const quantity=field(qtyLabel(),input('qty',prior.qty??1,'type="number" inputmode="decimal" min="0.01" step="0.01" max="1000000" required'))
+  return pair(quantity,unit)
+ }
+ const counts=prior.colorQty||(prior.color?{[prior.color]:prior.qty}:{})
+ const rows=palette[p.pal].map(c=>{
+  const name=esc(L(c)),code=colorCode(c),amount=counts[c]??0
+  const button=delta=>`<button type="button" data-delta="${delta}" aria-label="${delta>0?t('Increase','បន្ថែម','늘리기'):t('Decrease','បន្ថយ','줄이기')} ${name}">${delta>0?'+':'−'}</button>`
+  return `<div class="ink-row" data-channel="${c}" style="--dot:${inks[c]}">
+   <label for="qty-${c}"><i></i><b>${code}</b><span>${name}</span></label>
+   <div class="ink-step">${button(-1)}
+    <input id="qty-${c}" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" value="${esc(amount)}" placeholder="0" aria-label="${name} · ${qtyLabel()}">
+   ${button(1)}</div>
+  </div>`
+ }).join('')
+ const levels=use?`<fieldset class="used-levels" hidden><legend>${levelLabel()}</legend><div class="grid3">
+  ${palette[p.pal].map(c=>`<label style="--dot:${inks[c]}" hidden><span><i></i>${colorCode(c)}</span>
+   <input type="number" data-level="${c}" min="0" max="100" inputmode="numeric" placeholder="—" aria-label="${esc(L(c))} (%)" value="${esc(prior.levels?.[c]??'')}" disabled></label>`).join('')}
+ </div></fieldset>`:''
+ return `<div class="ink-entry">
+  <div class="ink-header">${fieldTitle('use',t('Quantity by color','ចំនួនតាមពណ៌','색상별 수량'))}${unit}</div>
+  <div class="ink-lines">${rows}
+   <div class="ink-total" role="status"><div class="between"><span>${t('Total quantity','ចំនួនសរុប','총수량')}</span><strong></strong></div><small></small></div>
+  </div>
+  ${levels}
+ </div>`
+}
+function supplyCounts(fields){
+ const counts={},levels={}
+ let hundredths=0
+ for(const row of fields.querySelectorAll('.ink-row')){
+  const c=row.dataset.channel,q=row.querySelector('input').valueAsNumber
+  if(!(q>0))continue
+  counts[c]=q
+  hundredths+=Math.round(q*100)
+  const reading=fields.querySelector('[data-level="'+c+'"]')
+  if(reading&&reading.value!=='')levels[c]=reading.valueAsNumber
+ }
+ return {counts,levels,qty:hundredths/100}
 }
 function bindSupplyColors(fields){
- fields.onchange=e=>{if(e.target.name==='color')fields.querySelector('#colorName').textContent=L(e.target.value)}
+ const entry=fields.querySelector('.ink-entry')
+ if(!entry)return
+ const unit=entry.querySelector('[name=unit]')
+ const total=entry.querySelector('.ink-total')
+ const readings=entry.querySelector('.used-levels')
+ function update(){
+  const {counts,qty}=supplyCounts(entry)
+  for(const row of entry.querySelectorAll('.ink-row')){
+   const c=row.dataset.channel,active=!!counts[c]
+   row.classList.toggle('counted',active)
+   row.querySelector('[data-delta="-1"]').disabled=!active
+   row.querySelector('[data-delta="1"]').disabled=counts[c]>=1000000
+   if(readings){
+    const level=readings.querySelector('[data-level="'+c+'"]')
+    level.disabled=level.parentElement.hidden=!active
+   }
+  }
+  if(readings)readings.hidden=!qty
+  total.querySelector('strong').textContent=quantityText(qty,unit.value)
+  total.querySelector('small').textContent=colorBreakdown(counts)
+ }
+ entry.onclick=ev=>{
+  const button=ev.target.closest('button[data-delta]')
+  if(!button||busy)return
+  const input=button.parentElement.querySelector('input')
+  input.value=Math.min(1000000,Math.max(0,Math.round(((input.valueAsNumber||0)+Number(button.dataset.delta))*100)/100))
+  update()
+ }
+ entry.onfocusin=ev=>{if(ev.target.matches('.ink-step input'))ev.target.select()}
+ entry.oninput=entry.onchange=update
+ update()
 }
+function readSupply(f,d,use){
+ const result={item:d.item,unit:d.unit,qty:Number(d.qty)}
+ if(!byColor(d.item))return result
+ const {counts,levels,qty}=supplyCounts(f),colors=colorList(counts)
+ if(!qty||qty>1000000){
+  fail(!qty?t('Enter a quantity for at least one color.','សូមបញ្ចូលចំនួនសម្រាប់យ៉ាងហោចណាស់មួយពណ៌។','한 가지 이상의 색상에 수량을 입력하세요.'):
+   t('Total quantity cannot exceed 1,000,000.','ចំនួនសរុបមិនអាចលើសពី 1,000,000 ទេ។','총수량은 1,000,000 이하여야 합니다.'))
+  return null
+ }
+ result.qty=qty
+ // Keep the single-color format. A multi-color event still has one cost and one ID.
+ if(colors.length===1)result.color=colors[0]
+ else result.colorQty=counts
+ if(use&&Object.keys(levels).length)result.levels=levels
+ return result
+}
+
 function addRecord(kind,id){
  if(!canManage()&&!['issue','note'].includes(kind))return
  const buy=kind==='buy',use=kind==='use',supply=buy||use,send=kind==='send',back=kind==='back',fixed=kind==='fixed'
@@ -3124,10 +3252,12 @@ function addRecord(kind,id){
    if(ordered&&data.date<p.latest)return fail(t('Choose a date on or after '+p.latest,'សូមជ្រើសថ្ងៃចាប់ពី '+p.latest,dt(p.latest)+' 또는 그 이후 날짜를 선택하세요.'))
    if((back&&!p.repair)||(send&&p.repair)||(fixed&&p.state!=='problem'))return fail(t('Status changed. Reopen this report.','ស្ថានភាពបានផ្លាស់ប្ដូរ។ សូមបើកម្ដងទៀត។','상태가 변경되었습니다. 보고서를 다시 여세요.'))
    if(back)data.shop=p.repair.shop
-   if(data.level){data.levels={[data.color]:Number(data.level)}}
-   delete data.level
+   if(supply){
+    const values=readSupply(f,data,use)
+    if(!values)return
+    Object.assign(data,values)
+   }
    if(data.cost)data.cost=+data.cost
-   if(data.qty)data.qty=+data.qty
    await writeLog(kind,data,{},photos)
  },art)
  if(supply)f.classList.add('supply-form')
@@ -3139,6 +3269,7 @@ function addRecord(kind,id){
   const p=byId(el('pid').value),item=el('item').value
   f.classList.toggle('wide-supply',item==='box'||item==='boxChip')
   $('#supply').innerHTML=supplyInputs(p,item,use)
+  bindSupplyColors($('#supply'))
  }
  function change(){
   const p=byId(el('pid').value),e=p.repair||p.last
@@ -3152,10 +3283,7 @@ function addRecord(kind,id){
   }
  }
  el('pid').onchange=change
- if(supply){
-  el('item').onchange=setSupply
-  bindSupplyColors($('#supply'))
- }
+ if(supply)el('item').onchange=setSupply
  change()
 }
 
