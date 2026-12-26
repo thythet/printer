@@ -94,8 +94,8 @@ body::before,body::after{display:none}
 .pro-balance-mode-row{position:relative;z-index:2;display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px}.pro-balance-chip{position:relative;z-index:1;display:inline-flex;margin-top:10px;padding:4px 9px;border-radius:var(--avatar-radius);background:#12b8c8;color:#fff;font-size:12px;font-weight:900}.pro-balance-mode-row .pro-balance-chip{margin-top:0}.pro-balance-meta{position:relative;z-index:1;margin-left:7px;color:#a7b0b4;font-size:17px;line-height:1.35}.pro-balance-mode-row .pro-balance-meta{margin-left:0}
 .pro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .home-area-carousel-title{font-size:17px;font-weight:900;color:#fff}
-.home-area-carousel{display:flex;gap:8px;overflow-x:auto;padding:8px; background: #a6d7f770; border:1px solid rgba(255, 255, 255, 0.037);border-radius:28px;scroll-snap-type:x proximity;scrollbar-width:none}
-.home-area-carousel::-webkit-scrollbar{display:none}
+.home-area-carousel,.apps-carousel{display:flex;gap:8px;overflow-x:auto;padding:8px; background: #a6d7f770; border:1px solid rgba(255, 255, 255, 0.037);border-radius:28px;scroll-snap-type:x proximity;scrollbar-width:none}
+.home-area-carousel::-webkit-scrollbar,.apps-carousel::-webkit-scrollbar{display:none}
 .bottom-nav{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;width:min(calc(100% - 20px),390px);height:62px;padding:7px;border:1px solid rgba(255,255,255,.7);border-radius:var(--media-radius);background:#fff;box-shadow:0 14px 34px rgba(0,30,42,.22);display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 .bottom-tab{min-width:0;height:48px;border:0;border-radius:10px;background:transparent;color:#8a989d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;font-size:9px;font-weight:700}.bottom-tab span{max-width:100%;line-height:1.1;text-align:center;overflow-wrap:anywhere}.bottom-tab i{font-size:20px}.bottom-tab.active{background:#d3ffdb;color:#008aa2}.bottom-tab.active i{color:#00a9c4}.bottom-tab.create-tab i{font-size:34px;line-height:1;color:#ffd227}.bottom-tab.create-tab.active{background:transparent;color:#008aa2}.bottom-tab.create-tab span{font-size:9px}
 :root{--surface:var(--ps-surface);--ink:var(--ps-text);--accent:var(--ps-primary-strong);--outline:var(--ps-line);--secondary:color-mix(in srgb,var(--ink) 71%,var(--surface));--good:#0a9366;--warn:#c27904;--bad:#da4159}
@@ -160,7 +160,7 @@ html[data-theme-mode=dark] .shortcut-icon{color:#66e1e1}
 .bottom-tab.create-tab{gap:1px}
 .bottom-tab.create-tab svg{width:29px;height:29px;color:#d6a100;stroke-width:2.8}
 .bottom-tab svg{width:21px;height:21px}
-.home-area-carousel{background:var(--ps-carousel);border-radius:24px;gap:9px}
+.home-area-carousel,.apps-carousel{background:var(--ps-carousel);border-radius:24px;gap:9px}
 .smallcard{position:relative;flex:0 0 112px;text-align:center;padding:9px 5px;border-radius:17px;scroll-snap-align:start;font-size:14px;line-height:1.3;overflow:hidden}
 .smallcard b,.smallcard small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .smallcard small{font-size:12px}
@@ -770,13 +770,21 @@ html[lang=ko] .activity time{font-size:12px}
 #hold .seconds{color:var(--ps-accent);font-size:14px}
 @keyframes countdown{to{transform:scaleX(1)}}
 .printer-heading .link{min-height:44px;flex:none}
-.home-area-carousel{scroll-padding-inline:8px}
+.home-area-carousel,.apps-carousel{scroll-padding-inline:8px}
 .smallcard{flex-basis:calc((100% - 18px)/3);min-width:88px}
 .smallcard img{user-select:none;-webkit-user-drag:none}
+.apps-carousel{overscroll-behavior-inline:contain}
+.apps-carousel:has(>.app-card:only-child){background:transparent;border-color:transparent}
+.app-card:only-child{box-shadow:0 0 0 8px var(--ps-carousel)}
+.app-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:88px;min-width:0;padding:10px 3px;text-decoration:none;line-height:1.5;font-size:clamp(12px,3.5vw,14px)}
+.app-card::before{content:none}
+.app-card .shortcut-icon{display:block;width:36px;height:36px;flex:none}
+.app-card b{max-width:100%}
+.app-card:active{transform:scale(.975)}
 html[lang=km] #hold{font-size:17px}
 html[lang=km] .printer-heading .link{font-size:13px}
 @media(max-width:355px){#hold{font-size:17px}html[lang=km] #hold{font-size:15px}.pro-unchecked{padding:9px 12px}.pro-grid{gap:11px}.pro-action{min-height:92px}}
-.home-area-carousel{scroll-margin-bottom:90px}
+.home-area-carousel,.apps-carousel{scroll-margin-bottom:90px}
 @media(max-height:820px){
  .pro-action{min-height:86px;padding:11px 16px;gap:6px}
  .pro-action .shortcut-icon{width:32px;height:32px}
@@ -1637,6 +1645,10 @@ html[data-theme-mode=dark] .report-actions .primary .shortcut-icon{--pencil-body
    <path fill="url(#shortcut-ink)" d="M2 13h28v13a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z"/>
    <path stroke="url(#shortcut-ink)" stroke-width="4" stroke-linecap="round" d="M9 3v4m14-4v4"/>
    <path stroke="white" stroke-width="3.6" stroke-linecap="round" d="M9 18.5h.1m6.9 0h.1m6.9 0h.1M9 24h.1m6.9 0h.1"/>
+  </symbol>
+  <symbol id="shortcut-paper-stock" viewBox="0 0 32 32">
+   <path fill="url(#shortcut-ink)" d="m1 17 15 7 15-7v4L16 28 1 21zm0-6 15 7 15-7v4L16 22 1 15z"/>
+   <path fill="currentColor" d="m1 9 15-7 15 7-15 7z"/>
   </symbol>
   <symbol id="shortcut-sheet" viewBox="0 0 32 32">
    <path fill="currentColor" d="M2 10V7a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v3Z"/>
@@ -2602,6 +2614,19 @@ const homeSummary=(()=>{
  return {card,totals,accountRow,open}
 })()
 
+const homeApps=[
+ {href:'./paper/',icon:'paper-stock',label:()=>t('Paper Stock','ស្តុកក្រដាស','용지 재고')}
+]
+function appsCarousel(){
+ const title=t('My Apps','កម្មវិធីរបស់ខ្ញុំ','내 앱')
+ const cards=homeApps.map(app=>`<a class="smallcard app-card" href="${esc(app.href)}">
+   ${shortcutIcon(app.icon)}<b>${esc(app.label())}</b>
+  </a>`).join('')
+ return `<section aria-labelledby="appsTitle">
+  <div class="between headline"><h2 id="appsTitle">${title}</h2></div>
+  <div class="apps-carousel">${cards}</div>
+ </section>`
+}
 function home(){
  const ps=list(),items=events().slice(0,4)
  const data=homeSummary.totals(ps),unchecked=data.unchecked
@@ -2614,9 +2639,7 @@ function home(){
  </div>
  <div class="home-area-carousel">${ps.map(p=>btn('detail:'+p.id,`<img alt="" src="${esc(p.photo||images[p.img])}"><b>${esc(p.img>=6?p.name:printerLabel(p).split(' ').at(-1))}</b><small>${esc(p.img===3||p.img>=6?variant(p):p.name.split(' ')[0])}</small>`,'','smallcard '+p.state)).join('')}</div>
  ${area(t('Recent activity','សកម្មភាពថ្មីៗ','최근 활동'),btn('nav:reports',t('View all','មើលទាំងអស់','전체 보기'),'','link'))}${rows(items)}
- <a class="panel paper-portal" href="./paper/" style="display:flex;align-items:center;gap:12px;padding:15px 18px;margin:16px 0;text-decoration:none;color:#18363e;background:white;border-radius:17px">
- <svg class="shortcut-icon" aria-hidden="true" viewBox="0 0 32 32"><path fill="#006881" d="m1 17 15 7 15-7v4L16 28 1 21z"/><path fill="#0096a9" d="m1 11 15 7 15-7v4L16 22 1 15z"/><path fill="#10bac3" d="m1 9 15-7 15 7-15 7z"/></svg>
- <strong style="flex:1">${t('Paper Stock','ស្តុកក្រដាស','용지 재고')}</strong>${icon('next')}</a>`
+ ${appsCarousel()}`
 }
 const artButton=(action,art,text,cls='btn')=>btn(action,shortcutIcon(art)+esc(text),'',cls)
 const reportButton=()=>artButton('report','new-report',L('report'))
